@@ -1254,3 +1254,19 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
 /* the plant brightens a little under the cursor */
 .gr-strip>img:first-child{transition:filter .6s ease}
 .gr.plant-lit .gr-strip>img:first-child{filter:brightness(1.14) saturate(1.08) drop-shadow(0 0 18px rgba(230,221,246,.35))}
+.gr.plant-lit .gr-strip>img:first-child{filter:brightness(1.14) saturate(1.08)!important}
+
+/* ---------- About Us, light: lilac ground, deep violet type, the globe drawn in violets without the glow ---------- */
+.x3d-sec{background:linear-gradient(180deg,#F6F2FD 0%,#EDE6F8 100%)!important;color:#1A063A}
+.x3d-sec h2{color:#1A063A!important} .x3d-sec .txt{color:#3A2F55} .x3d-sec .label{color:#5A22B3}
+.x3d-sec :focus-visible{outline-color:#431291}
+.btn3d{color:#1A063A!important;--bs:inset 0 0 0 1.5px rgba(67,18,145,.55)!important}
+.btn3d:hover,.btn3d:focus-visible{--bb:#431291!important;--bs:none!important;color:#fff!important}
+.x3d-sec .note{color:rgba(26,6,58,.5)}
+.globe-tags .gtag{color:#3A2F55;background:rgba(255,255,255,.82);box-shadow:inset 0 0 0 1px rgba(67,18,145,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.globe-tags .gtag b{color:#1A063A}
+.globe-tags .gtag.hq{background:#431291!important;color:#fff;box-shadow:none} .globe-tags .gtag.hq b{color:#fff}
+.x3d-sec .pv.globe img{filter:invert(1) hue-rotate(180deg) brightness(1.1)}
+/* halfway down the plant everything behind it fills with a very deep violet, darker than the brand violet */
+.gr-veil{background:#0B0218!important}
+.gr-fade{background:linear-gradient(180deg,rgba(11,2,24,0) 0%,rgba(11,2,24,.5) 40%,#0B0218 100%)!important}

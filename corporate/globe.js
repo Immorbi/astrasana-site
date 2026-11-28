@@ -3,7 +3,7 @@
    It turns slowly and can be dragged. three.js and the land mask load only when the block comes near the screen. */
 (function(){
   var box=document.querySelector('[data-globe]'); if(!box) return;
-  var BASE=box.getAttribute('data-globe'), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var BASE=box.getAttribute('data-globe'), LIGHT=box.getAttribute('data-theme')==='light', reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function gl(){ try{ var c=document.createElement('canvas'); return !!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl'))); }catch(e){ return false; } }
   if(!gl()||!('IntersectionObserver' in window)) return;
   function load(src){ return new Promise(function(ok,no){ var s=document.createElement('script'); s.src=src; s.async=false; /* fetched in parallel, run in order */ s.onload=ok; s.onerror=no; document.head.appendChild(s); }); }
@@ -20,9 +20,10 @@
     var T=window.THREE, GR=70;
     var canvas=document.createElement('canvas'); canvas.className='globe-cv'; canvas.setAttribute('aria-hidden','true'); box.appendChild(canvas);
     var tagsEl=document.createElement('div'); tagsEl.className='globe-tags'; tagsEl.setAttribute('aria-hidden','true'); box.appendChild(tagsEl);
-    var ren=new T.WebGLRenderer({canvas:canvas,antialias:true}); var PR=Math.min(2,devicePixelRatio||1); ren.setPixelRatio(PR); ren.setClearColor(0x0e0e11,1); /* opaque in the section's colour, so the glow can be added */
+    var ren=new T.WebGLRenderer({canvas:canvas,antialias:true,alpha:LIGHT}); var PR=Math.min(2,devicePixelRatio||1); ren.setPixelRatio(PR); ren.setClearColor(LIGHT?0xF6F2FD:0x0e0e11,LIGHT?0:1); /* opaque in the section's colour, so the glow can be added */
     var scene=new T.Scene(), cam=new T.PerspectiveCamera(30,1,1,4000), composer=null;
-    if(T.EffectComposer&&T.UnrealBloomPass&&T.RenderPass){ try{ composer=new T.EffectComposer(ren); composer.addPass(new T.RenderPass(scene,cam)); composer.addPass(new T.UnrealBloomPass(new T.Vector2(256,256),.95,.6,.5)); }catch(e){ composer=null; } }
+    /* bloom adds light, which only reads on a dark ground: the light theme draws without it */
+    if(!LIGHT&&T.EffectComposer&&T.UnrealBloomPass&&T.RenderPass){ try{ composer=new T.EffectComposer(ren); composer.addPass(new T.RenderPass(scene,cam)); composer.addPass(new T.UnrealBloomPass(new T.Vector2(256,256),.95,.6,.5)); }catch(e){ composer=null; } }
     var globe=new T.Group(), gTilt=new T.Group(), gSpin=new T.Group(); scene.add(globe); globe.add(gTilt); gTilt.add(gSpin);
     var LAT0=38*Math.PI/180, LON0=-8.2*Math.PI/180;
     function gv(lat,lon,r){ var la=lat*Math.PI/180, lo=lon*Math.PI/180; return new T.Vector3(r*Math.cos(la)*Math.sin(lo), r*Math.sin(la), r*Math.cos(la)*Math.cos(lo)); }
@@ -34,19 +35,19 @@
     for(var k=0;k<n;k++){ var y=1-(k/(n-1))*2, rad=Math.sqrt(1-y*y), th=ga*k, x=Math.cos(th)*rad, z=Math.sin(th)*rad, lat=Math.asin(y)*180/Math.PI, lon=Math.atan2(x,z)*180/Math.PI;
       if(lat<-62) continue; (land(lat,lon)?lp:fp).push(x*GR,y*GR,z*GR); }
     function pts(a,col,size,op){ var g=new T.BufferGeometry(); g.setAttribute('position',new T.Float32BufferAttribute(a,3)); return new T.Points(g,new T.PointsMaterial({color:col,size:size,transparent:true,opacity:op,depthWrite:false})); }
-    gSpin.add(new T.Mesh(new T.SphereGeometry(GR*.985,48,48),new T.MeshBasicMaterial({color:0x17121f,transparent:true,opacity:.96})));
-    gSpin.add(pts(lp,0xa99ff5,1.5,.95)); gSpin.add(pts(fp.filter(function(_,i){ return (Math.floor(i/3)%5)===0; }),0x6d64a8,.9,.35));
+    gSpin.add(new T.Mesh(new T.SphereGeometry(GR*.985,48,48),new T.MeshBasicMaterial({color:LIGHT?0xffffff:0x17121f,transparent:true,opacity:LIGHT?1:.96})));
+    gSpin.add(pts(lp,LIGHT?0x5A22B3:0xa99ff5,1.5,.95)); gSpin.add(pts(fp.filter(function(_,i){ return (Math.floor(i/3)%5)===0; }),LIGHT?0xA688E0:0x6d64a8,.9,LIGHT?.55:.35));
     var seed=7; function rnd(){ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; }
     var shell=[], SR=GR*1.18; for(var j=0;j<64;j++){ var uu=rnd()*2-1, tt=rnd()*Math.PI*2, qq=Math.sqrt(1-uu*uu); shell.push(new T.Vector3(qq*Math.cos(tt)*SR,uu*SR,qq*Math.sin(tt)*SR)); }
     var ls=[]; shell.forEach(function(a,ai){ shell.map(function(b,bi){ return [a.distanceTo(b),bi]; }).filter(function(d){ return d[1]!==ai; }).sort(function(p,q){ return p[0]-q[0]; }).slice(0,3)
       .forEach(function(d){ if(d[1]>ai){ var b=shell[d[1]]; ls.push(a.x,a.y,a.z,b.x,b.y,b.z); } }); });
     var lg=new T.BufferGeometry(); lg.setAttribute('position',new T.Float32BufferAttribute(ls,3));
-    gSpin.add(new T.LineSegments(lg,new T.LineBasicMaterial({color:0x8f86ec,transparent:true,opacity:.3,depthWrite:false})));
-    var sp=[]; shell.forEach(function(v){ sp.push(v.x,v.y,v.z); }); gSpin.add(pts(sp,0xe9e5ff,2.6,.9));
+    gSpin.add(new T.LineSegments(lg,new T.LineBasicMaterial({color:LIGHT?0x7E52CC:0x8f86ec,transparent:true,opacity:LIGHT?.35:.3,depthWrite:false})));
+    var sp=[]; shell.forEach(function(v){ sp.push(v.x,v.y,v.z); }); gSpin.add(pts(sp,LIGHT?0x431291:0xe9e5ff,2.6,.9));
 
     /* the company markers and their tags, with the story's offsets so the European tags do not overlap */
     var tags=[['Switzerland <b>HQ</b>',46.8,8.2,1,0,60],['<b>Czech Republic</b>',49.8,15.5,0,112,0],['<b>United Kingdom</b>',53.5,-2,0,-104,-24],['<b>Belgium</b>',50.6,4.6,0,-24,-56],['<b>Japan</b>',36.2,138.3,0,0,-30]].map(function(a){
-      var m=new T.Mesh(new T.SphereGeometry(a[3]?1.9:1.5,20,14),new T.MeshBasicMaterial({color:a[3]?0xffffff:0xa49cf0})); m.position.copy(gv(a[1],a[2],GR*1.01)); gSpin.add(m);
+      var m=new T.Mesh(new T.SphereGeometry(a[3]?1.9:1.5,20,14),new T.MeshBasicMaterial({color:a[3]?(LIGHT?0x431291:0xffffff):(LIGHT?0x7E52CC:0xa49cf0)})); m.position.copy(gv(a[1],a[2],GR*1.01)); gSpin.add(m);
       var el=document.createElement('span'); el.className='gtag'+(a[3]?' hq':''); el.innerHTML=a[0]; tagsEl.appendChild(el); return {m:m,el:el,dx:a[4],dy:a[5],hq:!!a[3]}; });
 
     /* size: the shell fits the frame */

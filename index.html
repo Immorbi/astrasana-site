@@ -10,7 +10,7 @@
 <!-- the site's existing families (DM Sans, Montserrat); only lighter weights are added for the large figures -->
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="corporate/img/brand/logo-color.svg" type="image/svg+xml">
-<link rel="stylesheet" href="corporate/v2.css?v=15f7647">
+<link rel="stylesheet" href="corporate/v2.css?v=f9d5014">
 <script>/* old links to chapters of the 3D story (/#history-1) open that chapter in About Us */
 (function(){ var m=/^#history-(\d{1,2})$/.exec(location.hash); if(m) location.replace('about-us/?chapter='+m[1]); })();</script>
 <script>document.documentElement.classList.add('js');
@@ -150,7 +150,7 @@
       <div class="hd2">
         <h2 id="t-3d" class="up">Discover our&nbsp;world</h2>
       </div>
-      <div class="pv globe" data-globe="land/vendor/" role="img" aria-label="Globe with the countries of the Astrasana group: Switzerland, the Czech Republic, the United Kingdom, Belgium and Japan">
+      <div class="pv globe" data-globe="land/vendor/" data-theme="light" role="img" aria-label="Globe with the countries of the Astrasana group: Switzerland, the Czech Republic, the United Kingdom, Belgium and Japan">
         <img src="corporate/img/globe-still.webp" srcset="corporate/img/globe-still-800.webp 741w, corporate/img/globe-still.webp 1482w" sizes="(min-width:1100px) 58vw, 100vw" alt="" width="1482" height="928" loading="lazy">
       </div>
       <div class="go up">
@@ -254,7 +254,7 @@
 </footer>
 <div class="veil" aria-hidden="true"></div>
 
-<script src="corporate/v2-page.js?v=15f7647"></script>
+<script src="corporate/v2-page.js?v=f9d5014"></script>
 <script>
 /* V2 hero stage: the purple reaches the middle of the map panel; the header is purple while the stage is under it */
 (function(){ var hero=document.querySelector('.hero'), chm=document.querySelector('.hero .chm'), hd=document.getElementById('hd'); if(!hero||!chm) return;
@@ -292,7 +292,7 @@
   window.__mapProgress=function(p){ prog=p; apply(); }; window.__mapLabels=function(k){ lk=k; apply(); };
   var go=function(){ requestAnimationFrame(draw); }; if(document.fonts&&document.fonts.ready) document.fonts.ready.then(go); addEventListener('load',go); addEventListener('resize',go); go(); })();
 </script>
-<script src="corporate/globe.js" defer></script>
+<script src="corporate/globe.js?v=f9d5014" defer></script>
 <!-- motion environment (see corporate/motion.js): GSAP 3.15.0 + plugins, Lenis 1.3.27 -->
 <link rel="stylesheet" href="land/vendor/motion/lenis.css">
 <script src="land/vendor/motion/gsap.min.js" defer></script>
@@ -301,7 +301,7 @@
 <script src="land/vendor/motion/CustomEase.min.js" defer></script>
 <script src="land/vendor/motion/Flip.min.js" defer></script>
 <script src="land/vendor/motion/lenis.min.js" defer></script>
-<script src="corporate/motion.js?v=15f7647" defer></script>
-<script src="corporate/v2.js?v=15f7647" defer></script>
+<script src="corporate/motion.js?v=f9d5014" defer></script>
+<script src="corporate/v2.js?v=f9d5014" defer></script>
 </body>
 </html>
