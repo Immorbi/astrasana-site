@@ -171,6 +171,7 @@
   function hdTone(){ var on=darkEls.some(function(e){ var r=e.getBoundingClientRect(); if(!(r.top<=64&&r.bottom>64)) return false;
       /* the pinned About Us band counts only while the Pharmacies block has not yet slid over the header */
       if(e.classList.contains('x3d-sec')){ var ps=document.querySelector('.ph-sec'); if(ps&&ps.getBoundingClientRect().top<=72) return false; } return true; });
+    if(!on){ var gd=document.querySelector('.gr.hd-dark'); if(gd){ var gq=gd.getBoundingClientRect(); on=gq.top<=64&&gq.bottom>64; } }
     if(!on){ var fz=document.querySelector('.fig.zoom.on.hd-dark'); if(fz){ var zr=fz.getBoundingClientRect(); on=zr.top<=64&&zr.bottom>64; } }
     if(!on&&hst&&hrv&&hrv.classList.contains('cover')){ var r=hst.getBoundingClientRect(); on=r.top<=64&&r.bottom>64; }
     hd.classList.toggle('dark',on); }
@@ -328,9 +329,25 @@
       .to(gc[2],{autoAlpha:1,y:0,filter:'blur(0px)',duration:.4,ease:'power1.out'},2.9)
       .to({},{duration:.55});
     /* the root glow follows the timeline's own clock (a tween at the very end was not rendered reliably while scrubbing) */
-    gt.eventCallback('onUpdate',function(){ var t=gt.time(), e=function(x){ x=Math.max(0,Math.min(1,x)); return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2; }; var gfd=gr.querySelector('.gr-fade'); if(gfd) gfd.style.opacity=e((t-1.9)/.9).toFixed(3);
+    gt.eventCallback('onUpdate',function(){ var t=gt.time(); var dk=t>1.35; if(dk!==gr.classList.contains('hd-dark')){ gr.classList.toggle('hd-dark',dk); if(window.__hdTone) window.__hdTone(); } var e=function(x){ x=Math.max(0,Math.min(1,x)); return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2; }; var gfd=gr.querySelector('.gr-fade'); if(gfd) gfd.style.opacity=e((t-1.9)/.9).toFixed(3);
       /* first the sparks and a soft light at the root, then the violet fills the roots */
       var sv=e((t-2.15)/.7), v=e((t-2.85)/1.0); if(Math.abs(v-glo.v)>.001||Math.abs(sv-glo.s)>.001){ glo.v=v; glo.s=sv; glow(); } }); }
+
+  /* 29. grow, pointer: the layers shift with the cursor by their depth (video least, blurred bushes by their own depth, the
+         plant most, the other way), eased; the plant brightens a little while the cursor is over it (alpha-tested) */
+  var grp=document.querySelector('.gr'); if(grp&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+    $('.gr-bg img',grp).forEach(function(im){ im.style.setProperty('--dd',im.dataset.d||'.8'); });
+    var gpm={x:0,y:0}, gpc={x:0,y:0}, praf=0, plant=grp.querySelector('.gr-strip>img:first-child'), pcv=document.createElement('canvas'), pctx=null, lit=false;
+    function prep(){ try{ pcv.width=plant.naturalWidth; pcv.height=plant.naturalHeight; pctx=pcv.getContext('2d',{willReadFrequently:true}); pctx.drawImage(plant,0,0); pctx.getImageData(0,0,1,1); }catch(e){ pctx=null; } }
+    if(plant){ if(plant.complete) prep(); else plant.addEventListener('load',prep,{once:true}); }
+    function over(x,y){ if(!plant) return false; var r=plant.getBoundingClientRect(); if(x<r.left||x>r.right||y<r.top||y>r.bottom) return false;
+      if(!pctx) return Math.abs(x-(r.left+r.width/2))<r.width*.3;
+      var a=0; try{ a=pctx.getImageData(((x-r.left)/r.width*pcv.width)|0,((y-r.top)/r.height*pcv.height)|0,1,1).data[3]; }catch(e){ return true; } return a>40; }
+    function ptick(){ gpc.x+=(gpm.x-gpc.x)*.08; gpc.y+=(gpm.y-gpc.y)*.08; grp.style.setProperty('--px',gpc.x.toFixed(2)+'px'); grp.style.setProperty('--py',gpc.y.toFixed(2)+'px');
+      praf=(Math.abs(gpm.x-gpc.x)+Math.abs(gpm.y-gpc.y)>.05)?requestAnimationFrame(ptick):0; }
+    grp.addEventListener('pointermove',function(e){ var r=grp.getBoundingClientRect(); gpm.x=((e.clientX-r.left)/r.width-.5)*2*14; gpm.y=((e.clientY-r.top)/r.height-.5)*2*10; if(!praf) praf=requestAnimationFrame(ptick);
+      var o=over(e.clientX,e.clientY); if(o!==lit){ lit=o; grp.classList.toggle('plant-lit',o); } });
+    grp.addEventListener('pointerleave',function(){ gpm.x=0; gpm.y=0; if(!praf) praf=requestAnimationFrame(ptick); lit=false; grp.classList.remove('plant-lit'); }); }
 
   /* 26. how we work: pinned; the bubbles turn in a round frame (the video is scrubbed) while the four steps change in turn,
          with dots below the frame; after the reference's rotating object beside stepped text */

@@ -1247,3 +1247,10 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
 /* grow captions a little higher */
 .gr-cap{bottom:18vh!important}
 @media (max-width:760px){ .gr-cap{bottom:12vh!important} }
+/* grow, pointer parallax: --px/--py follow the cursor; each layer moves by its depth (the plant the most, the other way) */
+.gr-v{translate:calc(var(--px,0px) * .35) calc(var(--py,0px) * .35)}
+.gr-bg img{transform:translateX(-50%) translate(calc(var(--px,0px) * var(--dd,.8) * .9),calc(var(--py,0px) * var(--dd,.8) * .9)) rotate(var(--r,0deg))}
+.gr-strip{translate:calc(var(--px,0px) * -1.8) calc(var(--py,0px) * -1.2)}
+/* the plant brightens a little under the cursor */
+.gr-strip>img:first-child{transition:filter .6s ease}
+.gr.plant-lit .gr-strip>img:first-child{filter:brightness(1.14) saturate(1.08) drop-shadow(0 0 18px rgba(230,221,246,.35))}
