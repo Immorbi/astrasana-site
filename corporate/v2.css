@@ -1270,3 +1270,5 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
 /* halfway down the plant everything behind it fills with a very deep violet, darker than the brand violet */
 .gr-veil{background:#0B0218!important}
 .gr-fade{background:linear-gradient(180deg,rgba(11,2,24,0) 0%,rgba(11,2,24,.5) 40%,#0B0218 100%)!important}
+/* About Us block on a plain white ground */
+.x3d-sec{background:#fff!important}
