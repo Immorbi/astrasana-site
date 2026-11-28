@@ -1228,3 +1228,15 @@ html:not(.gs) .gr{height:auto} html:not(.gs) .gr-strip,html:not(.gs) .gr-c2,html
 .gr-strip>img:first-child,.gr-strip .gr-glow,.gr-strip .gr-spark{animation-duration:8s!important}
 .gr-strip .gr-orb{background:radial-gradient(circle,rgba(230,221,246,.38) 0%,rgba(166,136,224,.2) 30%,rgba(126,82,204,.08) 55%,rgba(90,34,179,0) 75%);animation-duration:6.5s}
 .gr-cap{will-change:opacity,transform,filter}
+/* near the roots the foot of the screen sinks into shadow over the plant too, so the root tips fade out, as on the reference */
+.gr-fade{position:absolute;left:0;right:0;bottom:0;height:42vh;z-index:2;opacity:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(13,2,32,0) 0%,rgba(13,2,32,.35) 35%,rgba(13,2,32,.75) 70%,#0D0220 100%)}
+.gr-strip{z-index:1}
+
+/* ---------- liquid glass header pills (Chromium): the backdrop is refracted at the rim with a slight colour split, a clear
+   middle, a fine bright edge and a soft top highlight; other browsers keep the frosted blur ---------- */
+html.lg .hd nav a:not(.contact),html.lg .hd .menu-btn{--bb:rgba(255,255,255,.08)!important;--bf:url(#liquid) blur(.6px) saturate(1.5)!important;
+  --bs:inset 0 0 0 1px rgba(255,255,255,.38),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -8px 14px -10px rgba(255,255,255,.35),0 6px 18px -10px rgba(13,2,32,.35)!important}
+html.lg .hd nav a:not(.contact):hover{--bb:rgba(255,255,255,.16)!important}
+html.lg .hd:not(.dark):not(.tint) nav a:not(.contact){color:#1A063A}
+html.lg .hd nav .contact{--bf:url(#liquid) saturate(1.3)!important;--bs:inset 0 0 0 1px rgba(255,255,255,.3),inset 0 1px 0 rgba(255,255,255,.45)!important}

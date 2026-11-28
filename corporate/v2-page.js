@@ -1,5 +1,7 @@
 /* V2 pages: header and phone menu, reveals, map label plates, hero title split; shared by the homepage and the subpages */
 (function(){
+  /* liquid glass on the header pills where the browser can refract the backdrop through an SVG filter (Chromium) */
+  try{ if(/Chrome\//.test(navigator.userAgent)&&!/Edg\/|OPR\//.test('')&&CSS.supports('backdrop-filter','url(#liquid)')) document.documentElement.classList.add('lg'); }catch(e){}
   var hd=document.getElementById('hd'), btn=hd.querySelector('.menu-btn'), menu=document.getElementById('menu');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
