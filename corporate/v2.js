@@ -303,10 +303,10 @@
         gg.addColorStop(0,'rgba(255,255,255,'+(.95*f)+')'); gg.addColorStop(.35,'rgba(203,185,238,'+(.6*f)+')'); gg.addColorStop(1,'rgba(126,82,204,0)');
         sctx.fillStyle=gg; sctx.beginPath(); sctx.arc(o.x,o.y,o.s*4,0,6.283); sctx.fill(); }
       sraf=requestAnimationFrame(spark); }
-    var gvt={t:0}; g.set(gc.slice(1),{autoAlpha:0,y:18,filter:'blur(8px)'}); var gbk={k:0}, gbi=$('img',gb); function gbf(){ var k=gbk.k, H=innerHeight;
+    var gvt={t:0}; g.set(gc.slice(1),{autoAlpha:0,y:18,filter:'blur(8px)'}); var gbe={e:0}, gbk={k:0}, gbi=$('img',gb); function gbf(){ var k=gbk.k, H=innerHeight;
       gb.style.filter='saturate(.62) hue-rotate(14deg) brightness('+(.9-.5*k).toFixed(3)+') contrast(.96)';
       /* each bush has its own depth: nearer ones are softer and travel faster (parallax) */
-      gbi.forEach(function(im,i){ var d=+im.dataset.d||.8; im.style.filter='blur('+((4+6*d)+(10+8*d)*k).toFixed(1)+'px)'; im.style.translate='0 '+(-H*1.05*k*d).toFixed(1)+'px'; }); var e=Math.max(0,Math.min(1,k));
+      gbi.forEach(function(im,i){ var d=+im.dataset.d||.8; im.style.filter='blur('+((4+6*d)+(10+8*d)*k).toFixed(1)+'px)'; var st=(i%7)*.07, q=Math.max(0,Math.min(1,(gbe.e-st)/(1-.42))), en=1-Math.pow(1-q,3); im.style.translate='0 '+(H*1.25*(1-en)-H*1.05*k*d).toFixed(1)+'px'; }); var e=Math.max(0,Math.min(1,k));
       /* the violet veil deepens as the roots come into view */
       if(gvl){ gvl.style.opacity=(e*e*(3-2*e)).toFixed(3); gvl.style.transform='none'; } if(k>0) gv.style.filter='blur('+(7+15*k).toFixed(1)+'px) brightness('+(1-.6*k).toFixed(3)+')'; } gbf();
     var gt=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:gr,start:'top top',end:'+=420%',pin:true,scrub:1.2,anticipatePin:1,invalidateOnRefresh:true}});
@@ -315,7 +315,9 @@
       /* the greenhouse goes soft: only the plant is in focus */
       .fromTo(gv,{filter:'blur(0px)'},{filter:'blur(7px)',duration:.4,ease:'sine.inOut'},.05)
       /* a backdrop of the same plants, softly blurred and graded to the video's greens, takes over from the video */
-      .fromTo(gb,{autoAlpha:0},{autoAlpha:1,duration:.7,ease:'sine.inOut'},.3)
+      /* the bushes behind rise into view from below, tips first, one after another, ahead of the plant in front */
+      .fromTo(gb,{autoAlpha:0},{autoAlpha:1,duration:.15,ease:'none'},.12)
+      .fromTo(gbe,{e:0},{e:1,duration:.75,ease:'none',immediateRender:false,onUpdate:gbf},.12)
       .fromTo(gs,{y:function(){ return innerHeight; }},{y:0,duration:.75,ease:'sine.out'},.75)
       .to(gc[1],{autoAlpha:1,y:0,filter:'blur(0px)',duration:.35,ease:'power1.out'},1.2)
       .to(gs,{y:function(){ return -(gs.offsetHeight-innerHeight); },duration:1.7,ease:'sine.inOut'},1.7)
