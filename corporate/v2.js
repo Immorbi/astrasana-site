@@ -296,34 +296,34 @@
     function spark(){ sraf=0; if(!sctx) return; var r=sc.getBoundingClientRect(), dpr=Math.min(2,devicePixelRatio||1);
       if(sc.width!==Math.round(r.width*dpr)){ sc.width=Math.round(r.width*dpr); sc.height=Math.round(r.height*dpr); }
       var vis=r.bottom>0&&r.top<innerHeight&&glo.s>.05; sctx.clearRect(0,0,sc.width,sc.height); if(!vis&&!sp.length) return;
-      if(vis&&Math.random()<.55) for(var n=0;n<1;n++){ var q=RP[(Math.random()*RP.length)|0]; if(q[1]<.77||Math.random()>glo.s) continue;
+      if(vis&&Math.random()<.35) for(var n=0;n<1;n++){ var q=RP[(Math.random()*RP.length)|0]; if(q[1]<.77||Math.random()>glo.s) continue;
         sp.push({x:q[0]*sc.width,y:q[1]*sc.height,vx:(Math.random()-.5)*.12*dpr,vy:-(.08+Math.random()*.22)*dpr,l:0,L:170+Math.random()*160,s:(.7+Math.random()*1.3)*dpr,ph:Math.random()*6.28}); }
       for(var m=sp.length-1;m>=0;m--){ var o=sp[m]; o.l++; o.x+=o.vx+Math.sin(o.ph+o.l*.035)*.12*dpr; o.y+=o.vy; if(o.l>o.L){ sp.splice(m,1); continue; }
         var u=o.l/o.L, f=Math.pow(Math.sin(Math.PI*u),2), gg=sctx.createRadialGradient(o.x,o.y,0,o.x,o.y,o.s*4);
         gg.addColorStop(0,'rgba(255,255,255,'+(.95*f)+')'); gg.addColorStop(.35,'rgba(203,185,238,'+(.6*f)+')'); gg.addColorStop(1,'rgba(126,82,204,0)');
         sctx.fillStyle=gg; sctx.beginPath(); sctx.arc(o.x,o.y,o.s*4,0,6.283); sctx.fill(); }
       sraf=requestAnimationFrame(spark); }
-    var gvt={t:0}; g.set(gc.slice(1),{autoAlpha:0,y:30}); var gbk={k:0}, gbi=$('img',gb); function gbf(){ var k=gbk.k, H=innerHeight;
+    var gvt={t:0}; g.set(gc.slice(1),{autoAlpha:0,y:18,filter:'blur(8px)'}); var gbk={k:0}, gbi=$('img',gb); function gbf(){ var k=gbk.k, H=innerHeight;
       gb.style.filter='saturate(.62) hue-rotate(14deg) brightness('+(.9-.5*k).toFixed(3)+') contrast(.96)';
       /* each bush has its own depth: nearer ones are softer and travel faster (parallax) */
       gbi.forEach(function(im,i){ var d=+im.dataset.d||.8; im.style.filter='blur('+((4+6*d)+(10+8*d)*k).toFixed(1)+'px)'; im.style.translate='0 '+(-H*.32*k*d).toFixed(1)+'px'; }); var e=Math.max(0,Math.min(1,k));
       /* the violet veil deepens as the roots come into view */
       if(gvl){ gvl.style.opacity=(e*e*(3-2*e)).toFixed(3); gvl.style.transform='none'; } if(k>0) gv.style.filter='blur('+(7+15*k).toFixed(1)+'px) brightness('+(1-.6*k).toFixed(3)+')'; } gbf();
-    var gt=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:gr,start:'top top',end:'+=420%',pin:true,scrub:.5,anticipatePin:1,invalidateOnRefresh:true}});
+    var gt=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:gr,start:'top top',end:'+=420%',pin:true,scrub:1.2,anticipatePin:1,invalidateOnRefresh:true}});
     gt.to(gvt,{t:1,duration:1.2,onUpdate:function(){ var d=gv.duration; if(d&&isFinite(d)){ gw=Math.min(d-.05,gvt.t*d); gg(); } }},0)
-      .to(gc[0],{autoAlpha:0,y:-30,duration:.2},.75)
+      .to(gc[0],{autoAlpha:0,y:-14,filter:'blur(8px)',duration:.35,ease:'power1.inOut'},.7)
       /* the greenhouse goes soft: only the plant is in focus */
-      .fromTo(gv,{filter:'blur(0px)'},{filter:'blur(7px)',duration:.25,ease:'power1.out'},.05)
+      .fromTo(gv,{filter:'blur(0px)'},{filter:'blur(7px)',duration:.4,ease:'sine.inOut'},.05)
       /* a backdrop of the same plants, softly blurred and graded to the video's greens, takes over from the video */
-      .fromTo(gb,{autoAlpha:0},{autoAlpha:1,duration:.45,ease:'power1.inOut'},.35)
-      .fromTo(gs,{y:function(){ return innerHeight; }},{y:0,duration:.55,ease:'power2.out'},.8)
-      .to(gc[1],{autoAlpha:1,y:0,duration:.2},1.2)
-      .to(gs,{y:function(){ return -(gs.offsetHeight-innerHeight); },duration:1.6,ease:'power1.inOut'},1.75)
+      .fromTo(gb,{autoAlpha:0},{autoAlpha:1,duration:.7,ease:'sine.inOut'},.3)
+      .fromTo(gs,{y:function(){ return innerHeight; }},{y:0,duration:.75,ease:'sine.out'},.75)
+      .to(gc[1],{autoAlpha:1,y:0,filter:'blur(0px)',duration:.35,ease:'power1.out'},1.2)
+      .to(gs,{y:function(){ return -(gs.offsetHeight-innerHeight); },duration:1.7,ease:'sine.inOut'},1.7)
       /* the lower we go, the softer and darker the greenhouse behind */
       /* the lower we go, the softer and darker the plants behind; they drift up more slowly than the plant in front */
-      .fromTo(gbk,{k:0},{k:1,duration:1.6,ease:'power1.in',immediateRender:false,onUpdate:gbf},1.75)
-      .to(gc[1],{autoAlpha:0,y:-30,duration:.2},2.45)
-      .to(gc[2],{autoAlpha:1,y:0,duration:.2},2.95)
+      .fromTo(gbk,{k:0},{k:1,duration:1.8,ease:'sine.inOut',immediateRender:false,onUpdate:gbf},1.6)
+      .to(gc[1],{autoAlpha:0,y:-14,filter:'blur(8px)',duration:.35,ease:'power1.inOut'},2.35)
+      .to(gc[2],{autoAlpha:1,y:0,filter:'blur(0px)',duration:.4,ease:'power1.out'},2.9)
       .to({},{duration:.55});
     /* the root glow follows the timeline's own clock (a tween at the very end was not rendered reliably while scrubbing) */
     gt.eventCallback('onUpdate',function(){ var t=gt.time(), e=function(x){ x=Math.max(0,Math.min(1,x)); return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2; };

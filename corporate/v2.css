@@ -1222,3 +1222,9 @@ html:not(.gs) .gr{height:auto} html:not(.gs) .gr-strip,html:not(.gs) .gr-c2,html
 @keyframes gr-orb{0%,100%{scale:.92} 50%{scale:1.08}}
 @media (max-width:760px){ .gr-strip .gr-orb{left:50%} }
 @media (prefers-reduced-motion:reduce){ .gr-strip .gr-orb{animation:none} }
+/* calmer motion: smaller sways, a barely-there stir of the plant, a softer light at the root */
+@keyframes gr-sway2{0%{rotate:calc(-.6 * var(--am,1.5deg))} 100%{rotate:calc(.6 * var(--am,1.5deg))}}
+@keyframes gr-stir{0%,100%{rotate:0deg} 30%{rotate:.35deg} 60%{rotate:-.25deg} 85%{rotate:.12deg}}
+.gr-strip>img:first-child,.gr-strip .gr-glow,.gr-strip .gr-spark{animation-duration:8s!important}
+.gr-strip .gr-orb{background:radial-gradient(circle,rgba(230,221,246,.38) 0%,rgba(166,136,224,.2) 30%,rgba(126,82,204,.08) 55%,rgba(90,34,179,0) 75%);animation-duration:6.5s}
+.gr-cap{will-change:opacity,transform,filter}
