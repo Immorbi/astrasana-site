@@ -322,13 +322,13 @@
       if(gvl){ gvl.style.opacity=(e*e*(3-2*e)).toFixed(3); gvl.style.transform='none'; } if(k>0) gv.style.filter='blur('+(7+15*k).toFixed(1)+'px) brightness('+(1-.6*k).toFixed(3)+')'; } gbf();
     var gt=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:gr,start:'top top',end:'+=420%',pin:true,scrub:.5,anticipatePin:1,invalidateOnRefresh:true}});
     gt.to(gvt,{t:1,duration:1.2,onUpdate:function(){ var d=gv.duration; if(d&&isFinite(d)){ gw=Math.min(d-.05,gvt.t*d); gg(); } }},0)
-      .to(gc[0],{autoAlpha:0,y:-30,duration:.2},1.05)
+      .to(gc[0],{autoAlpha:0,y:-30,duration:.2},.75)
       /* the greenhouse goes soft: only the plant is in focus */
-      .fromTo(gv,{filter:'blur(0px)'},{filter:'blur(7px)',duration:.55,ease:'power1.inOut'},.55)
+      .fromTo(gv,{filter:'blur(0px)'},{filter:'blur(7px)',duration:.4,ease:'power1.inOut'},.3)
       /* a backdrop of the same plants, softly blurred and graded to the video's greens, takes over from the video */
       .fromTo(gb,{autoAlpha:0},{autoAlpha:1,duration:.45,ease:'power1.inOut'},.85)
-      .fromTo(gs,{y:function(){ return innerHeight; }},{y:0,duration:.5,ease:'power2.out'},1.1)
-      .to(gc[1],{autoAlpha:1,y:0,duration:.2},1.5)
+      .fromTo(gs,{y:function(){ return innerHeight; }},{y:0,duration:.55,ease:'power2.out'},.8)
+      .to(gc[1],{autoAlpha:1,y:0,duration:.2},1.2)
       .to(gs,{y:function(){ return -(gs.offsetHeight-innerHeight); },duration:1.6,ease:'power1.inOut'},1.75)
       /* the lower we go, the softer and darker the greenhouse behind */
       /* the lower we go, the softer and darker the plants behind; they drift up more slowly than the plant in front */
