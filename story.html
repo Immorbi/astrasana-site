@@ -1,6 +1,34 @@
 <!doctype html>
 <html data-graphite="1" lang="en">
 <head>
+<style id="story-light">/* ---------- light theme (default; ?theme=dark keeps the original): the WebGL stage is drawn as before and turned to its
+   light counterpart with an inversion plus a half-turn of hue (violets stay violet, the dark ground becomes a pale lilac, glows
+   become ink); the HTML layer gets light tokens and light plates ---------- */
+html.light{--bg:#F3F0F5; --bg-2:#ECE6F6; --surface:#fff; --line:rgba(67,18,145,.12); --line-2:rgba(67,18,145,.22);
+  --fg:#1A063A; --fg-2:rgba(26,6,58,.78); --fg-3:rgba(26,6,58,.56); --acc:#5A22B3; --acc-h:#431291; --acc-l:#431291; --acc-d:#E6DDF6; --acc-dd:#F3F0F5; --pilot:#5A22B3; color-scheme:light}
+html.light #hist-gl{filter:invert(1) hue-rotate(180deg) contrast(1.14) saturate(1.2)}
+html.light .text-shade{background:radial-gradient(58% 64% at 18% 50%,rgba(243,240,245,.92),rgba(243,240,245,.82) 22%,rgba(243,240,245,.6) 40%,rgba(243,240,245,.34) 58%,rgba(243,240,245,.14) 76%,rgba(243,240,245,0))!important}
+html.light .hist-stage::after{background:linear-gradient(rgba(243,240,245,0),rgba(243,240,245,.8) 55%,var(--bg))!important}
+html.light .hlbl,html.light .hlbl.card{color:var(--fg-2);background:rgba(255,255,255,.88);box-shadow:inset 0 0 0 1px rgba(67,18,145,.2),0 8px 24px -14px rgba(26,6,58,.35)}
+html.light .hlbl b{color:var(--fg)}
+html.light .hlbl.gtag{background:rgba(255,255,255,.9);box-shadow:inset 0 0 0 1px rgba(67,18,145,.25),0 8px 24px -14px rgba(26,6,58,.35)}
+html.light .hlbl.gtag.hq,html.light .hlbl.hq{background:#431291;color:#fff;box-shadow:0 10px 26px -12px rgba(67,18,145,.6)}
+html.light .hlbl.hq b,html.light .hlbl.gtag.hq b{color:#fff}
+html.light .mlbl{color:rgba(42,14,92,.78);text-shadow:0 0 6px #F3F0F5,0 0 12px #F3F0F5}
+html.light .mlbl.big{color:#1A063A} html.light .mlbl.lake{color:rgba(90,34,179,.8)}
+html.light .jr-steps li{background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 1px rgba(26,110,90,.28)}
+html.light .jr-steps li.cur{box-shadow:inset 0 0 0 1px #1E7A64,0 10px 24px -12px rgba(26,110,90,.45)}
+html.light .jp-edge{background:rgba(255,255,255,.9)!important;box-shadow:inset 0 0 0 1px rgba(67,18,145,.3)!important}
+html.light .route-steps{background:rgba(255,255,255,.9);box-shadow:inset 0 0 0 1px var(--line-2),0 10px 30px -16px rgba(26,6,58,.4)}
+html.light .media{box-shadow:0 0 0 1px rgba(67,18,145,.2),0 24px 64px -28px rgba(26,6,58,.45)}
+html.light .media.plogo{background:rgba(255,255,255,.95)}
+html.light .news-card::before,html.light .pl::before{box-shadow:inset 0 0 0 1px var(--line-2),0 24px 48px -28px rgba(26,6,58,.3)!important}
+html.light .prodgrid .pico svg{stroke:#431291!important;filter:none!important}
+html.light .pc-t b{color:#1A063A!important} html.light .pc-t span{color:rgba(26,6,58,.6)!important}
+html.light select option{background:#fff;color:#1A063A}
+html.light .nav .wrap::before,html.light .nav.solid .wrap::before{background:rgba(255,255,255,.88);box-shadow:inset 0 0 0 1px var(--line-2),0 16px 40px -20px rgba(26,6,58,.3)}
+</style>
+<script>/* light unless asked for the dark original; window.__L lets the scene swap its mint accents for violets */ if(!/[?&]theme=dark\b/.test(location.search)){ document.documentElement.classList.add('light'); window.__L=true; }</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="land/favicon.svg" type="image/svg+xml"><title>Astrasana Story</title>
@@ -360,33 +388,7 @@ html{scroll-padding-top:96px}
 
 </style>
 <style>/* the product portfolio grid is not shown */.prodgrid{display:none!important}</style>
-<style>.vtog{display:inline-flex;align-items:center;gap:2px;padding:3px;margin-right:12px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(196,176,255,.28)}.vtog a{padding:6px 12px;border-radius:8px;font-size:14px;line-height:1;color:rgba(243,238,235,.7);text-decoration:none;transition:background .2s,color .2s}.vtog a:hover{color:#f3eeeb}.vtog a.on{background:rgba(196,176,255,.18);color:#f3eeeb}@media (max-width:1240px){.vtog{margin-left:auto}}@media (pointer:coarse){.vtog a{padding:14px 14px}}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet"><style id="sg-fonts">h1,h2,h3,.h1,.yr,.hist-intro h1,.pc b,.news-card b,.prodgrid .pc b,.hlbl b,.tile h3,.cards h3{font-family:"Montserrat",ui-sans-serif,system-ui,sans-serif}h1,.h1,.hist-intro h1{font-weight:700!important;letter-spacing:-.015em}h2,.yr{font-weight:600!important;letter-spacing:-.01em}h3,.pc b,.news-card b{font-weight:600!important}</style><style id="fix-news">.news-card img,.news-card img[src*=sanity],.news-card img[src*=graeub]{height:56px!important;width:200px!important;max-width:100%;object-fit:contain;object-position:left center;flex:none}</style><style id="fix-noblur">.hist-list li .yr,.hist-list li h3,.hist-list li p,.hist-list li a,.hist-intro>*,.logo-intro>*,.hist-list li .ln,.hist-intro .sw,.hist-stage.ia .hist-intro .ifacts{filter:none!important}</style><style id="fix-textside">@media (min-width:1001px){html:not(.no3d) .hist-list li:not([data-i="10"]){left:max(var(--gut),6vw);bottom:auto;top:50%;width:min(500px,36vw);text-align:left;transform:translate(0,calc(-50% + 14px))}html:not(.no3d) .hist-list li.on:not([data-i="10"]){transform:translate(0,-50%)}html:not(.no3d) .hist-list li:not([data-i="10"]) p{margin-left:0}html:not(.no3d) .hist-list li:not([data-i="10"]) .yr{font-size:clamp(40px,4.4vw,72px)}html:not(.no3d) .hist-list li[data-i="10"]{left:50%;top:auto;bottom:9vh;width:min(660px,calc(100% - 2 * var(--gut)));text-align:center;transform:translate(-50%,14px)}html:not(.no3d) .hist-list li[data-i="10"].on{transform:translate(-50%,0)}html:not(.no3d) .hist-list li[data-i="10"] p{margin-left:auto;margin-right:auto}}</style><style id="fix-sidelbl">.hlbl{transition:opacity .4s ease,translate .5s cubic-bezier(.23,1,.32,1)}.hlbl.side-r{translate:calc(50% + 30px) 50%}.hlbl.side-l{translate:calc(-50% - 30px) 50%}</style><style id="fix-introjump">.hist-stage.ia .hist-intro .ifacts{max-height:200px!important;margin-top:var(--s4)!important;visibility:hidden}.hist-intro .ifacts{visibility:visible}</style><style id="fix-holds">html:not(.no3d) .hist-track{height:907vh}</style><style id="story-light">/* ---------- light theme (default; ?theme=dark keeps the original): the WebGL stage is drawn as before and turned to its
-   light counterpart with an inversion plus a half-turn of hue (violets stay violet, the dark ground becomes a pale lilac, glows
-   become ink); the HTML layer gets light tokens and light plates ---------- */
-html.light{--bg:#F3F0F5; --bg-2:#ECE6F6; --surface:#fff; --line:rgba(67,18,145,.12); --line-2:rgba(67,18,145,.22);
-  --fg:#1A063A; --fg-2:rgba(26,6,58,.78); --fg-3:rgba(26,6,58,.56); --acc:#5A22B3; --acc-h:#431291; --acc-l:#431291; --acc-d:#E6DDF6; --acc-dd:#F3F0F5; --pilot:#5A22B3; color-scheme:light}
-html.light #hist-gl{filter:invert(1) hue-rotate(180deg)}
-html.light .text-shade{background:radial-gradient(58% 64% at 18% 50%,rgba(243,240,245,.92),rgba(243,240,245,.82) 22%,rgba(243,240,245,.6) 40%,rgba(243,240,245,.34) 58%,rgba(243,240,245,.14) 76%,rgba(243,240,245,0))!important}
-html.light .hist-stage::after{background:linear-gradient(rgba(243,240,245,0),rgba(243,240,245,.8) 55%,var(--bg))!important}
-html.light .hlbl,html.light .hlbl.card{color:var(--fg-2);background:rgba(255,255,255,.88);box-shadow:inset 0 0 0 1px rgba(67,18,145,.2),0 8px 24px -14px rgba(26,6,58,.35)}
-html.light .hlbl b{color:var(--fg)}
-html.light .hlbl.gtag{background:rgba(255,255,255,.9);box-shadow:inset 0 0 0 1px rgba(67,18,145,.25),0 8px 24px -14px rgba(26,6,58,.35)}
-html.light .hlbl.gtag.hq,html.light .hlbl.hq{background:#431291;color:#fff;box-shadow:0 10px 26px -12px rgba(67,18,145,.6)}
-html.light .hlbl.hq b,html.light .hlbl.gtag.hq b{color:#fff}
-html.light .mlbl{color:rgba(42,14,92,.78);text-shadow:0 0 6px #F3F0F5,0 0 12px #F3F0F5}
-html.light .mlbl.big{color:#1A063A} html.light .mlbl.lake{color:rgba(90,34,179,.8)}
-html.light .jr-steps li{background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 1px rgba(26,110,90,.28)}
-html.light .jr-steps li.cur{box-shadow:inset 0 0 0 1px #1E7A64,0 10px 24px -12px rgba(26,110,90,.45)}
-html.light .jp-edge{background:rgba(255,255,255,.9)!important;box-shadow:inset 0 0 0 1px rgba(67,18,145,.3)!important}
-html.light .route-steps{background:rgba(255,255,255,.9);box-shadow:inset 0 0 0 1px var(--line-2),0 10px 30px -16px rgba(26,6,58,.4)}
-html.light .media{box-shadow:0 0 0 1px rgba(67,18,145,.2),0 24px 64px -28px rgba(26,6,58,.45)}
-html.light .media.plogo{background:rgba(255,255,255,.95)}
-html.light .news-card::before,html.light .pl::before{box-shadow:inset 0 0 0 1px var(--line-2),0 24px 48px -28px rgba(26,6,58,.3)!important}
-html.light .prodgrid .pico svg{stroke:#431291!important;filter:none!important}
-html.light .pc-t b{color:#1A063A!important} html.light .pc-t span{color:rgba(26,6,58,.6)!important}
-html.light select option{background:#fff;color:#1A063A}
-</style>
-<script>/* light unless asked for the dark original */ if(!/[?&]theme=dark\b/.test(location.search)) document.documentElement.classList.add('light');</script>
+<style>.vtog{display:inline-flex;align-items:center;gap:2px;padding:3px;margin-right:12px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(196,176,255,.28)}.vtog a{padding:6px 12px;border-radius:8px;font-size:14px;line-height:1;color:rgba(243,238,235,.7);text-decoration:none;transition:background .2s,color .2s}.vtog a:hover{color:#f3eeeb}.vtog a.on{background:rgba(196,176,255,.18);color:#f3eeeb}@media (max-width:1240px){.vtog{margin-left:auto}}@media (pointer:coarse){.vtog a{padding:14px 14px}}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet"><style id="sg-fonts">h1,h2,h3,.h1,.yr,.hist-intro h1,.pc b,.news-card b,.prodgrid .pc b,.hlbl b,.tile h3,.cards h3{font-family:"Montserrat",ui-sans-serif,system-ui,sans-serif}h1,.h1,.hist-intro h1{font-weight:700!important;letter-spacing:-.015em}h2,.yr{font-weight:600!important;letter-spacing:-.01em}h3,.pc b,.news-card b{font-weight:600!important}</style><style id="fix-news">.news-card img,.news-card img[src*=sanity],.news-card img[src*=graeub]{height:56px!important;width:200px!important;max-width:100%;object-fit:contain;object-position:left center;flex:none}</style><style id="fix-noblur">.hist-list li .yr,.hist-list li h3,.hist-list li p,.hist-list li a,.hist-intro>*,.logo-intro>*,.hist-list li .ln,.hist-intro .sw,.hist-stage.ia .hist-intro .ifacts{filter:none!important}</style><style id="fix-textside">@media (min-width:1001px){html:not(.no3d) .hist-list li:not([data-i="10"]){left:max(var(--gut),6vw);bottom:auto;top:50%;width:min(500px,36vw);text-align:left;transform:translate(0,calc(-50% + 14px))}html:not(.no3d) .hist-list li.on:not([data-i="10"]){transform:translate(0,-50%)}html:not(.no3d) .hist-list li:not([data-i="10"]) p{margin-left:0}html:not(.no3d) .hist-list li:not([data-i="10"]) .yr{font-size:clamp(40px,4.4vw,72px)}html:not(.no3d) .hist-list li[data-i="10"]{left:50%;top:auto;bottom:9vh;width:min(660px,calc(100% - 2 * var(--gut)));text-align:center;transform:translate(-50%,14px)}html:not(.no3d) .hist-list li[data-i="10"].on{transform:translate(-50%,0)}html:not(.no3d) .hist-list li[data-i="10"] p{margin-left:auto;margin-right:auto}}</style><style id="fix-sidelbl">.hlbl{transition:opacity .4s ease,translate .5s cubic-bezier(.23,1,.32,1)}.hlbl.side-r{translate:calc(50% + 30px) 50%}.hlbl.side-l{translate:calc(-50% - 30px) 50%}</style><style id="fix-introjump">.hist-stage.ia .hist-intro .ifacts{max-height:200px!important;margin-top:var(--s4)!important;visibility:hidden}.hist-intro .ifacts{visibility:visible}</style><style id="fix-holds">html:not(.no3d) .hist-track{height:907vh}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -2138,7 +2140,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
      a glass cultivation module with one plant; a translucent capsule through three glass rings; the patient frame, drawn out of the end of the line.
      The patient is a glass figure in an oval glass shell, no photo. */
 
-  var jr=(function(){ var MINT=0x9fe8d2, GLASS=0xcfe9e2;
+  var jr=(function(){ var MINT=(window.__L?0xb9a8f5:0x9fe8d2), GLASS=(window.__L?0xd9d2f2:0xcfe9e2);
     var jg=new THREE.Group(); jg.visible=false; scene.add(jg);
     /* the journey now happens on the map itself, at real scale: one unit of jg is one metre, the group sits on the Swiss plate at Tagelswangen
        and its x axis points along the real direction to Kloten. Geography (roads, buildings, the truck's route) comes from OpenStreetMap (land/vendor/local.js). */
@@ -2163,14 +2165,14 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
     function photoFrame(w,h,par,startCorner){ var g=new THREE.Group(); par.add(g); var pts=rr(w,h,.7).getPoints(24);
       if(startCorner){ var k=0, best=1e9; pts.forEach(function(p,i){ var d=(p.x+w/2)*(p.x+w/2)+(p.y+h*.15)*(p.y+h*.15); if(d<best){ best=d; k=i; } }); pts=pts.slice(k).concat(pts.slice(0,k)); }
       pts.push(pts[0].clone());
-      var lg=new THREE.BufferGeometry().setFromPoints(pts.map(function(p){ return new THREE.Vector3(p.x,p.y,.06); })), line=new THREE.Line(lg,new THREE.LineBasicMaterial({color:0xe6fff6,transparent:true,opacity:.95,fog:false})); g.add(line);
+      var lg=new THREE.BufferGeometry().setFromPoints(pts.map(function(p){ return new THREE.Vector3(p.x,p.y,.06); })), line=new THREE.Line(lg,new THREE.LineBasicMaterial({color:(window.__L?0xeee8ff:0xe6fff6),transparent:true,opacity:.95,fog:false})); g.add(line);
       var halo=new THREE.Line(lg,new THREE.LineBasicMaterial({color:MINT,transparent:true,opacity:.35,blending:THREE.AdditiveBlending,fog:false})); halo.scale.setScalar(1.012); g.add(halo);
       var surf=new THREE.Mesh(new THREE.ShapeGeometry(rr(w-.16,h-.16,.62),12),new THREE.MeshBasicMaterial({color:0x1b1626,transparent:true,opacity:.62,fog:false})); g.add(surf);
       var glassP=new THREE.Mesh(new THREE.ShapeGeometry(rr(w,h,.7),12),new THREE.MeshStandardMaterial({color:GLASS,metalness:.2,roughness:.05,transparent:true,opacity:.06,depthWrite:false,fog:false})); glassP.position.z=.08; g.add(glassP);
       return {g:g,line:line,halo:halo,n:pts.length,surf:surf,glass:glassP}; }
     function pool(x,y,z,s,col,op){ var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:col,transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false,fog:false})); sp.position.set(x,y,z); sp.scale.set(s,s*.7,1); sp.renderOrder=-1; jg.add(sp); return sp; }
     /* soft light behind the objects so glass and line separate from the background */
-    var pools=[pool(-56,2,-6,1,0x3d3b48,0),pool(-44,1,-9,40,0x3f8f7c,0),pool(12.5,2,-7,28,0x3f8f7c,0),pool(44,0,-9,40,0x3d3b48,0)];
+    var pools=[pool(-56,2,-6,1,0x3d3b48,0),pool(-44,1,-9,40,(window.__L?0x6a5ab8:0x3f8f7c),0),pool(12.5,2,-7,28,(window.__L?0x6a5ab8:0x3f8f7c),0),pool(44,0,-9,40,0x3d3b48,0)];
     /* the route: one thin line with a white core, a soft mint halo, and a pulse that runs with the scroll */
     var MAPC=new THREE.Vector3(50,-3,-8), MK=11.5, MKY=16.6, MAPR=-.98; var MAPM=new THREE.Matrix4().compose(MAPC,new THREE.Quaternion().setFromEuler(new THREE.Euler(MAPR,0,0)),new THREE.Vector3(1,1,1));
     function mapL(lon,lat,z){ return new THREE.Vector3((lon-8.23)*MK,(lat-46.8)*MKY,z||0); } function mapP(lon,lat,z){ return mapL(lon,lat,z).applyMatrix4(MAPM); }
@@ -2281,7 +2283,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
       var potM=new THREE.MeshBasicMaterial({color:0x24232b,transparent:true,opacity:0,fog:true}); room.add(new THREE.Mesh(BGU.mergeBufferGeometries(pots),potM)); room.userData.pot=potM;
       function lines(arr,col,key){ var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));
         var l=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:col,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:true})); room.add(l); room.userData[key]=l; }
-      lines(ledPts,0x8ff5c8,'led'); lines(frame,0xa98cf0,'frame'); lines(det,0x9b86e0,'det'); lines(green,0x7df0bd,'green'); lines(net,0xc9c0f5,'net'); })();
+      lines(ledPts,(window.__L?0xb3a2f5:0x8ff5c8),'led'); lines(frame,0xa98cf0,'frame'); lines(det,0x9b86e0,'det'); lines(green,(window.__L?0xa894f2:0x7df0bd),'green'); lines(net,0xc9c0f5,'net'); })();
     /* greenhouse-detail */ (function(){ if(!room.userData.frame) return;
       var X0=-64, X1=-3, C=.6, W=5.6, FL=-3.7, EV=4.4, RG=8.6, N=20, dx=(X1-X0)/N, UY=-.4;
       var glaze=[], vent=[], wire=[], pipe=[], drain=[], door=[], fan=[];
@@ -2310,7 +2312,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
       var parts=[];
       function lines(arr,col,base){ var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));
         var m=new THREE.LineBasicMaterial({color:col,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:true}); var o=new THREE.LineSegments(g,m); room.add(o); parts.push([o,m,base]); }
-      lines(glaze,0x8f78e0,.55); lines(vent,0xc2b2ff,.8); lines(wire,0x9b86e0,.5); lines(pipe,0x7df0bd,.55); lines(drain,0x9b86e0,.55); lines(door,0xc2b2ff,.9); lines(fan,0xb6a6f5,.75);
+      lines(glaze,0x8f78e0,.55); lines(vent,0xc2b2ff,.8); lines(wire,0x9b86e0,.5); lines(pipe,(window.__L?0xa894f2:0x7df0bd),.55); lines(drain,0x9b86e0,.55); lines(door,0xc2b2ff,.9); lines(fan,0xb6a6f5,.75);
       /* LED fixtures: one merged set of thin glowing bars */
       var bars=[]; [-1,1].forEach(function(sd){ for(var i=0;i<N;i++){ var b=new THREE.BoxGeometry(2.5,.04,.14); b.translate(X0+i*dx+dx/2,2.6,C+sd*3.95); bars.push(b); } });
       var barM=new THREE.MeshBasicMaterial({color:0xe6dcff,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:true});
@@ -2323,7 +2325,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
       var ref=room.userData.frame.material;
       parts.forEach(function(q){ q[0].onBeforeRender=function(){ q[1].opacity=q[2]*Math.min(1,ref.opacity/.35); }; }); })();
     /* light at the far end of the greenhouse */
-    var endGlow=pool(X1G+3,-1.2,.6,26,0x9fe8d2,0); pools.push(endGlow);
+    var endGlow=pool(X1G+3,-1.2,.6,26,(window.__L?0xb9a8f5:0x9fe8d2),0); pools.push(endGlow);
     /* violet grow light washing over the racks */
     var growGlow=pool(-44,4,-12,46,0x5c5868,0); pools.push(growGlow);
     /* 3. the product: a small glass sprout that leaves the grow room and travels along the line */
@@ -2391,7 +2393,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
       p.push(-W/2,H,D/2,W/2,H,D/2, W/2,H,D/2,W/2,H,-D/2, -W/2,0,D/2,-W/2,H,D/2, W/2,0,D/2,W/2,H,D/2, W/2,0,-D/2,W/2,H,-D/2);
       var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));
       var l=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0xc9c2ff,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false})); hq.add(l); hq.userData.lines=l;
-      var door=new THREE.Mesh(new THREE.PlaneGeometry(2.2,2.6),new THREE.MeshBasicMaterial({color:0x9fe8d2,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false})); door.position.set(0,1.3,D/2+.05); hq.add(door); hq.userData.door=door; })();
+      var door=new THREE.Mesh(new THREE.PlaneGeometry(2.2,2.6),new THREE.MeshBasicMaterial({color:(window.__L?0xb9a8f5:0x9fe8d2),transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false})); door.position.set(0,1.3,D/2+.05); hq.add(door); hq.userData.door=door; })();
     /* 4b. the warehouse in Kloten: a glass hall with three loading gates under a canopy; the middle gate rolls up and the truck drives in */
     var wh=new THREE.Group(); wh.position.copy(WH.gate).setY(-3.7); wh.rotation.y=Math.atan2(-WH.e.z,WH.e.x); jg.add(wh); var whMats=[], whLines=[];
     (function(){ var L=WH.L, Wd=WH.Wd, H=WH.H, gw=5.6, gh=5.6, gm=glassMat({rim:.9,body:'vec3(.16,.1,.34)',a:'.2',side:THREE.DoubleSide}); whMats.push(gm);
@@ -2409,14 +2411,14 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
       [-8,0,8].forEach(function(z){ rect(-.03,0,gh,z-gw/2,z+gw/2); });
       sg(-3,6,-Wd/2+1,-3,6,Wd/2-1); sg(-3,6,-Wd/2+1,0,6.4,-Wd/2+1); sg(-3,6,Wd/2-1,0,6.4,Wd/2-1); sg(-3,6,-Wd/2+1,-3,5.8,-Wd/2+1); sg(-3,6,Wd/2-1,-3,5.8,Wd/2-1);
       var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); var lm0=new THREE.LineBasicMaterial({color:0xd6ccff,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}); wh.add(new THREE.LineSegments(g,lm0)); whLines.push([lm0,.7]);
-      /* a mint band along the front edge of the roof marks the building from far away */ var bm=new THREE.LineBasicMaterial({color:0x9fe8d2,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}), bg2=new THREE.BufferGeometry(); bg2.setAttribute('position',new THREE.Float32BufferAttribute([-.05,H+.3,-Wd/2,-.05,H+.3,Wd/2, -.05,H*.72+.1,-gw/2-2,-.05,H*.72+.1,gw/2+2, 0,H+.3,-Wd/2,L,H+.3,-Wd/2, 0,H+.3,Wd/2,L,H+.3,Wd/2],3)); wh.add(new THREE.LineSegments(bg2,bm)); whLines.push([bm,1]);
+      /* a mint band along the front edge of the roof marks the building from far away */ var bm=new THREE.LineBasicMaterial({color:(window.__L?0xb9a8f5:0x9fe8d2),transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}), bg2=new THREE.BufferGeometry(); bg2.setAttribute('position',new THREE.Float32BufferAttribute([-.05,H+.3,-Wd/2,-.05,H+.3,Wd/2, -.05,H*.72+.1,-gw/2-2,-.05,H*.72+.1,gw/2+2, 0,H+.3,-Wd/2,L,H+.3,-Wd/2, 0,H+.3,Wd/2,L,H+.3,Wd/2],3)); wh.add(new THREE.LineSegments(bg2,bm)); whLines.push([bm,1]);
       [-8,8].forEach(function(z){ var cd=new THREE.Mesh(new THREE.PlaneGeometry(gw,gh),fm(0x2a2160)); cd.rotation.y=Math.PI/2; cd.position.set(-.04,gh/2,z); wh.add(cd); });
       /* the roll-up door of the middle gate, and a mint glow on the floor inside */
       var dm=new THREE.MeshBasicMaterial({color:0x2a2160,transparent:true,opacity:0,side:THREE.DoubleSide,fog:false}), door=new THREE.Mesh(new THREE.PlaneGeometry(gw,gh),dm); door.geometry.translate(0,-gh/2,0); door.rotation.y=Math.PI/2; door.position.set(-.05,gh,0); wh.add(door); whLines.push([dm,.95]);
       var sl=[]; for(var y=.35;y<gh;y+=.35) sl.push(-gw/2,-y,.02,gw/2,-y,.02, -gw/2,-y,-.02,gw/2,-y,-.02); var sgm=new THREE.BufferGeometry(); sgm.setAttribute('position',new THREE.Float32BufferAttribute(sl,3)); var slm=new THREE.LineBasicMaterial({color:0xb9b0ff,transparent:true,opacity:0,fog:false}); door.add(new THREE.LineSegments(sgm,slm)); whLines.push([slm,.6]);
-      var fl=new THREE.Mesh(new THREE.PlaneGeometry(L-2,Wd-2),new THREE.MeshBasicMaterial({color:0x9fe8d2,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false})); fl.rotation.x=-Math.PI/2; fl.position.set(L/2,.05,0); wh.add(fl);
+      var fl=new THREE.Mesh(new THREE.PlaneGeometry(L-2,Wd-2),new THREE.MeshBasicMaterial({color:(window.__L?0xb9a8f5:0x9fe8d2),transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false})); fl.rotation.x=-Math.PI/2; fl.position.set(L/2,.05,0); wh.add(fl);
       wh.userData={door:door,floor:fl.material}; })();
-    var whGlow=pool(0,0,0,22,0x9fe8d2,0); whGlow.position.copy(WH.gate).addScaledVector(WH.e,10).setY(2); pools.push(whGlow);
+    var whGlow=pool(0,0,0,22,(window.__L?0xb9a8f5:0x9fe8d2),0); whGlow.position.copy(WH.gate).addScaledVector(WH.e,10).setY(2); pools.push(whGlow);
     /* the local map: real roads, railway, runways and buildings between Tagelswangen and Kloten. Each layer appears as the camera comes down, the way a web map adds detail as you zoom */
     var lm=new THREE.Group(); jg.add(lm); var lmL=[], lmB=null, lmE=null, lmR=null, uLF={value:new THREE.Vector2(.05,.1)};
     /* map lines fade with distance like haze on a web map, so the many streets toward the horizon do not pile up into a bright band */
@@ -2445,7 +2447,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
       var eg=new THREE.BufferGeometry(); eg.setAttribute('position',new THREE.Float32BufferAttribute(E,3)); lmE=hazeMat(0xc4b9f7); lm.add(new THREE.LineSegments(eg,lmE));
       var rg=new THREE.BufferGeometry(); rg.setAttribute('position',new THREE.Float32BufferAttribute(R,3)); lmR=hazeMat(0x8d81dc); lm.add(new THREE.LineSegments(rg,lmR)); })();
     /* a soft glow that marks the truck when the camera is high above it */
-    var truckGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xc9fff0,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false,fog:false})); truckGlow.renderOrder=6; jg.add(truckGlow);
+    var truckGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:(window.__L?0xd6ccff:0xc9fff0),transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false,fog:false})); truckGlow.renderOrder=6; jg.add(truckGlow);
     /* the gate clips the truck so it disappears into the hall instead of showing through the wall */
     var gatePlane=new THREE.Plane(new THREE.Vector3(1,0,0),1e9), gateN=new THREE.Vector3(), gateW=new THREE.Vector3(); renderer.localClippingEnabled=true;
     /* 5. the delivery map: Switzerland, large and laid back in perspective, filled with points like the globe.
@@ -2491,7 +2493,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
     /* partner pharmacies from the client's list (Google Maps pins), name, lon, lat */
     var PH=[['Rosengarten Apotheke, Kloten',8.6310,47.4430],['Stauffacher-Apotheke, Zurich',8.5279,47.3730],['Apotheke Unitobler, Bern',7.4301,46.9551],['Alpstein Apotheke, Swiss Bio Pharma',9.2849,47.3539],['Apotheke Sumiswald',7.7444,47.0291],['Apotheke zur Waage, Basel',7.5894,47.5775],['Farmacia Camorino',9.0015,46.1670],['Farmacia Cattaneo, Lugano',8.9510,46.0046],['Farmacia Fenice, Bellinzona',9.0139,46.1784],['Farmacia Fiore, Locarno',8.7879,46.1685],['Farmacia Internazionale dr. Merloni',9.0316,45.8330],['Farmacia Portone, Bellinzona',9.0231,46.1939],['Farmacia San Nicolao, Lugano',8.9437,46.0059],['TopPharm Apotheke Wuelflingen, Winterthur',8.6936,47.5107],['TopPharm Limmatplatz Apotheke, Zurich',8.5323,47.3839],['Sonnen-Apotheke, Zurich',8.5459,47.3681],['Pharmacie Principale', 6.1437, 46.204],['Pharmacie Amavita Saint-Laurent', 6.6303, 46.5224],['Amavita', 6.9107, 46.4309],['Pharmacie de Quay', 7.3607, 46.2332],['L’Alchimiste', 7.0734, 46.1025],['City Apotheke', 7.9875, 46.3157],['Pharmacie du Bourg', 7.1612, 46.8058],['Bugnon', 6.9298, 46.99],['Amavita', 6.829, 47.1029],['Pharmacie du Tilleul', 7.3436, 47.3653],['Geno', 7.2464, 47.1374],['TopPharm Hirsch Apotheke', 7.5374, 47.2079],['zum Kreuz', 7.9038, 47.35],['TopPharm', 8.0443, 47.3924],['Coop Vitality', 8.307, 47.4764],['Benu', 8.3094, 47.0506],['TopPharm', 8.5151, 47.1657],['Hofmatt Apotheke', 8.6523, 47.021],['Amavita', 8.6438, 46.8806],['Bälliz Apotheke + Drogerie AG', 7.6273, 46.7584],['Portmann', 7.8549, 46.685],['TopPharm', 7.6231, 47.0594],['Tauben Apotheke Drogerie', 8.633, 47.6966],['Passage Apotheke', 8.8963, 47.5574],['Stern Apotheke', 9.3794, 47.4245],['Bahnhof-Apotheke', 8.816, 47.2253],['Apotheke Glarus', 9.0677, 47.039],['Pill Apotheke Grischuna', 9.5318, 46.851],['Amavita', 9.8407, 46.8092],['Amavita', 9.8392, 46.498],['Coop Vitality', 9.1734, 47.6507],['Zentrum Apotheke', 9.4728, 47.1661],['Pharmacie de la Place', 6.641, 46.7788],['Sun Store', 6.2382, 46.3825],['BENU Pharmacie', 7.0577, 46.6183],['Pharmacie Cina', 7.533, 46.2931],['Dropa Illuster', 8.7154, 47.35],['TopPharm St. Peter Apotheke', 9.0445, 47.4625],['Farmacia Liver', 9.0314, 45.8353],['Turm Apotheke', 7.7897, 47.2134],['TopPharm Apotheke Meyer', 8.108, 47.172],['BENU Apotheke', 7.8813, 46.2937]];
     var parcels=[], pinGeo=new THREE.CylinderGeometry(.06,.06,2.6,8), headGeo=new THREE.SphereGeometry(.48,18,12);
-    var pinMat=new THREE.MeshBasicMaterial({color:0xe9fff8,transparent:true,opacity:0,fog:false}); mapMats.push([pinMat,.95]);
+    var pinMat=new THREE.MeshBasicMaterial({color:(window.__L?0xece6ff:0xe9fff8),transparent:true,opacity:0,fog:false}); mapMats.push([pinMat,.95]);
     var parcelGeo=new THREE.SphereGeometry(.62,24,16), parcelMat=glassMat({rim:1.8,body:'vec3(.42,.3,.72)',a:'.62'}); mapMats.push([parcelMat,1,true]);
     /* a plain gabled house for a pharmacy whose building is missing from swissBUILDINGS3D, in the same units (dm, y up) */
     /* pharm-types */ var genN=0;
@@ -2525,10 +2527,10 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
         var he=new THREE.BufferGeometry(); he.setAttribute('position',new THREE.Float32BufferAttribute(H.e,3));
         var hl=new THREE.LineSegments(he,new THREE.LineBasicMaterial({color:0xe9e4ff,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false})); hs.add(hl); mapMats.push([hl.material,.6]); }
       else { var stem=new THREE.Mesh(pinGeo,pinMat); stem.rotation.x=Math.PI/2; stem.position.z=1.3; pin.add(stem); var head=new THREE.Mesh(headGeo,pinMat); head.position.z=2.7; pin.add(head); }
-      var ring=new THREE.Mesh(new THREE.RingGeometry(.9,1.15,40),new THREE.MeshBasicMaterial({color:0x9fe8d2,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false})); ring.position.z=.05; pin.add(ring);
+      var ring=new THREE.Mesh(new THREE.RingGeometry(.9,1.15,40),new THREE.MeshBasicMaterial({color:(window.__L?0xb9a8f5:0x9fe8d2),transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false})); ring.position.z=.05; pin.add(ring);
       var dist=KL.distanceTo(to), mid=KL.clone().lerp(to,.5); mid.z=4+dist*.45; var cv=new THREE.QuadraticBezierCurve3(KL.clone(),mid,to.clone().setZ(H?roof:2.7));
       var ag=new THREE.BufferGeometry().setFromPoints(cv.getPoints(60));
-      var arc=new THREE.Line(ag,new THREE.LineBasicMaterial({color:0xc9f7e8,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false})); arc.geometry.setDrawRange(0,0); map.add(arc);
+      var arc=new THREE.Line(ag,new THREE.LineBasicMaterial({color:(window.__L?0xd6ccff:0xc9f7e8),transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false})); arc.geometry.setDrawRange(0,0); map.add(arc);
       var m=new THREE.Mesh(parcelGeo,parcelMat); m.visible=false; map.add(m);
       parcels.push({cv:cv,arc:arc,m:m,pin:pin,ring:ring,t0:.72+((i*17)%PH.length)*(.0675/(PH.length-1))}); });
     var kloDot=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xffffff,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false})); kloDot.position.copy(KL); kloDot.scale.set(4,4,1); map.add(kloDot);
@@ -2585,7 +2587,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
       /* the dive: from the map of Switzerland down to the greenhouse door */
       if(q<1){ var Z=window.__ZK, k=ss(0,1,q); VW.t.copy(Z?Z.c:P3(8.627,47.443,2.5)); VW.d.set(0,.78,.62).normalize(); VW.r=(Z?Z.D:8)*.996; mix(VW,VA,k,ss(0,.12,k),ss(.72,1,k)); VA.t.copy(VW.t); VA.d.copy(VW.d); VA.r=VW.r; }
       look.copy(VA.t); pos.copy(VA.t).addScaledVector(VA.d,VA.r); }
-    var diveRing=new THREE.Mesh(new THREE.RingGeometry(.82,1,64),new THREE.MeshBasicMaterial({color:0x9fe8d2,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false})); diveRing.rotation.x=-Math.PI/2; diveRing.position.set(-50,-3.5,.6); jg.add(diveRing);
+    var diveRing=new THREE.Mesh(new THREE.RingGeometry(.82,1,64),new THREE.MeshBasicMaterial({color:(window.__L?0xb9a8f5:0x9fe8d2),transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false})); diveRing.rotation.x=-Math.PI/2; diveRing.position.set(-50,-3.5,.6); jg.add(diveRing);
     /* the town's name stays on the map while the camera dives into it */ var diveLbl=document.createElement('div'); diveLbl.className='hlbl hq'; diveLbl.innerHTML='<b>Tagelswangen</b> production facility'; labelsEl.appendChild(diveLbl);
     var AP=new THREE.Vector3(), AL=new THREE.Vector3();
     var lastP=-1, lastQ=-1, lastW=-1, ALT=[[13000,26000,1],[9000,19000,.95],[5000,12000,.85],[2500,6500,.7],[4000,10000,.55],[13000,26000,1],[4000,10000,.6]];
@@ -2677,7 +2679,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
         /* main pad: a rounded triangle, wide at the base, as in the reference icon */ var ps=new THREE.Shape(); ps.moveTo(-.98,-.7); ps.bezierCurveTo(-1.1,-.2,-.42,.62,0,.62); ps.bezierCurveTo(.42,.62,1.1,-.2,.98,-.7); ps.bezierCurveTo(.88,-.98,.42,-.92,0,-.84); ps.bezierCurveTo(-.42,-.92,-.88,-.98,-.98,-.7);
         var pgeo=new THREE.ExtrudeGeometry(ps,{depth:.5,bevelEnabled:true,bevelSegments:6,bevelSize:.1,bevelThickness:.1,curveSegments:28}); pgeo.scale(PS,PS,PS); pgeo.translate(0,-.2*PS,.12*PS-.25*PS);
         mesh(pgeo,mi,spin);
-        var ed=new THREE.LineSegments(new THREE.EdgesGeometry(pgeo,42),new THREE.LineBasicMaterial({color:0xb6ffea,transparent:true,opacity:.35,blending:THREE.AdditiveBlending,fog:false})); ed.onBeforeRender=function(r,sc,ca,ge,mt){ mt.opacity*=frontK(o,ca); }; spin.add(ed);
+        var ed=new THREE.LineSegments(new THREE.EdgesGeometry(pgeo,42),new THREE.LineBasicMaterial({color:(window.__L?0xcfc4ff:0xb6ffea),transparent:true,opacity:.35,blending:THREE.AdditiveBlending,fog:false})); ed.onBeforeRender=function(r,sc,ca,ge,mt){ mt.opacity*=frontK(o,ca); }; spin.add(ed);
         spin.rotation.set(-.12,0,-.1); spin.position.y=-.6; }
       g.traverse(function(n){ n.userData.card=o; }); var first=spin.children[0]; if(first){ var ob=first.onBeforeRender; first.onBeforeRender=function(r,sc,ca,ge,mt){ ob(r,sc,ca,ge,mt); window.__pcam=ca; spin.rotation.y=Math.sin(uT.value*.5+i)*.6; }; } }
     T.forEach(function(t,i){ var o=card(c.clone(),36,23,[8,8],i*.06,textFace('',' ',''),g,true); cards[cards.length-1].ring={a0:i*Math.PI/3,r:96,rz:96,c:c}; o.children[0].visible=false; o.children[1].visible=false; ill(i,o);
@@ -2832,9 +2834,9 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
       var tg=new THREE.BufferGeometry().setFromPoints(air); tg.setAttribute('u',new THREE.Float32BufferAttribute(us,1)); var tm=trailMat(), trail=new THREE.Line(tg,tm); trail.frustumCulled=false;
       var gg=new THREE.BufferGeometry().setFromPoints(gnd), track=new THREE.Line(gg,new THREE.LineDashedMaterial({color:0xa49cf0,dashSize:1.2,gapSize:1.4,transparent:true,opacity:0,fog:false})); track.computeLineDistances(); track.frustumCulled=false;
       var g=new THREE.Group(); g.visible=false; scene.add(g); g.add(trail); g.add(track); var pl=airliner(); g.add(pl.g);
-      var glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xc9fff0,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false})); g.add(glow);
+      var glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:(window.__L?0xd6ccff:0xc9fff0),transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false})); g.add(glow);
       var shadow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0x7066db,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false})); g.add(shadow);
-      var end=air[air.length-1].clone(), ring=new THREE.Mesh(new THREE.RingGeometry(.8,1,48),new THREE.MeshBasicMaterial({color:0x9fe8d2,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false})); ring.rotation.x=-Math.PI/2; ring.position.copy(end).setY(2.08); g.add(ring);
+      var end=air[air.length-1].clone(), ring=new THREE.Mesh(new THREE.RingGeometry(.8,1,48),new THREE.MeshBasicMaterial({color:(window.__L?0xb9a8f5:0x9fe8d2),transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false})); ring.rotation.x=-Math.PI/2; ring.position.copy(end).setY(2.08); g.add(ring);
       var el=document.createElement('div'); el.className='hlbl gtag'; el.innerHTML=d[2]; labelsEl.appendChild(el);
       FL.push({g:g,air:air,trail:tm,track:track,plane:pl,glow:glow,shadow:shadow,ring:ring,end:end,el:el,id:d[3],len:ang}); });
     var oe=document.createElement('div'); oe.className='hlbl gtag hq'; oe.innerHTML='<b>Kloten</b> Zurich Airport · ZRH'; labelsEl.appendChild(oe); flLbl.push({el:oe,v:P3(ZRH[0],ZRH[1],2.2)}); })();
