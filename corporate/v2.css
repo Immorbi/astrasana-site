@@ -1272,3 +1272,26 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
 .gr-fade{background:linear-gradient(180deg,rgba(11,2,24,0) 0%,rgba(11,2,24,.5) 40%,#0B0218 100%)!important}
 /* About Us block on a plain white ground */
 .x3d-sec{background:#fff!important}
+
+/* ---------- pharmacies as a full-screen dark map (desktop), after the Europe map: the country in light lilac, delivery lines
+   from Kloten, the pharmacies as small light dots; the title in white on the right ---------- */
+@media (min-width:981px){
+  .ph-sec.ph-zoom{display:block;position:relative;z-index:3;height:100svh;min-height:600px;width:100vw;margin-left:calc(50% - 50vw)!important;padding:0!important;overflow:hidden;
+    background:linear-gradient(160deg,#1A063A 0%,#280A58 55%,#36107A 100%)}
+  .ph-sec.ph-zoom::before{display:none!important}
+  .ph-sec.ph-zoom .ph.phm{position:absolute;inset:0;margin:0;padding:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;aspect-ratio:auto}
+  .ph-sec.ph-zoom .phmap{width:100%;height:100%}
+  .ph-sec.ph-zoom .phmap .cn{fill:url(#ph-grad);stroke:#fff;stroke-width:1.2;vector-effect:non-scaling-stroke}
+  .ph-sec.ph-zoom .phmap .d{fill:#fff;stroke:#7E52CC;stroke-width:1.2;vector-effect:non-scaling-stroke;animation:none!important;opacity:0}
+  .ph-sec.ph-zoom .phmap .rts path{fill:none;stroke:rgba(255,255,255,.55);stroke-width:.9;vector-effect:non-scaling-stroke}
+  .ph-sec.ph-zoom .phmap .pin path{fill:#fff;stroke:#431291} .ph-sec.ph-zoom .phmap .pin .in{fill:#431291}
+  .ph-sec.ph-zoom .phmap .lbl rect{fill:#2A1650;stroke:rgba(203,185,238,.55)}
+  .ph-sec.ph-zoom .phmap .lbl text{fill:#fff} .ph-sec.ph-zoom .phmap .lbl text.s{fill:rgba(255,255,255,.72)}
+  .ph-sec.ph-zoom::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(26,6,58,0) 52%,rgba(26,6,58,.7) 74%,rgba(26,6,58,.9) 100%)}
+  .ph-sec.ph-zoom h2,.ph-sec.ph-zoom .lede,.ph-sec.ph-zoom .tlink{position:absolute;z-index:2;right:max(var(--pad),calc((100vw - 1680px) / 2 + var(--pad)));width:min(32vw,520px);margin:0}
+  .ph-sec.ph-zoom h2{top:calc(64px + 12vh);color:#fff!important;font-weight:600!important;font-size:clamp(40px,4.6vw,84px)!important;line-height:1;letter-spacing:-.035em}
+  .ph-sec.ph-zoom .fw{display:inline-block}
+  .ph-sec.ph-zoom .lede{top:auto;bottom:22vh;color:rgba(255,255,255,.86)!important}
+  .ph-sec.ph-zoom .tlink{bottom:14vh;color:#fff} .ph-sec.ph-zoom .tlink svg{stroke:#fff}
+}
+@media (min-width:981px){ .ph-sec.ph-zoom .phmap .rts path{stroke:rgba(255,255,255,.28);stroke-width:.7} .ph-sec.ph-zoom .phmap .lbl text{font-size:12px} .ph-sec.ph-zoom .phmap .lbl text.s{font-size:10.5px} }

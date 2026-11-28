@@ -114,7 +114,7 @@
   }
 
   /* 2. section headlines: lines rise from a mask when the headline reaches 80% of the screen */
-  $('main h2').forEach(function(h){ if(h.closest('.hero')||h.closest('.sg')||h.closest('.cu')||(h.closest('.fig')&&innerWidth>980)) return; own(h);
+  $('main h2').forEach(function(h){ if(h.closest('.hero')||h.closest('.sg')||h.closest('.cu')||(h.closest('.ph-sec')&&innerWidth>980)||(h.closest('.fig')&&innerWidth>980)) return; own(h);
     Split.create(keep(h),{type:'lines',mask:'lines',autoSplit:true,onSplit:function(s){
       return g.from(s.lines,{yPercent:110,duration:.8,stagger:.1,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 80%',once:true}}); }}); });
 
@@ -124,7 +124,7 @@
     g.set(w,{color:muted});
     ST.create({trigger:el,start:'top 85%',end:'top 35%',scrub:true,onUpdate:function(self){ var head=self.progress*w.length;
       w.forEach(function(word,i){ g.set(word,{color:g.utils.interpolate(muted,active,g.utils.clamp(0,1,head-i))}); }); }}); }
-  $('.ph-sec .lede').forEach(function(el){ highlight(el,'rgba(35,31,32,.18)','#231f20'); });
+  if(innerWidth<=980) $('.ph-sec .lede').forEach(function(el){ highlight(el,'rgba(35,31,32,.18)','#231f20'); });
   $('.co .ttl .lede').forEach(function(el){ highlight(el,'rgba(26,6,58,.2)','#1A063A'); });
   $('.x3d-sec .txt').forEach(function(el){ highlight(el,'rgba(243,238,235,.18)','rgba(243,238,235,.86)'); });
 
@@ -167,7 +167,7 @@
   var hd=document.getElementById('hd');
   /* the header is dark exactly while a dark band is under it */
   /* the hero video is light: over the hero the header turns dark only once the dark map panel has opened over it */
-  var darkEls=$('.ct,.cu'), hst=document.querySelector('.hero .stage'), hrv=document.querySelector('.hero .reveal');
+  var darkEls=$('.ct,.cu,.ph-sec.ph-zoom'), hst=document.querySelector('.hero .stage'), hrv=document.querySelector('.hero .reveal');
   function hdTone(){ var on=darkEls.some(function(e){ var r=e.getBoundingClientRect(); if(!(r.top<=64&&r.bottom>64)) return false;
       /* the pinned About Us band counts only while the Pharmacies block has not yet slid over the header */
       if(e.classList.contains('x3d-sec')){ var ps=document.querySelector('.ph-sec'); if(ps&&ps.getBoundingClientRect().top<=72) return false; } return true; });
@@ -414,6 +414,36 @@
     addEventListener('scroll',function(){ var on=still(); if(tw) tw.style.display=on?'':'none'; if(!on&&tgt.r){ tgt.r=0; cur.r=Math.min(cur.r,R*.4); kick(); } },{passive:true});
     st2.addEventListener('pointerleave',function(){ tgt.r=0; kick(); });
     fitTw(); addEventListener('resize',function(){ R=Math.max(150,Math.min(innerWidth,innerHeight)*.27); fitTw(); }); if(document.fonts) document.fonts.ready.then(fitTw); ST.addEventListener('refresh',fitTw); }
+
+  /* 30. pharmacies, after the Europe map: a full-screen dark map that stands still while the scroll moves through it. The
+         camera starts close on Kloten (Bogen Pharma) and pulls back to the whole of Switzerland while delivery lines run out
+         from Kloten and the partner pharmacies light up, nearest first; then the title rises word by word, the line and the link */
+  var phs=document.querySelector('.ph-sec'), phm=phs&&phs.querySelector('.phmap');
+  if(phs&&phm&&innerWidth>980){ own(phs); $('.up',phs).forEach(own); phs.classList.add('ph-zoom');
+    var phNS='http://www.w3.org/2000/svg', phq=phm.querySelector('.pin.hq'), phh=/translate\(([\d.]+)[ ,]+([\d.]+)/.exec(phq.getAttribute('transform')), KX=+phh[1], KY=+phh[2];
+    var phd=$('.d',phm).map(function(c){ var x=+c.getAttribute('cx'), y=+c.getAttribute('cy'); return {el:c,x:x,y:y,r:Math.hypot(x-KX,y-KY)}; }).sort(function(a,b){ return a.r-b.r; });
+    var phR=document.createElementNS(phNS,'g'); phR.setAttribute('class','rts'); phm.insertBefore(phR,phd[0].el);
+    phd.forEach(function(d){ var l=document.createElementNS(phNS,'path'), mx=(KX+d.x)/2, my=(KY+d.y)/2-d.r*.18;
+      l.setAttribute('d','M'+KX+' '+KY+'Q'+mx.toFixed(1)+' '+my.toFixed(1)+' '+d.x+' '+d.y); phR.appendChild(l); d.l=l; d.L=l.getTotalLength(); l.style.strokeDasharray=d.L; l.style.strokeDashoffset=d.L; });
+    var phMax=phd[phd.length-1].r, phV1={x:-8,y:-8,w:731,h:474}, ph={t:0,d:0};
+    function phView(){ var W=phs.clientWidth, H=phs.clientHeight, ar=W/H, t=ph.t;
+      /* end: the whole country in the left two thirds, beside the text */
+      var ew=731/0.62, eh=ew/ar; if(eh<474/0.8){ eh=474/0.8; ew=eh*ar; } var ex=-8-ew*.04, ey=-8-(eh-474)/2;
+      var sw=520, sh=sw/ar, sx=KX-sw/2, sy=KY-sh/2;
+      var w=Math.exp(Math.log(sw)+(Math.log(ew)-Math.log(sw))*t), k=(w-sw)/(ew-sw||1);
+      phm.setAttribute('viewBox',(sx+(ex-sx)*k).toFixed(2)+' '+(sy+(ey-sy)*k).toFixed(2)+' '+w.toFixed(2)+' '+(w/ar).toFixed(2)); }
+    function phGrow(){ var r=ph.d*phMax*1.02; phd.forEach(function(d){ var q=Math.max(0,Math.min(1,(r-d.r)/40)), e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;
+      d.l.style.strokeDashoffset=(d.L*(1-Math.min(1,r/(d.r||1)))).toFixed(1); d.el.style.opacity=e.toFixed(3); d.el.style.transform='scale('+(.4+.6*e).toFixed(3)+')'; }); }
+    phm.setAttribute('preserveAspectRatio','xMidYMid meet'); phView(); phGrow(); ST.addEventListener('refresh',phView);
+    var phT=phs.querySelector('h2'); phT.innerHTML=phT.innerHTML.split(/(\s+|&nbsp;)/).map(function(t){ return !t||/^(\s+|&nbsp;)$/.test(t)?t:'<span class="fw">'+t+'</span>'; }).join('');
+    var phw=$('.fw',phT), phL=[phs.querySelector('.lede'),phs.querySelector('.tlink')].filter(Boolean), phP=[phq,phm.querySelector('.lbl')].filter(Boolean);
+    var pht=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:phs,start:'top top',end:'+=260%',pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}});
+    pht.fromTo(phP,{autoAlpha:0,scale:.6,transformOrigin:'50% 100%'},{autoAlpha:1,scale:1,duration:.25,ease:'back.out(2)'},0)
+      .to(ph,{t:1,duration:1.4,ease:'sine.inOut',onUpdate:phView},.15)
+      .to(ph,{d:1,duration:1.4,ease:'sine.in',onUpdate:phGrow},.3)
+      .fromTo(phw,{autoAlpha:0,yPercent:40},{autoAlpha:1,yPercent:0,duration:.25,stagger:.1,ease:'power2.out'},1.5)
+      .fromTo(phL,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:.3,stagger:.15,ease:'power2.out'},2.0)
+      .to({},{duration:.4}); }
 
   /* 24. products: the six categories as a stack of large cards. The list is pinned and each card in turn slides up over the
          one before, which sinks back (smaller, darker); the count on the side follows. Desktop only; phones keep the grid */

@@ -26,6 +26,8 @@ html.light .news-card::before,html.light .pl::before{box-shadow:inset 0 0 0 1px 
 html.light .prodgrid .pico svg{stroke:#431291!important;filter:none!important}
 html.light .pc-t b{color:#1A063A!important} html.light .pc-t span{color:rgba(26,6,58,.6)!important}
 html.light select option{background:#fff;color:#1A063A}
+/* the story's own menu bar is never shown: About Us provides the logo and Back */
+header.nav,#sheet{display:none!important}
 html.light .nav .wrap::before,html.light .nav.solid .wrap::before{background:rgba(255,255,255,.88);box-shadow:inset 0 0 0 1px var(--line-2),0 16px 40px -20px rgba(26,6,58,.3)}
 </style>
 <script>/* light unless asked for the dark original; window.__L lets the scene swap its mint accents for violets */ if(!/[?&]theme=dark\b/.test(location.search)){ document.documentElement.classList.add('light'); window.__L=true; }</script>
@@ -1874,7 +1876,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5)); renderer.setClearColor(0x0e0e11,1);
   var scene=new THREE.Scene(); scene.fog=new THREE.Fog(0x0e0e11,600,2600);
   var cam=new THREE.PerspectiveCamera(36,1,1,6000), composer=null, bloom=null;
-  if(THREE.EffectComposer&&THREE.UnrealBloomPass&&THREE.RenderPass){ try{ composer=new THREE.EffectComposer(renderer); composer.addPass(new THREE.RenderPass(scene,cam)); bloom=new THREE.UnrealBloomPass(new THREE.Vector2(256,256),.95,.6,.5); composer.addPass(bloom); }catch(e){ composer=null; } }
+  if(!window.__L&&THREE.EffectComposer&&THREE.UnrealBloomPass&&THREE.RenderPass){ try{ composer=new THREE.EffectComposer(renderer); composer.addPass(new THREE.RenderPass(scene,cam)); bloom=new THREE.UnrealBloomPass(new THREE.Vector2(256,256),.95,.6,.5); composer.addPass(bloom); }catch(e){ composer=null; } }
   var P=0x7066db, PL=0xa49cf0, W=0xf3eeeb, ADD=THREE.AdditiveBlending, labelsEl=document.getElementById('hist-labels');
 
   /* map projection: lon/lat to a flat plane, centred on Switzerland */
@@ -1943,7 +1945,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
       ' col+=mix(c2,c3,.5)*.22*band(uv,.9,3.,ph*.7+3.1,.02);',
       ' col*=1.-.35*length(uv-vec2(.5,.62));',
       ' col=vec3(.052,.052,.062)+max(col-vec3(.07,.063,.082),0.)*.34+(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)*(1.5/255.); gl_FragColor=vec4(col,1.); }'].join('\n')}));
-  sky.frustumCulled=false; sky.renderOrder=-100; scene.add(sky);
+  sky.frustumCulled=false; sky.renderOrder=-100; scene.add(sky); if(window.__L) sky.visible=false; /* light: a clean plain ground, no colour bands */
   var PAL=[[0x141418,0x5b4bd6,0x2c8f8a],[0x16161b,0x7066db,0xa49cf0],[0x13151a,0x4f6bdf,0x9f7cf0],[0x17151b,0xb05fd8,0x7066db],[0x121519,0x4a8fe0,0xd07ad8],[0x12171a,0x5fd0a8,0x7066db],[0x151419,0x8a6cf0,0x5fd0c8]].map(function(a){ return a.map(function(h){ return new THREE.Color(h); }); });
   var tmpC=new THREE.Color();
   function palette(x){ var i=Math.max(0,Math.min(PAL.length-2,Math.floor(x))), u=Math.min(1,Math.max(0,x-i)); u=u*u*(3-2*u);
@@ -2780,15 +2782,15 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
     for(var k=0;k<n;k++){ var y=1-(k/(n-1))*2, rad=Math.sqrt(1-y*y), th=ga*k, x=Math.cos(th)*rad, z=Math.sin(th)*rad, lat=Math.asin(y)*180/Math.PI, lon=Math.atan2(x,z)*180/Math.PI;
       if(lat<-62) continue; (land(lat,lon)?lp:fp).push(x*GR,y*GR,z*GR); }
     function pts(a,col,size,op){ var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(a,3)); return new THREE.Points(g,new THREE.PointsMaterial({color:col,size:size,transparent:true,opacity:op,depthWrite:false})); }
-    gSpin.add(new THREE.Mesh(new THREE.SphereGeometry(GR*.985,48,48),new THREE.MeshBasicMaterial({color:0x17121f,transparent:true,opacity:.96})));
-    LANDPTS=lp; gSpin.add(pts(lp,0xa99ff5,1.5,.95)); gOcean=pts(fp.filter(function(_,i){ return (Math.floor(i/3)%5)===0; }),0x6d64a8,.9,.35); gSpin.add(gOcean);
+    gSpin.add(new THREE.Mesh(new THREE.SphereGeometry(GR*.985,48,48),new THREE.MeshBasicMaterial({color:window.__L?0x000000:0x17121f,transparent:true,opacity:window.__L?1:.96})));
+    LANDPTS=lp; gSpin.add(pts(lp,window.__L?0x8f6fdb:0xa99ff5,1.5,.95)); gOcean=pts(fp.filter(function(_,i){ return (Math.floor(i/3)%5)===0; }),0x6d64a8,.9,.35); gSpin.add(gOcean);
     var seed=7; function rnd(){ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; }
     var shell=[], SR=GR*1.18; for(var j=0;j<64;j++){ var uu=rnd()*2-1, tt=rnd()*Math.PI*2, qq=Math.sqrt(1-uu*uu); shell.push(new THREE.Vector3(qq*Math.cos(tt)*SR,uu*SR,qq*Math.sin(tt)*SR)); }
     var ls=[]; shell.forEach(function(a,ai){ shell.map(function(b,bi){ return [a.distanceTo(b),bi]; }).filter(function(d){ return d[1]!==ai; }).sort(function(p,q){ return p[0]-q[0]; }).slice(0,3)
       .forEach(function(d){ if(d[1]>ai){ var b=shell[d[1]]; ls.push(a.x,a.y,a.z,b.x,b.y,b.z); } }); });
     var lg=new THREE.BufferGeometry(); lg.setAttribute('position',new THREE.Float32BufferAttribute(ls,3));
     gSpin.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x8f86ec,transparent:true,opacity:.3,depthWrite:false})));
-    var sp=[]; shell.forEach(function(v){ sp.push(v.x,v.y,v.z); }); gSpin.add(pts(sp,0xe9e5ff,2.6,.9)); })();
+    var sp=[]; shell.forEach(function(v){ sp.push(v.x,v.y,v.z); }); gSpin.add(pts(sp,window.__L?0x7a52cc:0xe9e5ff,2.6,.9)); })();
   globe.traverse(function(o){ if(o.material){ o.material.transparent=true; o.userData.base=o.material.opacity; } });
   /* the map drawn on the globe: country borders from the same data as the flat map; they come up as the camera zooms in and meet the flat map's borders */
   (function(){ var P=[]; Object.keys(COUNTRIES).forEach(function(id){ COUNTRIES[id].p.forEach(function(poly){ var rg=poly[0], prev=null;
@@ -2796,7 +2798,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
     var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));
     gBorders=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0xc9c0ff,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false})); gSpin.add(gBorders); })();
   var gtags=[['Switzerland <b>HQ</b>',46.8,8.2,1,0,60],['<b>Czech Republic</b>',49.8,15.5,0,112,0],['<b>United Kingdom</b>',53.5,-2,0,-104,-24],['<b>Belgium</b>',50.6,4.6,0,-24,-56],['<b>Japan</b>',36.2,138.3,0,0,-30]].map(function(a){
-    var m=new THREE.Mesh(new THREE.SphereGeometry(a[3]?1.9:1.5,20,14),new THREE.MeshBasicMaterial({color:a[3]?0xffffff:0xa49cf0,transparent:true})); m.userData.base=1;
+    var m=new THREE.Mesh(new THREE.SphereGeometry(a[3]?1.9:1.5,20,14),new THREE.MeshBasicMaterial({color:a[3]?(window.__L?0x6f3fc4:0xffffff):(window.__L?0x8a68d4:0xa49cf0),transparent:true})); m.userData.base=1;
     m.position.copy(gv(a[1],a[2],GR*1.01)); gSpin.add(m);
     var el=document.createElement('div'); el.className='hlbl gtag'+(a[3]?' hq':''); el.innerHTML=a[0]; labelsEl.appendChild(el); return {m:m,el:el,dx:a[4]||0,dy:a[5]||0,out:a[0].indexOf('Belgium')<0}; });
   /* international distribution, on the flat world map: three airliners take off together from Zurich Airport next to Kloten and fly great-circle routes
