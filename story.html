@@ -2796,7 +2796,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
   (function(){ var P=[]; Object.keys(COUNTRIES).forEach(function(id){ COUNTRIES[id].p.forEach(function(poly){ var rg=poly[0], prev=null;
       for(var k=0;k<=rg.length;k+=2){ var q=k%rg.length, v=gv(rg[q+1],rg[q],GR*1.002); if(prev) P.push(prev.x,prev.y,prev.z,v.x,v.y,v.z); prev=v; } }); });
     var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));
-    gBorders=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0xc9c0ff,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false})); gSpin.add(gBorders); })();
+    gBorders=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:window.__L?0x8f6fdb:0xc9c0ff,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false})); gSpin.add(gBorders); })();
   var gtags=[['Switzerland <b>HQ</b>',46.8,8.2,1,0,60],['<b>Czech Republic</b>',49.8,15.5,0,112,0],['<b>United Kingdom</b>',53.5,-2,0,-104,-24],['<b>Belgium</b>',50.6,4.6,0,-24,-56],['<b>Japan</b>',36.2,138.3,0,0,-30]].map(function(a){
     var m=new THREE.Mesh(new THREE.SphereGeometry(a[3]?1.9:1.5,20,14),new THREE.MeshBasicMaterial({color:a[3]?(window.__L?0x6f3fc4:0xffffff):(window.__L?0x8a68d4:0xa49cf0),transparent:true})); m.userData.base=1;
     m.position.copy(gv(a[1],a[2],GR*1.01)); gSpin.add(m);
