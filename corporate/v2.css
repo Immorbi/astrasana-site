@@ -1365,3 +1365,11 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
 
 /* hidden blocks stay hidden even where a layout rule sets display */
 [hidden]{display:none!important}
+
+/* figures over the map as one column right under the title: each number with its label under it, no rules */
+.gs .fig.zoom dl{display:block!important;width:min(32vw,500px)!important;top:calc(64px + 9vh + clamp(44px,5.4vw,96px) * 1.96 + clamp(28px,4vh,48px))!important;bottom:auto!important}
+.gs .fig.zoom dl>div{display:grid!important;grid-template-columns:1fr!important;row-gap:4px;border:0!important;padding:clamp(10px,1.4vh,18px) 0!important}
+.gs .fig.zoom dl>div .ln{display:none!important}
+.gs .fig.zoom dl dd{grid-column:1!important;grid-row:1!important}
+.gs .fig.zoom dl dt{grid-column:1!important;grid-row:2!important;font-size:clamp(15px,1.15vw,18px);opacity:.85}
+.gs .fig.zoom dl p{display:none}
