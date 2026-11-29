@@ -1295,3 +1295,14 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
   .ph-sec.ph-zoom .tlink{bottom:14vh;color:#fff} .ph-sec.ph-zoom .tlink svg{stroke:#fff}
 }
 @media (min-width:981px){ .ph-sec.ph-zoom .phmap .rts path{stroke:rgba(255,255,255,.28);stroke-width:.7} .ph-sec.ph-zoom .phmap .lbl text{font-size:12px} .ph-sec.ph-zoom .phmap .lbl text.s{font-size:10.5px} }
+
+/* hero: a short line and two actions under the headline, in the left column (the right belongs to the picture) */
+.hero .stage .intro{grid-column:1/6;grid-row:2;margin-top:clamp(24px,2.6vw,40px);position:relative;z-index:2}
+.hero .stage .intro .lede{font-size:clamp(16px,1.25vw,19px);line-height:1.5;max-width:30em}
+.hero .stage .cta{margin-top:clamp(20px,2vw,28px)}
+@media (max-width:980px){ .hero .stage .intro{grid-column:1/11} }
+@media (max-width:760px){ .hero .stage .intro{grid-column:1/13} }
+@media (max-width:760px){
+  .hero .stage .cta{padding-left:0}
+  .hero .stage .intro .lede{text-shadow:0 0 10px #F4F0FB,0 0 4px #F4F0FB,0 0 2px #F4F0FB}
+}
