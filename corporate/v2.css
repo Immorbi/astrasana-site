@@ -1343,10 +1343,8 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
 /* roots, quieter: a multiply layer cut to the shape of the roots themselves (masked by the same picture, in the same box) tints the
    pale fringes of the fine roots toward a deep greyish violet below the ground line, little near the stem and more toward the edges;
    above the line it is white, so the stem and the plant stay as they are. The violet glow layer is half as strong */
-.gr-strip::after{content:"";position:absolute;left:66%;top:0;height:100%;aspect-ratio:667/2000;transform:translateX(-50%);z-index:5;pointer-events:none;mix-blend-mode:multiply;
-  -webkit-mask:url(img/plant-roots-3.webp?v=root2) 0 0/100% 100% no-repeat;mask:url(img/plant-roots-3.webp?v=root2) 0 0/100% 100% no-repeat;
-  background:linear-gradient(#fff 0,#fff 76.4%,transparent 76.4%),radial-gradient(62% 24% at 50% 76.4%,#ece8f4 0%,#b9afd0 35%,#7e70a2 68%,#4f4272 100%)}
-@media (max-width:760px){ .gr-strip::after{left:50%} }
+/* (the multiply tint over the old pale roots is gone: the new roots need none, and the white layer showed as a white outline in Safari) */
+.gr-strip::after{content:none!important}
 .gr-strip .gr-glow{filter:drop-shadow(0 0 2px rgba(203,185,238,.22)) opacity(.5)!important}
 
 /* full-screen vial: no band of colour from the side; only a light soft shade right under the first text, and none at all
