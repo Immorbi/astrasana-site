@@ -1362,3 +1362,6 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
   .ft ul a{display:inline-flex;align-items:center;min-height:44px}
   .hd .logo,.ft .logo{display:inline-flex;align-items:center;min-height:44px}
 }
+
+/* hidden blocks stay hidden even where a layout rule sets display */
+[hidden]{display:none!important}
