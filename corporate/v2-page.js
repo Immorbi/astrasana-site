@@ -100,3 +100,15 @@
     var body=f.msg.value+'\n\n'+f.name.value+(f.who.value?' ('+f.who.value+')':'')+'\n'+f.email.value;
     location.href='mailto:info@astrasana.com?subject='+encodeURIComponent('Enquiry from '+f.name.value)+'&body='+encodeURIComponent(body); });
 })();
+
+/* the partner pharmacies map: a real aerial photograph of Switzerland (©swisstopo, SWISSIMAGE, open data) inside the country's
+   outline, in the same lavender grade as the 3D story; the outline is drawn again on top. Same projection as the map (equirectangular,
+   the picture covers the whole viewBox) */
+(function(){ var NS='http://www.w3.org/2000/svg', XL='http://www.w3.org/1999/xlink';
+  [].forEach.call(document.querySelectorAll('svg.phmap'),function(svg,i){ var cn=svg.querySelector('.cn'); if(!cn) return;
+    var vb=(svg.getAttribute('viewBox')||'-8 -8 731 474').split(/\s+/).map(Number), defs=svg.querySelector('defs')||svg.insertBefore(document.createElementNS(NS,'defs'),svg.firstChild);
+    var cp=document.createElementNS(NS,'clipPath'), id='ph-ch-clip-'+i; cp.setAttribute('id',id); var p=document.createElementNS(NS,'path'); p.setAttribute('d',cn.getAttribute('d')); cp.appendChild(p); defs.appendChild(cp);
+    var img=document.createElementNS(NS,'image'); img.setAttribute('class','ch-aer'); img.setAttribute('x',vb[0]); img.setAttribute('y',vb[1]); img.setAttribute('width',vb[2]); img.setAttribute('height',vb[3]);
+    img.setAttribute('preserveAspectRatio','none'); img.setAttribute('clip-path','url(#'+id+')'); img.setAttribute('href','corporate/img/ch-aerial.webp'); img.setAttributeNS(XL,'xlink:href','corporate/img/ch-aerial.webp');
+    var ol=cn.cloneNode(false); ol.setAttribute('class','cn-o'); ol.removeAttribute('id');
+    cn.parentNode.insertBefore(img,cn.nextSibling); img.parentNode.insertBefore(ol,img.nextSibling); }); })();

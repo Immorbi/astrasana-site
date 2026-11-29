@@ -1329,3 +1329,13 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
   .drop-stage{left:calc(50vw - var(--hw) * .458);bottom:12vh}
   .drop-txt{top:calc(56px + 5vh)}
 }
+
+/* delivery lines are strokes only, at any width: if the window narrows after the map story was set up, they must not fill */
+.phmap .rts path{fill:none;stroke:rgba(67,18,145,.35);stroke-width:.8;vector-effect:non-scaling-stroke}
+/* the aerial photograph inside the Swiss outline of the pharmacies map, with the outline drawn again over it */
+.phmap .ch-aer{pointer-events:none}
+.phmap .cn-o{fill:none!important;stroke:#431291;stroke-opacity:.55;stroke-width:1;vector-effect:non-scaling-stroke}
+.ph-sec.ph-zoom .phmap .cn-o{stroke:#fff;stroke-opacity:.9;stroke-width:1.2}
+/* pharmacies page: the text after the map story starts at the top of its own band */
+.ph-more{padding-top:clamp(56px,7vw,112px)}
+.ph-more .body,.ph-more .pat{grid-row:auto}
