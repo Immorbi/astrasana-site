@@ -1581,7 +1581,7 @@ M14233 4172 c-13 -4 -32 -15 -43 -24 -20 -18 -20 -28 -20 -667 0 -650 0 -650
   <div class="wrap">
     <span>© 2026 Astrasana Holding AG. All rights reserved.</span>
     <nav aria-label="Legal"><a href="download.html">Licences</a><a href="https://www.astrasana.ch/en/privacy" target="_blank" rel="noopener">Privacy</a><a href="https://www.astrasana.ch/en/imprint" target="_blank" rel="noopener">Legal notice</a></nav>
-    <p class="credits">Content: astrasana.ch. Map: Natural Earth. Elevation: SRTM via AWS Terrain Tiles. Buildings and terrain in Tagelswangen and Kloten: ©swisstopo (swissBUILDINGS3D 3.0, swissALTI3D). Lakes and borders around Zurich: swisstopo / FSO generalised boundaries.</p>
+    <p class="credits">Content: astrasana.ch. Map: Natural Earth. Elevation: SRTM via AWS Terrain Tiles. Aerial photographs, buildings and terrain in Tagelswangen and Kloten: ©swisstopo (SWISSIMAGE, swissBUILDINGS3D 3.0, swissALTI3D). Lakes and borders around Zurich: swisstopo / FSO generalised boundaries.</p>
   </div>
 </footer>
 
@@ -2448,6 +2448,30 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
       var bg=new THREE.BufferGeometry(); bg.setAttribute('position',new THREE.Float32BufferAttribute(T,3)); bg.computeVertexNormals(); lmB=glassMat({rim:.8,body:'vec3(.2,.13,.4)',a:'.16',side:THREE.DoubleSide}); lmB.uniforms.op.value=0; lm.add(new THREE.Mesh(bg,lmB));
       var eg=new THREE.BufferGeometry(); eg.setAttribute('position',new THREE.Float32BufferAttribute(E,3)); lmE=hazeMat(0xc4b9f7); lm.add(new THREE.LineSegments(eg,lmE));
       var rg=new THREE.BufferGeometry(); rg.setAttribute('position',new THREE.Float32BufferAttribute(R,3)); lmR=hazeMat(0x8d81dc); lm.add(new THREE.LineSegments(rg,lmR)); })();
+    /* the real ground under the local map: swisstopo SWISSIMAGE aerial photographs (open data, ©swisstopo): a wide strip from Tagelswangen to Kloten
+       and sharper pieces around the production and the warehouse. Graded toward the holding violet. The light theme inverts the whole canvas with a
+       CSS filter, so there the colours are prepared in reverse (saturate, contrast, hue-rotate, invert undone) and the page shows a light photograph,
+       not a negative. The photographs come in under the lines as the camera comes down and leave again close to the ground. */
+    var aerM=[];
+    (function(){ var AER=[{n:'aerial-corridor',e:[-9000,2400],s:[-2400,4400],y:-3.74,f:.04},{n:'aerial-tagelswangen',e:[-1300,1300],s:[-1300,1300],y:-3.73,f:.1},{n:'aerial-kloten',e:[-7995.5,-5795.5],s:[824.7,3024.7],y:-3.73,f:.12}];
+      var ld=new THREE.TextureLoader(), an=renderer.capabilities.getMaxAnisotropy();
+      AER.forEach(function(L,i){ var cx=(L.e[0]+L.e[1])/2, cy=(L.s[0]+L.s[1])/2, w=L.e[1]-L.e[0], h=L.s[1]-L.s[0], g=new THREE.PlaneGeometry(1,1,1,1), ps=g.attributes.position;
+        for(var k=0;k<ps.count;k++){ var v=g2j(cx+ps.getX(k)*w,cy+ps.getY(k)*h,L.y); ps.setXYZ(k,v.x,v.y,v.z); }
+        var m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,fog:false,uniforms:{map:{value:null},op:{value:0},fe:{value:L.f},inv:{value:window.__L?1:0},fz:uLF,bx:{value:new THREE.Vector4(L.e[0],L.s[0],L.e[1],L.s[1])}},
+          vertexShader:'varying vec2 vUv; varying float vZ; void main(){ vUv=uv; vec4 mv=modelViewMatrix*vec4(position,1.); vZ=-mv.z; gl_Position=projectionMatrix*mv; }',
+          fragmentShader:['uniform sampler2D map; uniform float op,fe,inv; uniform vec2 fz; uniform vec4 bx; varying vec2 vUv; varying float vZ;',
+            'void main(){ vec3 c=texture2D(map,vUv).rgb; float l=dot(c,vec3(.299,.587,.114));',
+            ' vec2 e=smoothstep(vec2(0.),vec2(fe),vUv)*smoothstep(vec2(0.),vec2(fe),1.-vUv); float a=op*e.x*e.y*(1.-smoothstep(fz.x*.9,fz.x*2.2,vZ));',
+            /* a soft capsule along the trip from Tagelswangen to Kloten, so no straight edge of a photograph shows */
+            ' vec2 en=mix(bx.xy,bx.zw,vUv), K=vec2(-6895.5,1924.7); float h=clamp(dot(en,K)/dot(K,K),0.,1.); a*=1.-smoothstep(1500.,3000.,length(en-K*h));',
+            ' vec3 d; if(inv>.5){ d=mix(vec3(.38,.34,.5),vec3(.975,.97,.99),smoothstep(.03,.85,l)); d=mix(d,vec3(l*.9+.08),.18);',
+            '  float dl=dot(d,vec3(.2126,.7152,.0722)); d=mix(vec3(dl),d,1./1.2); d=(d-.5)/1.14+.5;',
+            '  d=vec3(dot(d,vec3(-.574,1.43,.144)),dot(d,vec3(.426,.43,.144)),dot(d,vec3(.426,1.43,-.856))); d=1.-d; }',
+            ' else { d=mix(vec3(.07,.035,.16),vec3(.74,.7,.9),smoothstep(.02,.95,l)); d=mix(d,c*.75,.18); }',
+            ' gl_FragColor=vec4(clamp(d,0.,1.),a); }'].join('\n')});
+        var me=new THREE.Mesh(g,m); me.renderOrder=-2+i*.1; me.visible=false; me.frustumCulled=false; lm.add(me); aerM.push(m);
+        /* loaded after the page is up, so the opening of the story is not held back */
+        setTimeout(function(){ ld.load('land/story/aerial/'+L.n+'.webp',function(t){ t.anisotropy=an; t.minFilter=THREE.LinearMipmapLinearFilter; m.uniforms.map.value=t; me.visible=true; }); },1200+i*400); }); })();
     /* a soft glow that marks the truck when the camera is high above it */
     var truckGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:(window.__L?0xd6ccff:0xc9fff0),transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false,fog:false})); truckGlow.renderOrder=6; jg.add(truckGlow);
     /* the gate clips the truck so it disappears into the hall instead of showing through the wall */
@@ -2603,7 +2627,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
       /* layers of the local map fade in by the camera's height above the ground */
       post:function(c,f,dd){ if(!jg.visible) return; var alt=Math.max(1,(c.position.y-GY)/JS), w=this.weight(f);
         lmL.forEach(function(m,k){ var a=ALT[k]; m.uniforms.opacity.value=a[2]*w*(1-ss(a[0],a[1],alt)); }); uLF.value.set(Math.max(dd*1.15,250*JS),Math.max(dd*3.4,900*JS));
-        if(lmB){ lmB.uniforms.op.value=w*(1-ss(1200,3200,alt))*(.3+.7*ss(40,260,alt)); lmE.uniforms.opacity.value=.75*w*(1-ss(1500,3800,alt)); lmR.uniforms.opacity.value=.6*w*(1-ss(2500,6000,alt)); }
+        if(lmB){ lmB.uniforms.op.value=w*(1-ss(1200,3200,alt))*(.3+.7*ss(40,260,alt)); lmE.uniforms.opacity.value=.75*w*(1-ss(1500,3800,alt)); lmR.uniforms.opacity.value=.6*w*(1-ss(2500,6000,alt)); } var aw=Math.min(2.5,Math.max(1,1.4*innerHeight/innerWidth)), ak=w*ss(70,320,alt)*(1-ss(9000*aw,17000*aw,alt)); /* a narrow screen sees the same ground from higher up */ aerM.forEach(function(m){ m.uniforms.op.value=ak; }); /* over the photograph the drawn streets and roof outlines step back: the photograph already shows them */ var kk=1-ak*.95; lmL.forEach(function(m){ m.uniforms.opacity.value*=kk; }); if(lmB){ lmE.uniforms.opacity.value*=kk; lmR.uniforms.opacity.value*=kk; lmB.uniforms.op.value*=1-ak*.85; }
         uWd.value=Math.min(40,alt*.0012);
         truckGlow.visible=truck.visible; if(truck.visible){ truck.scale.setScalar((truck.userData.bs||1)*Math.min(45,Math.max(1,alt/150))); /* drawn larger, like a map marker, when seen from high up */ truckGlow.position.copy(truck.position); truckGlow.position.y+=2; var gs=Math.max(8,alt*.07); truckGlow.scale.set(gs,gs,1); truckGlow.material.opacity=.85*ss(60,500,alt)*w; } },
       labels:function(f,cam,W,H){ var q=this.dive(f); if(diveLbl){ tmp.set(-50,-3.7,.6); jg.localToWorld(tmp); tmp.project(cam); var dOn=this.weight(f)>.5&&q>.33&&q<.93&&tmp.z<1; diveLbl.style.transform='translate('+((tmp.x*.5+.5)*W).toFixed(1)+'px,'+((-tmp.y*.5+.5)*H-14).toFixed(1)+'px) translate(-50%,-100%)'; diveLbl.style.opacity=dOn?Math.min(1,(q-.33)*30,(.93-q)*14):0; var cd=cam.position.distanceTo(tmp.set(-50,-3.7,.6).applyMatrix4(jg.matrixWorld))/JS, pu=(uT.value*.5)%1; diveRing.visible=q>.02&&q<.55; diveRing.scale.setScalar(cd*(.05+.05*pu)); diveRing.material.opacity=.9*(1-pu)*Math.min(1,(q-.02)*10)*(1-ss(.45,.55,q)); /* off once the greenhouse shows */ }
