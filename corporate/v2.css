@@ -1306,3 +1306,19 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
   .hero .stage .cta{padding-left:0}
   .hero .stage .intro .lede{text-shadow:0 0 10px #F4F0FB,0 0 4px #F4F0FB,0 0 2px #F4F0FB}
 }
+
+/* roots, cleaner: the violet roots replace the plain ones instead of lying over them (the base is masked out exactly where the
+   glow layer is shown, with the same soft edges), one thin halo instead of two wide ones, a fainter light at the root */
+.gr.roots-lit .gr-strip>img:first-child{
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 75.6%,transparent 77.5%,transparent calc(var(--gl,75%) - 9%),#000 var(--gl,75%));
+  mask-image:linear-gradient(180deg,#000 0,#000 75.6%,transparent 77.5%,transparent calc(var(--gl,75%) - 9%),#000 var(--gl,75%))}
+.gr-strip .gr-glow{animation:gr-stir 8s ease-in-out infinite!important;filter:drop-shadow(0 0 2px rgba(203,185,238,.35))}
+.gr-strip .gr-orb{background:radial-gradient(circle,rgba(230,221,246,.2) 0%,rgba(166,136,224,.1) 30%,rgba(126,82,204,.04) 55%,rgba(90,34,179,0) 75%)}
+
+/* figures over the map: the three figures side by side in one row, each a number with its name beneath it */
+.gs .fig.zoom dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(20px,2.2vw,36px);width:min(46vw,680px)}
+.gs .fig.zoom dl>div{display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(10px,1vw,16px);padding:clamp(16px,1.6vw,24px) 0 0;border-top:1px solid rgba(255,255,255,.28)!important;border-bottom:0!important}
+.gs .fig.zoom dd{order:1;grid-row:auto;font-size:clamp(44px,4.4vw,76px)}
+.gs .fig.zoom dt{order:2;grid-column:auto;grid-row:auto;font-size:clamp(15px,1.1vw,18px);line-height:1.3}
+/* and a softer, longer shade behind the text: it starts earlier and rises evenly, without a visible edge */
+.gs .fig.zoom::after{background:linear-gradient(90deg,rgba(26,6,58,0) 0%,rgba(26,6,58,0) 26%,rgba(26,6,58,.08) 36%,rgba(26,6,58,.2) 46%,rgba(26,6,58,.36) 56%,rgba(26,6,58,.52) 66%,rgba(26,6,58,.66) 76%,rgba(26,6,58,.77) 88%,rgba(26,6,58,.82) 100%)}
