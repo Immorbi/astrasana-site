@@ -1345,7 +1345,7 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
    above the line it is white, so the stem and the plant stay as they are. The violet glow layer is half as strong */
 /* (the multiply tint over the old pale roots is gone: the new roots need none, and the white layer showed as a white outline in Safari) */
 .gr-strip::after{content:none!important}
-.gr-strip .gr-glow{filter:drop-shadow(0 0 2px rgba(203,185,238,.22)) opacity(.5)!important}
+.gr-strip .gr-glow{filter:drop-shadow(0 0 3px rgba(203,185,238,.3))!important}
 
 /* full-screen vial: no band of colour from the side; only a light soft shade right under the first text, and none at all
    for the second text further on */
