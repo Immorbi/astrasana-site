@@ -1295,3 +1295,12 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
   .ph-sec.ph-zoom .tlink{bottom:14vh;color:#fff} .ph-sec.ph-zoom .tlink svg{stroke:#fff}
 }
 @media (min-width:981px){ .ph-sec.ph-zoom .phmap .rts path{stroke:rgba(255,255,255,.28);stroke-width:.7} .ph-sec.ph-zoom .phmap .lbl text{font-size:12px} .ph-sec.ph-zoom .phmap .lbl text.s{font-size:10.5px} }
+/* figures over the map: no rules between the rows, and the list sits right under the title */
+.gs .fig.zoom dl>div{border:0!important;padding:clamp(10px,1.4vh,18px) 0!important}
+.gs .fig.zoom dl>div .ln{display:none!important}
+.gs .fig.zoom dl{top:calc(64px + 9vh + clamp(44px,5.4vw,96px) * 1.96 + clamp(28px,4vh,48px));bottom:auto!important}
+/* figures over the map as one column: each number with its label under it */
+.gs .fig.zoom dl>div{grid-template-columns:1fr!important;row-gap:4px}
+.gs .fig.zoom dl dd{grid-column:1!important;grid-row:1!important}
+.gs .fig.zoom dl dt{grid-column:1!important;grid-row:2!important;font-size:clamp(15px,1.15vw,18px);opacity:.85}
+.gs .fig.zoom dl p{display:none}
