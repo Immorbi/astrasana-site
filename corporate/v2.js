@@ -248,7 +248,7 @@
       ST.addEventListener('refresh',measure);
       var others=['uk','be','cz','jp'], jpBox=[q('.jp .box'),q('.jp .jt')].filter(Boolean);
       /* the title word by word, then each figure row: all scrubbed, so the map stands still while the text builds up */
-      var h2=fig.querySelector('h2'); h2.innerHTML=h2.innerHTML.split(/(\s+|&nbsp;)/).map(function(t){ return !t||/^(\s+|&nbsp;)$/.test(t)?t:'<span class="fw">'+t+'</span>'; }).join('');
+      var h2=fig.querySelector('h2'); h2.innerHTML=h2.innerHTML.split(/([ \t\n\r]+)/).map(function(t){ return !t||/^[ \t\n\r]+$/.test(t)?t:'<span class="fw">'+t+'</span>'; }).join(''); /* words joined by a no-break space stay one piece, so a short word never ends a line and no line starts with a space */
       var hw=$('.fw',h2), rows=$('dl>div',fig);
       g.set(land,{opacity:0}); measure();
       var zt=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:fig,start:'top top',end:'+=300%',pin:true,scrub:.6,anticipatePin:1,invalidateOnRefresh:true,
@@ -435,7 +435,7 @@
     function phGrow(){ var r=ph.d*phMax*1.02; phd.forEach(function(d){ var q=Math.max(0,Math.min(1,(r-d.r)/40)), e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;
       d.l.style.strokeDashoffset=(d.L*(1-Math.min(1,r/(d.r||1)))).toFixed(1); d.el.style.opacity=e.toFixed(3); d.el.style.transform='scale('+(.4+.6*e).toFixed(3)+')'; }); }
     phm.setAttribute('preserveAspectRatio','xMidYMid meet'); phView(); phGrow(); ST.addEventListener('refresh',phView);
-    var phT=phs.querySelector('h2'); phT.innerHTML=phT.innerHTML.split(/(\s+|&nbsp;)/).map(function(t){ return !t||/^(\s+|&nbsp;)$/.test(t)?t:'<span class="fw">'+t+'</span>'; }).join('');
+    var phT=phs.querySelector('h2'); phT.innerHTML=phT.innerHTML.split(/([ \t\n\r]+)/).map(function(t){ return !t||/^[ \t\n\r]+$/.test(t)?t:'<span class="fw">'+t+'</span>'; }).join(''); /* words joined by a no-break space stay one piece, so a short word never ends a line and no line starts with a space */
     var phw=$('.fw',phT), phL=[phs.querySelector('.lede'),phs.querySelector('.tlink')].filter(Boolean), phP=[phq,phm.querySelector('.lbl')].filter(Boolean);
     var pht=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:phs,start:'top top',end:'+=260%',pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}});
     pht.fromTo(phP,{autoAlpha:0,scale:.6,transformOrigin:'50% 100%'},{autoAlpha:1,scale:1,duration:.25,ease:'back.out(2)'},0)
