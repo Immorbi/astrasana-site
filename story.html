@@ -1904,6 +1904,24 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
     var geo=new THREE.ExtrudeGeometry(shapes,{depth:2,bevelEnabled:false,curveSegments:1}); geo.rotateX(-Math.PI/2);
     var mesh=new THREE.Mesh(geo,[fillMat,sideMat]); grp.add(mesh);
     world.add(grp); plates[id]={g:grp,mesh:mesh,lines:grp.children.filter(function(o){ return o.isLine; }),c:[cx/n,cy/n],lift:0,on:0}; });
+  /* the real ground under the map: NASA Blue Marble Next Generation (NASA Earth Observatory, public domain), the whole world and a
+     sharper piece over Europe, both in the story's projection, graded in the grey-lavender of the aerial photographs and prepared in
+     reverse for the light theme's invert filter. They lie just over the country plates and under the borders; lit plates rise
+     above them. They fade with distance like the map, and give way to the swisstopo photographs as the camera comes down */
+  (function(){ var mats=[], L=[{n:'earth-bluemarble',w:[-180,180],h:[-90,90],y:2.010,f:0},{n:'europe-bluemarble',w:[-26,46],h:[30,72],y:2.014,f:.06}];
+    L.forEach(function(l,i){ var g=new THREE.PlaneGeometry((l.w[1]-l.w[0])*K*CX,(l.h[1]-l.h[0])*K,1,1); g.rotateX(-Math.PI/2);
+      var m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,fog:false,uniforms:{map:{value:null},op:{value:0},fe:{value:l.f},fz:uF,inv:{value:window.__L?1:0}},
+        vertexShader:'varying vec2 vUv; varying float vZ; void main(){ vUv=uv; vec4 mv=modelViewMatrix*vec4(position,1.); vZ=-mv.z; gl_Position=projectionMatrix*mv; }',
+        fragmentShader:['uniform sampler2D map; uniform float op,fe,inv; uniform vec2 fz; varying vec2 vUv; varying float vZ;',
+          'void main(){ vec3 c=texture2D(map,vUv).rgb; float l=dot(c,vec3(.299,.587,.114));',
+          ' vec2 e=fe>0.?smoothstep(vec2(0.),vec2(fe),vUv)*smoothstep(vec2(0.),vec2(fe),1.-vUv):vec2(1.); float a=op*e.x*e.y*(1.-smoothstep(fz.x,fz.y*1.1,vZ));',
+          ' vec3 d=mix(vec3(.62,.58,.74),vec3(.98,.975,.995),smoothstep(.02,.6,l)); d=mix(d,vec3(l*.9+.1),.08);',
+          ' if(inv>.5){ float dl=dot(d,vec3(.2126,.7152,.0722)); d=mix(vec3(dl),d,1./1.2); d=(d-.5)/1.14+.5;',
+          '  d=vec3(dot(d,vec3(-.574,1.43,.144)),dot(d,vec3(.426,.43,.144)),dot(d,vec3(.426,1.43,-.856))); d=1.-d; }',
+          ' gl_FragColor=vec4(clamp(d,0.,1.),a); }'].join('\n')});
+      var me=new THREE.Mesh(g,m); me.position.set(px((l.w[0]+l.w[1])/2),l.y,pz((l.h[0]+l.h[1])/2)); me.renderOrder=-3+i*.1; me.visible=false; world.add(me); mats.push(m);
+      setTimeout(function(){ new THREE.TextureLoader().load('land/story/'+l.n+'.webp',function(t){ t.anisotropy=renderer.capabilities.getMaxAnisotropy(); m.uniforms.map.value=t; me.visible=true; }); },600+i*300); });
+    window.__wph=function(o){ mats.forEach(function(m){ m.uniforms.op.value=o; }); }; })();
 
   /* highlight materials are per country so each can fade on its own */
   function lit(id){ var pl=plates[id]; if(!pl||pl.lm) return pl;
@@ -2953,7 +2971,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
     /* international distribution: the camera pulls back from Switzerland over Europe as the planes take off, then follows the long flight east to Tokyo */
     if(oW>0){ var go=ease(sst(7.24,7.4,f))*(1-sst(7.8,7.9,f)), kB=sst(.5,.72,oT), dO=Math.exp(Math.log(300)+(Math.log(620)-Math.log(300))*kB), tO=P3(6.5,50.2,2).lerp(flightGround(2,oT),kB); tp.lerp(tmp.copy(tO).add(new THREE.Vector3(0,dO*.78,dO*.62)),go); tl.lerp(tO,go); }
     if(first){ cp.copy(tp); cl.copy(tl); } cp.lerp(tp,.14); cl.lerp(tl,.14); smx+=(mx-smx)*.05; smy+=(my-smy)*.05;
-    var dd=cp.distanceTo(cl); var jw=jr.weight(f)*(f<5.72?sst(.32,.6,window.__dq||0):1); /* the relief stays until the roads of the local map have come in */ reliefs.forEach(function(rf){ var op=(rf.ls.userData.w||.5)*(rf.pl.on||0)*mrv*(1-jw)*sst(1500,420,dd)*(1-.75*sst(420,640,dd)); rf.ls.material.opacity=op; rf.ls.visible=op>.01; }); if(region){ var rz=gI<.5?sst(1.02,1.2,f)*(1-sst(5.2,5.8,f)):0, Zc=window.__ZK&&window.__ZK.c; region.set(rz*(1-sst(.12,.3,window.__dq||0))*mrv,Zc?Zc.x:0,Zc?Zc.z:0); } /* the regional map around Zurich while the camera hangs over Tagelswangen and Kloten */ scene.fog.near=dd*.75; scene.fog.far=dd*2.8; uF.value.set(dd*.75,dd*2.8);
+    var dd=cp.distanceTo(cl); var jw=jr.weight(f)*(f<5.72?sst(.32,.6,window.__dq||0):1); /* the relief stays until the roads of the local map have come in */ reliefs.forEach(function(rf){ var op=(rf.ls.userData.w||.5)*(rf.pl.on||0)*mrv*(1-jw)*sst(1500,420,dd)*(1-.75*sst(420,640,dd)); rf.ls.material.opacity=op; rf.ls.visible=op>.01; }); if(region){ var rz=gI<.5?sst(1.02,1.2,f)*(1-sst(5.2,5.8,f)):0, Zc=window.__ZK&&window.__ZK.c; region.set(rz*(1-sst(.12,.3,window.__dq||0))*mrv,Zc?Zc.x:0,Zc?Zc.z:0); } /* the regional map around Zurich while the camera hangs over Tagelswangen and Kloten */ scene.fog.near=dd*.75; scene.fog.far=dd*2.8; uF.value.set(dd*.75,dd*2.8); if(window.__wph) window.__wph(mrv*(1-jw)*sst(35,95,dd)*.92); /* close in, the world photograph would only blur: it leaves before the swisstopo photographs come */
     /* near and far follow the distance, so the camera can come down from Europe to a greenhouse door on the same map */ var nr=Math.min(1,Math.max(2e-6,dd*.03)), fr=Math.min(6000,Math.max(40,dd*2500)); if(Math.abs(cam.near-nr)>nr*.02||cam.far!==fr){ cam.near=nr; cam.far=fr; cam.updateProjectionMatrix(); }
     var d=Math.min(cp.y,14,dd*.25); /* calm-parallax */ cam.position.set(cp.x+smx*d*.06,cp.y,cp.z-smy*d*.04); cam.lookAt(cl); bank+=((Math.sin(u*Math.PI)*.08*side)-bank)*.08; cam.rotateZ(bank);
     /* countries: the active ones glow and rise, visited ones keep a soft tint */
