@@ -1354,3 +1354,11 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
 .cu::before{background:radial-gradient(36% 40% at 20% 50%,rgba(26,6,58,.38) 0%,rgba(26,6,58,.18) 45%,rgba(26,6,58,0) 75%)!important}
 .cu::after{display:none!important}
 @media (max-width:760px){ .cu::before{background:radial-gradient(85% 30% at 50% 86%,rgba(26,6,58,.4) 0%,rgba(26,6,58,.16) 50%,rgba(26,6,58,0) 80%)!important} }
+
+/* polish: touch targets and legible small print on phones (footer legal links, footer lists, the logo) */
+@media (max-width:760px){
+  .ft .base{font-size:14px}
+  .ft .base nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+  .ft ul a{display:inline-flex;align-items:center;min-height:44px}
+  .hd .logo,.ft .logo{display:inline-flex;align-items:center;min-height:44px}
+}
