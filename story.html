@@ -7,8 +7,11 @@
 html.light{--bg:#F3F0F5; --bg-2:#ECE6F6; --surface:#fff; --line:rgba(67,18,145,.12); --line-2:rgba(67,18,145,.22);
   --fg:#1A063A; --fg-2:rgba(26,6,58,.78); --fg-3:rgba(26,6,58,.56); --acc:#5A22B3; --acc-h:#431291; --acc-l:#431291; --acc-d:#E6DDF6; --acc-dd:#F3F0F5; --pilot:#5A22B3; color-scheme:light}
 html.light #hist-gl{filter:invert(1) hue-rotate(180deg) contrast(1.14) saturate(1.2)}
-html.light .text-shade{background:radial-gradient(58% 64% at 18% 50%,rgba(243,240,245,.92),rgba(243,240,245,.82) 22%,rgba(243,240,245,.6) 40%,rgba(243,240,245,.34) 58%,rgba(243,240,245,.14) 76%,rgba(243,240,245,0))!important}
-html.light .hist-stage::after{background:linear-gradient(rgba(243,240,245,0),rgba(243,240,245,.8) 55%,var(--bg))!important}
+html.light .text-shade{display:none!important} /* replaced by a compact card behind the chapter text */
+html.light .story .hist-list{position:fixed;mix-blend-mode:normal}
+html.light .story .hist-list li{padding:clamp(18px,2vw,28px) clamp(20px,2.2vw,32px);border-radius:18px;background:rgba(246,243,250,.84);-webkit-backdrop-filter:blur(12px) saturate(1.1);backdrop-filter:blur(12px) saturate(1.1);box-shadow:0 12px 40px rgba(26,6,58,.12)}
+html.light .story .hist-list li .mimg{display:none}
+html.light .hist-stage::after{height:30vh!important;background:linear-gradient(rgba(243,240,245,0),rgba(243,240,245,.45) 60%,rgba(243,240,245,.82))!important} /* a light veil for the chapter text, not a fog over the picture */
 html.light .hlbl,html.light .hlbl.card{color:var(--fg-2);background:rgba(255,255,255,.88);box-shadow:inset 0 0 0 1px rgba(67,18,145,.2),0 8px 24px -14px rgba(26,6,58,.35)}
 html.light .hlbl b{color:var(--fg)}
 html.light .hlbl.gtag{background:rgba(255,255,255,.9);box-shadow:inset 0 0 0 1px rgba(67,18,145,.25),0 8px 24px -14px rgba(26,6,58,.35)}
@@ -1877,7 +1880,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
   var scene=new THREE.Scene(); scene.fog=new THREE.Fog(0x0e0e11,600,2600);
   var cam=new THREE.PerspectiveCamera(36,1,1,6000), composer=null, bloom=null;
   if(!window.__L&&THREE.EffectComposer&&THREE.UnrealBloomPass&&THREE.RenderPass){ try{ composer=new THREE.EffectComposer(renderer); composer.addPass(new THREE.RenderPass(scene,cam)); bloom=new THREE.UnrealBloomPass(new THREE.Vector2(256,256),.95,.6,.5); composer.addPass(bloom); }catch(e){ composer=null; } }
-  var P=0x7066db, PL=(window.__L?0x9d80e0:0xa49cf0), W=(window.__L?0x8f6fdb:0xf3eeeb), ADD=THREE.AdditiveBlending, labelsEl=document.getElementById('hist-labels');
+  var P=0x7066db, PL=(window.__L?0x9d80e0:0xa49cf0), W=(window.__L?0x8f6fdb:0xf3eeeb), ADD=THREE.AdditiveBlending, LINE=window.__L?THREE.NormalBlending:ADD /* light theme: rings and route lines are plain violet strokes; added light turns black once the canvas is inverted over a photograph */, labelsEl=document.getElementById('hist-labels');
 
   /* map projection: lon/lat to a flat plane, centred on Switzerland */
   var K=11, LON0=8.2, LAT0=46.8, CX=Math.cos(LAT0*Math.PI/180);
@@ -1890,10 +1893,15 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
   var uT={value:0}, uF={value:new THREE.Vector2(500,2600)}, uM={value:new THREE.Vector2(9,9)}, uStir={value:0}, uAsp={value:1}, mN=new THREE.Vector2(9,9), mPrev=new THREE.Vector2(9,9);
   /* borders shimmer: a faint base line with light glints running along each outline */
   var uTint={value:new THREE.Color(0x7066db)};
-  var uRev={value:1}; var edgeMat=new THREE.ShaderMaterial({uniforms:{t:uT,fz:uF,tint:uTint,rv:uRev},transparent:true,depthWrite:false,blending:ADD,
+  var uRev={value:1}; var edgeMat=new THREE.ShaderMaterial({uniforms:{t:uT,fz:uF,tint:uTint,rv:uRev,lt:{value:window.__L?1:0}},transparent:true,depthWrite:false,blending:window.__L?THREE.NormalBlending:ADD,
     vertexShader:'attribute float ld; varying float vD; varying float vZ; void main(){ vD=ld; vec4 mv=modelViewMatrix*vec4(position,1.); vZ=-mv.z; gl_Position=projectionMatrix*mv; }',
-    fragmentShader:'uniform float t,rv; uniform vec2 fz; uniform vec3 tint; varying float vD; varying float vZ; void main(){ float f=1.-smoothstep(fz.x,fz.y,vZ); gl_FragColor=vec4(mix(vec3(.42,.39,.7),tint,.45),.34*f*rv); }'});
+    fragmentShader:'uniform float t,rv,lt; uniform vec2 fz; uniform vec3 tint; varying float vD; varying float vZ; void main(){ float f=1.-smoothstep(fz.x,fz.y,vZ); vec3 c=mix(mix(vec3(.42,.39,.7),tint,.45),vec3(.04,.035,.06),lt); gl_FragColor=vec4(c,(.34-.06*lt)*f*rv); }' /* light theme: white hairlines over the photograph */});
   var world=new THREE.Group(); scene.add(world);
+  /* light theme: the canvas is inverted, so added light reads as black ink over the photographs. Every additive line and ring
+     (made now or later in the story) is drawn as a plain violet stroke instead; glows, dots and glass keep their blending */
+  if(window.__L){ var plainLines=function(){ scene.traverse(function(o){ if(!(o.isLine||(o.isMesh&&o.geometry&&/^(Ring|Tube)Geometry$/.test(o.geometry.type)))) return; /* lines, rings and the route's tubes */
+      [].concat(o.material||[]).forEach(function(m){ if(m&&m.blending===THREE.AdditiveBlending){ m.blending=THREE.NormalBlending; m.needsUpdate=true; } }); }); };
+    setTimeout(plainLines,0); setInterval(plainLines,1500); }
   Object.keys(COUNTRIES).forEach(function(id){ var c=COUNTRIES[id], shapes=[], grp=new THREE.Group(), cx=0,cy=0,n=0;
     c.p.forEach(function(poly){ var sh=null;
       poly.forEach(function(r,ri){ var pts=[]; for(var k=0;k<r.length;k+=2){ pts.push(new THREE.Vector2(px(r[k]),-pz(r[k+1]))); if(ri===0){ cx+=r[k]; cy+=r[k+1]; n++; } }
@@ -1986,7 +1994,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
   var fx=[], lastChap=-2;
   var ringGeo=new THREE.RingGeometry(.9,1,96); ringGeo.rotateX(-Math.PI/2);
   function burst(id){ if(window.__L||!plates[id]) return; var c=C(id,14), col=uC3.value.clone();
-    var ring=new THREE.Mesh(ringGeo,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:1,blending:ADD,depthWrite:false,fog:false,side:THREE.DoubleSide})); ring.position.copy(c); scene.add(ring);
+    var ring=new THREE.Mesh(ringGeo,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:1,blending:LINE,depthWrite:false,fog:false,side:THREE.DoubleSide})); ring.position.copy(c); scene.add(ring);
     var n=0, pos=new Float32Array(n*3), vel=[]; for(var i=0;i<n;i++){ pos[i*3]=c.x; pos[i*3+1]=c.y; pos[i*3+2]=c.z; var a=Math.random()*Math.PI*2, sp=10+Math.random()*30; vel.push(new THREE.Vector3(Math.cos(a)*sp,25+Math.random()*45,Math.sin(a)*sp)); }
     var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(pos,3));
     var pts=new THREE.Points(g,new THREE.PointsMaterial({map:glowTex,color:uC2.value.clone().lerp(tmpC.set(0xffffff),.5),size:10,transparent:true,blending:ADD,depthWrite:false,fog:false})); scene.add(pts);
@@ -2006,7 +2014,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
   /* routes: lifted arcs with light pulses travelling along them */
   var pulses=[];
   function route(a,b,lift,g,col){ var mid=a.clone().add(b).multiplyScalar(.5); mid.y+=lift; var cv=new THREE.QuadraticBezierCurve3(a,mid,b);
-    var cg=new THREE.BufferGeometry().setFromPoints(cv.getPoints(80)); var rl=new THREE.Line(cg,new THREE.LineBasicMaterial({color:col||PL,transparent:true,opacity:.9,blending:ADD,fog:true,depthWrite:false})); rl.renderOrder=5; g.add(rl);
+    var cg=new THREE.BufferGeometry().setFromPoints(cv.getPoints(80)); var rl=new THREE.Line(cg,new THREE.LineBasicMaterial({color:col||PL,transparent:true,opacity:.9,blending:LINE,fog:true,depthWrite:false})); rl.renderOrder=5; g.add(rl);
     var m=14, pg=new THREE.BufferGeometry(); pg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(m*3),3));
     var pt=new THREE.Points(pg,new THREE.PointsMaterial({map:glowTex,color:W,size:7,transparent:true,blending:ADD,depthWrite:false,fog:true})); g.add(pt);
     pt.visible=false; pulses.push({cv:cv,pt:pt,m:m,sp:.12+.08*Math.random()}); }
@@ -2066,7 +2074,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
     var geo=new THREE.ExtrudeGeometry(sh,{depth:.8,bevelEnabled:false}); geo.translate(0,0,-.4);
     var Wt=w+s, fm=new THREE.MeshBasicMaterial({color:0x8b879c,fog:true}), sm=new THREE.MeshBasicMaterial({color:0x3c1287,fog:true}), tex=face(Wt,h);
     if(tex.isPhoto) fm.color.set(0x7d798f); tex.repeat.set(1/Wt,1/h); tex.offset.set((w/2+s/2)/Wt,0); fm.map=tex;
-    var o=new THREE.Group(), m=new THREE.Mesh(geo,[fm,sm]), e=new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:0xa49cf0,transparent:true,opacity:.55,blending:ADD,fog:true}));
+    var o=new THREE.Group(), m=new THREE.Mesh(geo,[fm,sm]), e=new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:0xa49cf0,transparent:true,opacity:.55,blending:LINE,fog:true}));
     o.add(m); o.add(e); o.position.copy(v); o.visible=false; g.add(o); if(!noGlow) glow(v.clone().setY(v.y+1),w*.7,P,g); cards.push({o:o,ch:ch,dl:dl||0,k:0,y:v.y,ph:Math.random()*6}); return o; }
   /* a location marker in the map's style: the pin icon, extruded, with lit edges; it turns slowly */
   var markers=markers||[], markGeo=markGeo||null, markEdge=markEdge||null;
@@ -2088,7 +2096,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
   var mPage=BL(0x2a2142), mCover=BL(0x3c1287), mCoat=BL(0xa49dc0), mSkin=BL(0xc49a86), mHair=BL(0x2b2140), mViolet=BL(0x6a5fd6), mDeep=BL(0x4a2aa8), mPants=BL(0x3a3157), mDesk=BL(0x766f9c), mChair=BL(0x8a80e0),
     mPaper=new THREE.MeshBasicMaterial({color:0xa9a2c8,fog:false}), mInk=BL(0x7066db), mEye=BL(0x1a1426), mAmber=BL(0x9a5a2e), mGlass=new THREE.MeshLambertMaterial({color:0xb9b2ff,transparent:true,opacity:.18,depthWrite:false,fog:false}),
     mLed=new THREE.MeshBasicMaterial({color:0x6e64c8,fog:false}), mVial=new THREE.MeshLambertMaterial({color:0x9f95f0,transparent:true,opacity:.75,fog:false}), mChart=new THREE.MeshBasicMaterial({color:0xa49cf0,transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false,fog:false}),
-    bEdge=new THREE.LineBasicMaterial({color:0xc9c2ff,transparent:true,opacity:.55,blending:ADD,fog:false});
+    bEdge=new THREE.LineBasicMaterial({color:0xc9c2ff,transparent:true,opacity:.55,blending:LINE,fog:false});
   function bx(w,h,d,m,x,y,z,par,ed){ var gg=new THREE.BoxGeometry(w,h,d), o=new THREE.Mesh(gg,m); o.position.set(x,y,z); par.add(o); if(ed) o.add(new THREE.LineSegments(new THREE.EdgesGeometry(gg),bEdge)); return o; }
   function bl(r,m,x,y,z,par,sx,sy,sz){ var o=new THREE.Mesh(new THREE.SphereGeometry(r,24,16),m); o.position.set(x,y,z); if(sx) o.scale.set(sx,sy,sz); par.add(o); return o; }
   function cyl(r,h,m,x,y,z,par){ var o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,16),m); o.position.set(x,y,z); par.add(o); return o; }
@@ -2852,7 +2860,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
           ' gl_FragColor=vec4(clamp(c,0.,1.),op); }'].join('\n')});
       var earth=new THREE.Mesh(new THREE.SphereGeometry(GR*.992,96,64),em); earth.rotation.y=-Math.PI/2; earth.visible=false; earth.onBeforeRender=function(){ em.uniforms.op.value=em.opacity; }; gSpin.add(earth);
       new THREE.TextureLoader().load('land/story/earth-bluemarble.webp',function(t){ t.anisotropy=renderer.capabilities.getMaxAnisotropy(); em.uniforms.map.value=t; earth.visible=true; }); })();
-    LANDPTS=lp; gSpin.add(pts(lp,window.__L?0x8f6fdb:0xa99ff5,1.2,.28)); gOcean=pts(fp.filter(function(_,i){ return (Math.floor(i/3)%5)===0; }),0x6d64a8,.9,.08); /* the dots now lie lightly over the photograph of the Earth */ gSpin.add(gOcean);
+    LANDPTS=lp; /* no land dots over the photograph of the Earth */ gOcean=pts(fp.filter(function(_,i){ return (Math.floor(i/3)%5)===0; }),0x6d64a8,.9,.08); /* the dots now lie lightly over the photograph of the Earth */ gSpin.add(gOcean);
     var seed=7; function rnd(){ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; }
     var shell=[], SR=GR*1.18; for(var j=0;j<64;j++){ var uu=rnd()*2-1, tt=rnd()*Math.PI*2, qq=Math.sqrt(1-uu*uu); shell.push(new THREE.Vector3(qq*Math.cos(tt)*SR,uu*SR,qq*Math.sin(tt)*SR)); }
     var ls=[]; shell.forEach(function(a,ai){ shell.map(function(b,bi){ return [a.distanceTo(b),bi]; }).filter(function(d){ return d[1]!==ai; }).sort(function(p,q){ return p[0]-q[0]; }).slice(0,3)
@@ -2865,7 +2873,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
   (function(){ var P=[]; Object.keys(COUNTRIES).forEach(function(id){ COUNTRIES[id].p.forEach(function(poly){ var rg=poly[0], prev=null;
       for(var k=0;k<=rg.length;k+=2){ var q=k%rg.length, v=gv(rg[q+1],rg[q],GR*1.002); if(prev) P.push(prev.x,prev.y,prev.z,v.x,v.y,v.z); prev=v; } }); });
     var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));
-    gBorders=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:window.__L?0x8f6fdb:0xc9c0ff,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false})); gSpin.add(gBorders); })();
+    gBorders=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:window.__L?0x0b0a10:0xc9c0ff,transparent:true,opacity:0,blending:window.__L?THREE.NormalBlending:THREE.AdditiveBlending,depthWrite:false})); /* light theme: thin white borders over the photograph (drawn dark, the canvas is inverted), never dark ones */ gSpin.add(gBorders); })();
   var gtags=[['Switzerland <b>HQ</b>',46.8,8.2,1,0,60],['<b>Czech Republic</b>',49.8,15.5,0,112,0],['<b>United Kingdom</b>',53.5,-2,0,-104,-24],['<b>Belgium</b>',50.6,4.6,0,-24,-56],['<b>Japan</b>',36.2,138.3,0,0,-30]].map(function(a){
     var m=new THREE.Mesh(new THREE.SphereGeometry(a[3]?1.9:1.5,20,14),new THREE.MeshBasicMaterial({color:a[3]?(window.__L?0x6f3fc4:0xffffff):(window.__L?0x8a68d4:0xa49cf0),transparent:true})); m.userData.base=1;
     m.position.copy(gv(a[1],a[2],GR*1.01)); gSpin.add(m);
@@ -2973,7 +2981,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
     globe.scale.setScalar(Math.max(.001,(.3+.7*sst(.2,.75,1-gL))*Math.exp(Math.log(11*180/Math.PI/GR)*ease(kz)))); globe.position.set(0,0,0); globe.updateMatrixWorld(true);
     var swp=gSpin.localToWorld(gv(46.8,8.2,GR)); globe.position.copy(GC).lerp(C('756',2.0).sub(swp),sst(0,1,kz));
     var MW=.97, MX=0, MY=.035, sS=1-gL; uShM.value=Math.min(1,Math.max(0,(sS-.3)/.6)); uShOp.value=0; if(logoBoxEl){ var lbR=logoBoxEl.getBoundingClientRect(), stR=stageEl.getBoundingClientRect(), bw=lbR.width*MW, bh=bw*280/310; uBox.value.set((lbR.left+lbR.width/2-stR.left)/stR.width*2-1+MX, -((lbR.top+lbR.height/2-stR.top)/stR.height*2-1)+MY, bw/stR.width*2, bh/stR.height*2); uAsp.value=stR.width/stR.height; } gTilt.updateMatrix(); gSpin.updateMatrix(); uRot.value.multiplyMatrices(gTilt.matrix,gSpin.matrix);
-    globe.traverse(function(o){ if(o.material&&o.userData.base!==undefined) o.material.opacity=o.userData.base*gFade; }); if(gOcean) gOcean.material.opacity*=1-sst(.03,.3,kz); if(gBorders) gBorders.material.opacity=(.12+.68*sst(.04,.35,kz))*gFade;
+    globe.traverse(function(o){ if(o.material&&o.userData.base!==undefined) o.material.opacity=o.userData.base*gFade; }); if(gOcean) gOcean.material.opacity*=1-sst(.03,.3,kz); if(gBorders) gBorders.material.opacity=(.12+.68*sst(.04,.35,kz))*gFade*(window.__L?.45:1);
     canvas.style.cursor=gI>.3?(dragging?'grabbing':'grab'):'';
     /* arc the camera up between distant keyframes so long jumps read as a flight */
     tp.copy(A.p).lerp(B.p,u); tp.y+=Math.sin(u*Math.PI)*Math.min(900,A.p.distanceTo(B.p)*.25); tl.copy(A.l).lerp(B.l,u); var side=(i%2?1:-1)*(F<0?0:1); tp.x+=Math.sin(u*Math.PI)*Math.min(240,A.p.distanceTo(B.p)*.22)*side;
@@ -3050,5 +3058,9 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
   var mo=new MutationObserver(function(rs){ rs.forEach(function(r){ sync(r.target); }); }); els.forEach(function(el){ sync(el); mo.observe(el,{attributes:true,attributeFilter:['class']}); });
   new MutationObserver(function(){ els.forEach(sync); }).observe(root,{attributes:true,attributeFilter:['class']}); })();</script><script id="fix-introh">(function(){ var h=document.querySelector('.hist-intro h1'), st=document.querySelector('.hist-stage'); if(!h||!st) return;
   function fit(){ if(st.dataset.ph==='b') return; h.style.minHeight=''; h.style.minHeight=h.offsetHeight+'px'; }
-  fit(); addEventListener('load',fit); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit); addEventListener('resize',function(){ clearTimeout(fit.t); fit.t=setTimeout(fit,200); }); })();</script></body>
+  fit(); addEventListener('load',fit); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit); addEventListener('resize',function(){ clearTimeout(fit.t); fit.t=setTimeout(fit,200); }); })();</script><script>/* the chapter text is pinned to the screen in the light theme: it leaves with the story's stage, so it never lies over the footer */
+(function(){ var l=document.querySelector('.hist-list'), t=document.getElementById('hist-track'); if(!l||!t||!document.documentElement.classList.contains('light')) return;
+  function f(){ var b=t.getBoundingClientRect().bottom; l.style.opacity=Math.max(0,Math.min(1,(b-innerHeight*.9)/(innerHeight*.1))).toFixed(3); }
+  addEventListener('scroll',f,{passive:true}); addEventListener('resize',f); f(); })();</script>
+</body>
 </html>

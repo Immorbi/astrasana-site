@@ -1392,3 +1392,5 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
 @media (prefers-reduced-motion:reduce){.chmap .ch-aer,.chmap .cn-o{animation:none;opacity:1}}
 /* the hero's Switzerland carried into the figures map keeps its aerial ground, so the hand-over shows no jump (the pattern sits in the hero map's own coordinates) */
 .pmap .chd{fill:url(#pm-ch-aer)!important}
+/* Japan's inset: its sea and land from the same satellite picture, the label kept legible over it */
+.pmap .jp .jt{paint-order:stroke;stroke:rgba(10,6,30,.55);stroke-width:3px}
