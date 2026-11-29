@@ -36,7 +36,14 @@
       if(lat<-62) continue; (land(lat,lon)?lp:fp).push(x*GR,y*GR,z*GR); }
     function pts(a,col,size,op){ var g=new T.BufferGeometry(); g.setAttribute('position',new T.Float32BufferAttribute(a,3)); return new T.Points(g,new T.PointsMaterial({color:col,size:size,transparent:true,opacity:op,depthWrite:false})); }
     gSpin.add(new T.Mesh(new T.SphereGeometry(GR*.985,48,48),new T.MeshBasicMaterial({color:LIGHT?0xffffff:0x17121f,transparent:true,opacity:LIGHT?1:.96})));
-    gSpin.add(pts(lp,LIGHT?0x5A22B3:0xa99ff5,1.5,.95)); gSpin.add(pts(fp.filter(function(_,i){ return (Math.floor(i/3)%5)===0; }),LIGHT?0xA688E0:0x6d64a8,.9,LIGHT?.55:.35));
+    /* the real Earth: NASA Blue Marble Next Generation (NASA Earth Observatory, public domain), lit softly from the front with a violet edge of
+       atmosphere; turned so its longitudes meet gv(). The land dots now lie lightly over it */
+    (function(){ var em=new T.ShaderMaterial({uniforms:{map:{value:null}},
+        vertexShader:'varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vUv=uv; vec4 mv=modelViewMatrix*vec4(position,1.); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }',
+        fragmentShader:'uniform sampler2D map; varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vec3 c=texture2D(map,vUv).rgb; float l=dot(c,vec3(.299,.587,.114)); c=mix(vec3(l),c,.8); vec3 n=normalize(vN); c*=.62+.5*max(0.,dot(n,normalize(vec3(-.35,.45,.85)))); float fr=pow(1.-max(0.,dot(n,normalize(vV))),2.6); c=mix(c,vec3(.74,.7,1.),fr*.38); gl_FragColor=vec4(clamp(c*1.06,0.,1.),1.); }'});
+      var earth=new T.Mesh(new T.SphereGeometry(GR*.992,96,64),em); earth.rotation.y=-Math.PI/2; earth.visible=false; gSpin.add(earth);
+      new T.TextureLoader().load(BASE+'../story/earth-bluemarble-2048.webp',function(t){ t.anisotropy=ren.capabilities.getMaxAnisotropy(); em.uniforms.map.value=t; earth.visible=true; }); })();
+    gSpin.add(pts(lp,LIGHT?0x5A22B3:0xa99ff5,1.2,.22)); gSpin.add(pts(fp.filter(function(_,i){ return (Math.floor(i/3)%5)===0; }),LIGHT?0xA688E0:0x6d64a8,.9,.06));
     var seed=7; function rnd(){ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; }
     var shell=[], SR=GR*1.18; for(var j=0;j<64;j++){ var uu=rnd()*2-1, tt=rnd()*Math.PI*2, qq=Math.sqrt(1-uu*uu); shell.push(new T.Vector3(qq*Math.cos(tt)*SR,uu*SR,qq*Math.sin(tt)*SR)); }
     var ls=[]; shell.forEach(function(a,ai){ shell.map(function(b,bi){ return [a.distanceTo(b),bi]; }).filter(function(d){ return d[1]!==ai; }).sort(function(p,q){ return p[0]-q[0]; }).slice(0,3)
