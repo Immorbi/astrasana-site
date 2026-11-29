@@ -200,7 +200,7 @@
          continent fades in around it and the card settles into its place; then the group's other countries drop onto the map
          (dot, leader line, plate) and the figures appear. On phones the map simply builds up when it arrives. */
   var pm=document.querySelector('.pmap'); if(pm){
-    var land=$('.pm-land path',pm).sort(function(a,b){ return a.getAttribute('data-x')-b.getAttribute('data-x'); });
+    var prl=pm.querySelector('.pm-relief')||{}, land=$('.pm-land path',pm).sort(function(a,b){ return a.getAttribute('data-x')-b.getAttribute('data-x'); });
     var q=function(sel){ return pm.querySelector(sel); };
     /* the group's countries land one after another: dot pops, the leader line draws, the plate slides in */
     function drops(tl,list,t0){ list.forEach(function(c,i){ var at=t0+i*.26, hl=q('.hl[data-c="'+c+'"]'), dt=q('.dot[data-c="'+c+'"]'), ln=q('.ln[data-c="'+c+'"]'), lb=q('.lbl[data-c="'+c+'"]');
@@ -250,12 +250,13 @@
       /* the title word by word, then each figure row: all scrubbed, so the map stands still while the text builds up */
       var h2=fig.querySelector('h2'); h2.innerHTML=h2.innerHTML.split(/([ \t\n\r]+)/).map(function(t){ return !t||/^[ \t\n\r]+$/.test(t)?t:'<span class="fw">'+t+'</span>'; }).join(''); /* words joined by a no-break space stay one piece, so a short word never ends a line and no line starts with a space */
       var hw=$('.fw',h2), rows=$('dl>div',fig);
-      g.set(land,{opacity:0}); measure();
+      g.set(land,{opacity:0}); g.set(prl,{opacity:0}); measure();
       var zt=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:fig,start:'top top',end:'+=300%',pin:true,scrub:.6,anticipatePin:1,invalidateOnRefresh:true,
         onEnter:function(){ fig.classList.add('on'); match(); }, onLeaveBack:function(){ fig.classList.remove('on'); }}});
       /* 0 to 1: the camera pulls back from Switzerland to Europe */
       zt.to(v,{t:1,duration:1,ease:'power2.inOut',onUpdate:vb},0)
-        .to(land,{opacity:1,duration:.35,stagger:{amount:.35,from:'center'}},.25);
+        .to(land,{opacity:1,duration:.35,stagger:{amount:.35,from:'center'}},.25)
+        .to(prl,{opacity:1,duration:.6,ease:'sine.inOut'},.25);
       /* 1 to 2.6: the group's countries land one after another, with dot, line and plate; Japan's inset comes in */
       zt.fromTo(jpBox,{autoAlpha:0},{autoAlpha:1,duration:.3},1.6);
       drops(zt,['ch'].concat(others),1.05);
@@ -265,7 +266,7 @@
         .to({},{duration:.4});
     } else {
       var tl=g.timeline({scrollTrigger:{trigger:pm,start:'top 72%',once:true}});
-      tl.from(land,{autoAlpha:0,duration:.5,stagger:{amount:.8},ease:'power1.out'},0)
+      tl.from(prl,{autoAlpha:0,duration:1,ease:'power1.out'},0).from(land,{autoAlpha:0,duration:.5,stagger:{amount:.8},ease:'power1.out'},0)
         .from(q('.jp .box'),{autoAlpha:0,y:16,duration:.6,ease:'expo.out'},.5).from(q('.jp .jt'),{autoAlpha:0,duration:.4},.7);
       ['ch','uk','be','cz','jp'].forEach(function(c,i){ var hl=q('.hl[data-c="'+c+'"]'); if(hl&&c==='ch') tl.from(hl,{y:-34,scale:1.3,autoAlpha:0,transformOrigin:'50% 50%',duration:.9,ease:'back.out(1.5)'},.7); });
       drops(tl,['ch','uk','be','cz','jp'],.7); }
