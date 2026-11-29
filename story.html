@@ -2813,7 +2813,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
     (function(){ var em=new THREE.ShaderMaterial({transparent:true,depthWrite:true,uniforms:{map:{value:null},op:{value:1},inv:{value:window.__L?1:0}},
         vertexShader:'varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vUv=uv; vec4 mv=modelViewMatrix*vec4(position,1.); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }',
         fragmentShader:['uniform sampler2D map; uniform float op,inv; varying vec2 vUv; varying vec3 vN; varying vec3 vV;',
-          'void main(){ vec3 c=texture2D(map,vUv).rgb; float l=dot(c,vec3(.299,.587,.114)); c=mix(vec3(l),c,.8);',
+          'void main(){ vec3 c=texture2D(map,vUv).rgb; float l=dot(c,vec3(.299,.587,.114)); c=mix(vec3(.36,.31,.52),vec3(.975,.97,.99),smoothstep(.02,.62,l)); c=mix(c,vec3(l*.9+.1),.12);',
           ' vec3 n=normalize(vN); c*=.62+.5*max(0.,dot(n,normalize(vec3(-.35,.45,.85))));',
           ' float fr=pow(1.-max(0.,dot(n,normalize(vV))),2.6); c=mix(c,vec3(.74,.7,1.),fr*.6);',
           ' if(inv>.5){ float dl=dot(c,vec3(.2126,.7152,.0722)); c=mix(vec3(dl),c,1./1.2); c=(c-.5)/1.14+.5;',
