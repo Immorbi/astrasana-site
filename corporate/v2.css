@@ -1377,3 +1377,10 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
 .pmap .pm-land path{fill:none!important;stroke:rgba(230,221,246,.34)}
 .pmap .pm-relief{pointer-events:none}
 .pmap .hl{fill-opacity:.9}
+
+/* figures: the title and the row of numbers share one column, so both start on the same left edge */
+.gs .fig.zoom h2{width:min(36vw,560px)!important}
+
+/* the group's countries show their own ground: the same satellite relief, only lighter, with a thin light border (no gradient fill) */
+.pmap .hl{fill:url(#pm-hl-eu)!important;fill-opacity:1!important;stroke:rgba(255,255,255,.85);stroke-width:.7}
+.pmap .hl[data-c="jp"]{fill:url(#pm-hl-jp)!important}
