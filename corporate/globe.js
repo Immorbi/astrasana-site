@@ -40,10 +40,22 @@
        atmosphere; turned so its longitudes meet gv(). The land dots now lie lightly over it */
     (function(){ var em=new T.ShaderMaterial({uniforms:{map:{value:null}},
         vertexShader:'varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vUv=uv; vec4 mv=modelViewMatrix*vec4(position,1.); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }',
-        fragmentShader:'uniform sampler2D map; varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vec3 c=texture2D(map,vUv).rgb; float l=dot(c,vec3(.299,.587,.114)); c=mix(vec3(.56,.52,.7),vec3(.985,.98,.995),smoothstep(.02,.62,l)); c=mix(c,vec3(l*.9+.1),.1); vec3 n=normalize(vN); c*=.84+.22*max(0.,dot(n,normalize(vec3(-.35,.45,.85)))); float fr=pow(1.-max(0.,dot(n,normalize(vV))),2.6); c=mix(c,vec3(.74,.7,1.),fr*.38); gl_FragColor=vec4(clamp(c*1.06,0.,1.),1.); }'});
-      var earth=new T.Mesh(new T.SphereGeometry(GR*.992,96,64),em); earth.rotation.y=-Math.PI/2; earth.visible=false; gSpin.add(earth);
-      new T.TextureLoader().load(BASE+'../story/earth-bluemarble-2048.webp',function(t){ t.anisotropy=ren.capabilities.getMaxAnisotropy(); em.uniforms.map.value=t; earth.visible=true; }); })();
-    gSpin.add(pts(lp,LIGHT?0x5A22B3:0xa99ff5,1.2,.22)); gSpin.add(pts(fp.filter(function(_,i){ return (Math.floor(i/3)%5)===0; }),LIGHT?0xA688E0:0x6d64a8,.9,.06));
+        /* photographic: the satellite colours (a touch less saturated, shadows leaning violet), daylight from the upper left with a soft
+           dusk edge, sunlight glinting on the sea, and a thin blue-violet atmosphere at the limb */
+        fragmentShader:'uniform sampler2D map; varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vec3 c=texture2D(map,vUv).rgb; float l=dot(c,vec3(.299,.587,.114));'+
+          'c=mix(vec3(l),c,.88); c=mix(c*vec3(.9,.86,1.1),c,smoothstep(.05,.45,l)); c=pow(c,vec3(.92));'+
+          'vec3 n=normalize(vN), v=normalize(vV), L=normalize(vec3(-.55,.42,.72)); float d=dot(n,L); float day=smoothstep(-.18,.55,d);'+
+          'float sea=smoothstep(.02,.1,c.b-c.r)*(1.-smoothstep(.18,.32,l)); float sp=pow(max(0.,dot(reflect(-L,n),v)),70.)*sea*.28;'+
+          'vec3 col=c*(.16+1.02*day)+vec3(1.,.97,.92)*sp*day; float fr=pow(1.-max(0.,dot(n,v)),3.);'+
+          'col=mix(col,vec3(.62,.7,1.)*(.35+.75*max(day,.15)),fr*.75); gl_FragColor=vec4(clamp(col,0.,1.),1.); }'});
+      var earth=new T.Mesh(new T.SphereGeometry(GR*.992,128,96),em); earth.rotation.y=-Math.PI/2; earth.visible=false; gSpin.add(earth);
+      /* a thin halo of air around the limb, brighter on the lit side */
+      var air=new T.Mesh(new T.SphereGeometry(GR*1.045,96,64),new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.BackSide,
+        vertexShader:'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }',
+        fragmentShader:'varying vec3 vN; varying vec3 vV; void main(){ float r=dot(normalize(vN),normalize(vV)); float a=pow(clamp(r+.3,0.,1.)/1.3,4.)*smoothstep(-.02,.22,r); float lit=.55+.45*max(0.,dot(-normalize(vN),normalize(vec3(-.55,.42,.72)))); gl_FragColor=vec4(vec3(.55,.62,1.),a*.55*lit); }'}));
+      globe.add(air);
+      var big=Math.min(screen.width,screen.height)*(devicePixelRatio||1)>900;
+      new T.TextureLoader().load(BASE+'../story/'+(big?'earth-bluemarble.webp':'earth-bluemarble-2048.webp'),function(t){ t.anisotropy=ren.capabilities.getMaxAnisotropy(); em.uniforms.map.value=t; earth.visible=true; }); })();
     var seed=7; function rnd(){ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; }
     var shell=[], SR=GR*1.18; for(var j=0;j<64;j++){ var uu=rnd()*2-1, tt=rnd()*Math.PI*2, qq=Math.sqrt(1-uu*uu); shell.push(new T.Vector3(qq*Math.cos(tt)*SR,uu*SR,qq*Math.sin(tt)*SR)); }
     var ls=[]; shell.forEach(function(a,ai){ shell.map(function(b,bi){ return [a.distanceTo(b),bi]; }).filter(function(d){ return d[1]!==ai; }).sort(function(p,q){ return p[0]-q[0]; }).slice(0,3)
