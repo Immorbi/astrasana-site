@@ -1760,3 +1760,11 @@ html.ccur-on .hero,html.ccur-on .phx,html.ccur-on .bl,html.ccur-on .gr,html.ccur
   .hd nav#menu a.contact{padding:0 20px!important;margin-left:6px}
   .hd nav .nav3d{gap:7px}
 }
+/* first screen: the corporate violet glow (looping video) under a white headline */
+.hero-glow .stage{background:#14052E!important}
+.hero-glow .hv{mix-blend-mode:normal!important;z-index:1!important;object-fit:cover!important;width:100%!important;height:100%!important;inset:0;position:absolute}
+.hero-glow .stage h1{z-index:2!important;color:#fff!important;text-shadow:none!important;top:50%!important;transform:translateY(-62%)!important}
+.hero-glow .hvials{z-index:3}
+.hero-glow .hvial{filter:drop-shadow(0 26px 34px rgba(5,0,15,.5))}
+@media (max-width:760px){ .hero-glow .stage h1{top:46%!important} }
+.phx.phx-rev{background:#14052E!important}
