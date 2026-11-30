@@ -130,7 +130,7 @@ body:not(.ready) .back{color:#fff!important;background:linear-gradient(180deg,rg
 
 <script>
 (function(){
-  var HOME='../', ABOUT='../#about', SRC='../story.html?v=tags2';
+  var HOME='../', ABOUT='../#about', SRC='../story.html?v=ch1';
   var frame=document.getElementById('story'), ret=document.getElementById('ret'), body=document.body;
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var leaving=false;
@@ -157,7 +157,7 @@ body:not(.ready) .back{color:#fff!important;background:linear-gradient(180deg,rg
     if(d&&d.head){
       var st=d.createElement('style'); st.id='astrasana-embed';
       /* About Us shows the story without its own menus: this layer has the way back */
-      st.textContent='header.nav,#sheet,.hist-rail{display:none!important}';
+      st.textContent='header.nav,#sheet,.hist-rail{display:none!important} footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))!important}';
       d.head.appendChild(st);
       watchEnd(frame.contentWindow,d);
     }
