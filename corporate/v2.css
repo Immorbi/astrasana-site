@@ -1625,3 +1625,7 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
    for screen readers and selection with its paint hidden; the greenhouse window lies above the canvas */
 .bl-glc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .bl > .bl-stage.bl-gl > .bl-line{-webkit-text-fill-color:transparent!important;color:transparent!important;filter:none!important}
+/* "Pharmaceutical-grade" by the vial drawn as WebGL glass inside the word (corporate/scenes.js glassLine, inline) */
+.drop .drop-txt h2 .dg{position:relative}
+.glc-in{position:absolute;pointer-events:none}
+.drop .drop-txt h2 .dg.gl-on{-webkit-text-fill-color:transparent!important;color:transparent!important;filter:none!important}

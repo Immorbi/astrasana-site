@@ -28,6 +28,9 @@
       disc.classList.toggle('on',p.c>0); disc.classList.toggle('open',p.c>=.999); }
     draw(); addEventListener('resize',draw);
     glassLine(st,lines[0]);
+    /* the glass word by the vial ("Pharmaceutical-grade"), drawn the same way; its sheen follows --sx from corporate/drop.js */
+    var dg=document.querySelector('.drop .dg');
+    if(dg) glassLine(null,dg,{inline:true,observe:dg.closest('.drop'),sh:function(){ return (parseFloat(dg.style.getPropertyValue('--sx'))||0)/100; }});
     g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:bl,start:'top top',end:'+=260%',pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}})
       .to(p,{x:1,duration:1,ease:'none',onUpdate:draw},0)
       .to(p,{c:.5,duration:.35,ease:'power1.out',onUpdate:draw},.1)
@@ -60,14 +63,17 @@
    body that refracts a slowly moving lilac silk, with a spectral split at the edges, a light Fresnel rim and two
    highlights. The letters are drawn once into a height map (sharp shape, a narrow bevel and a wide dome); a WebGL canvas
    over the line shades it every frame where the line is. The real heading stays in the page for screen readers and
-   selection, only its paint is hidden. Without WebGL the CSS glass stays. */
-function glassLine(st,line){
-  if(!st||!line) return;
-  var c=document.createElement('canvas'); c.className='bl-glc'; c.setAttribute('aria-hidden','true');
+   selection, only its paint is hidden. Without WebGL the CSS glass stays.
+   opt.inline: the canvas sits inside the word itself (used for "Pharmaceutical-grade" by the vial), so it moves, fades
+   and scales with its text; opt.sh gives the sheen position. */
+function glassLine(st,line,opt){
+  opt=opt||{}; var IN=!!opt.inline;
+  if(!line||(!IN&&!st)) return;
+  var c=document.createElement('canvas'); c.className=IN?'glc-in':'bl-glc'; c.setAttribute('aria-hidden','true');
   var gl=c.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false}); if(!gl) return;
   var VS='attribute vec2 p; void main(){ gl_Position=vec4(p,0.,1.); }';
   var FS=['precision highp float;',
-  'uniform sampler2D M; uniform vec2 res,tx; uniform vec4 box; uniform float t,dpr,K,sh;',
+  'uniform sampler2D M; uniform vec2 res,tx; uniform vec4 box; uniform float t,dpr,K,sh,qs,tone;',
   'float H(vec2 u){ vec4 m=texture2D(M,u); return m.g*.62+m.b*.38; }',
   /* the lilac silk the glass refracts: soft bands that drift with time and with the scroll */
   'vec3 env(vec2 q){',
@@ -84,10 +90,10 @@ function glassLine(st,line){
   '  vec4 m=texture2D(M,u); float a=m.r; if(a<.003) discard;',
   '  vec2 d=tx*1.5; float hL=H(u-vec2(d.x,0.)),hR=H(u+vec2(d.x,0.)),hU=H(u-vec2(0.,d.y)),hD=H(u+vec2(0.,d.y));',
   '  vec3 n=normalize(vec3(-(hR-hL)*K,(hD-hU)*K,1.));',
-  '  vec2 q=p/res.y*dpr; vec2 o=vec2(n.x,-n.y);',
+  '  vec2 q=p/qs; vec2 o=vec2(n.x,-n.y);',
   /* spectral split: each colour is refracted a little further than the last */
   '  float r=env(q+o*.050).r, g=env(q+o*.062).g, b=env(q+o*.076).b; vec3 col=vec3(r,g,b);',
-  '  float fr=pow(1.-n.z,2.2); col=mix(col,vec3(.97,.95,1.),fr*.55);',
+  '  col=mix(col,col*vec3(.74,.64,.97),tone); float fr=pow(1.-n.z,2.2); col=mix(col,vec3(.97,.95,1.),fr*.55);',
   '  vec3 L1=normalize(vec3(-.55,.75,.75)), L2=normalize(vec3(.6,-.5,.6));',
   '  float s=pow(max(dot(n,normalize(L1+vec3(0.,0.,1.))),0.),70.)*1.15+pow(max(dot(n,normalize(L2+vec3(0.,0.,1.))),0.),40.)*.35;',
   /* a thin deeper edge inside the outline, where the glass is seen through its whole thickness */
@@ -99,11 +105,11 @@ function glassLine(st,line){
   gl.useProgram(pr);
   var buf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   var lp=gl.getAttribLocation(pr,'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
-  var U={}; ['M','res','tx','box','t','dpr','K','sh'].forEach(function(k){ U[k]=gl.getUniformLocation(pr,k); });
+  var U={}; ['M','res','tx','box','t','dpr','K','sh','qs','tone'].forEach(function(k){ U[k]=gl.getUniformLocation(pr,k); });
   var tex=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,tex);
   [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(function(a){ gl.texParameteri(gl.TEXTURE_2D,a[0],a[1]); });
   gl.uniform1i(U.M,0); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
-  var maxT=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),8192), DPR=1, pad=0, cssW=1, cssH=1, ready=false;
+  var maxT=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),8192), DPR=1, pad=0, cssW=1, cssH=1, lineH=1, padT=0, Fs=100, ready=false;
 
   /* box blur, three passes per axis, close to a gaussian */
   function blur(src,w,h,r){ var a=new Float32Array(src), b=new Float32Array(src.length), k, x, y, s, i;
@@ -115,19 +121,20 @@ function glassLine(st,line){
         for(y=0;y<h;y++){ a[y*w+x]=s*inv; s+=b[Math.min(h-1,y+r+1)*w+x]-b[Math.max(0,y-r)*w+x]; } } }
     return a; }
 
-  function build(){
+  function build(force){
     var cs=getComputedStyle(line), F=parseFloat(cs.fontSize), ls=parseFloat(cs.letterSpacing)||0, txt=line.textContent;
+    var LH=parseFloat(cs.lineHeight); if(!(LH>0)) LH=F;
     var font=cs.fontStyle+' '+cs.fontWeight+' '+F+'px '+cs.fontFamily;
     /* wait for the page font, or the letters would be drawn in the fallback and miss the real line */
-    if(document.fonts&&!document.fonts.check(font,txt)){ document.fonts.load(font,txt).then(function(){ if(document.fonts.check(font,txt)) build(); }); return; }
+    if(!force&&document.fonts&&!document.fonts.check(font,txt)){ document.fonts.load(font,txt).then(function(){ build(true); }); return; }
     var m=document.createElement('canvas').getContext('2d'); m.font=font;
     var hasLS='letterSpacing' in m; if(hasLS) m.letterSpacing=ls+'px';
     var mt=m.measureText(txt), w=hasLS?mt.width:mt.width+ls*txt.length, fa=mt.fontBoundingBoxAscent||F*.93, fd=mt.fontBoundingBoxDescent||F*.24;
-    pad=Math.ceil(F*.12); cssW=Math.ceil(w)+pad*2; cssH=Math.ceil(F)+pad*2;
-    var ts=Math.min(1.25,devicePixelRatio||1,(maxT-4)/cssW), tw=Math.max(1,Math.round(cssW*ts)), th=Math.max(1,Math.round(cssH*ts));
+    pad=Math.ceil(F*.12); lineH=LH; padT=parseFloat(cs.paddingTop)||0; Fs=F; cssW=Math.ceil(w)+pad*2; cssH=Math.ceil(LH)+pad*2;
+    var ts=Math.min(F<120?2:1.25,devicePixelRatio||1,(maxT-4)/cssW), tw=Math.max(1,Math.round(cssW*ts)), th=Math.max(1,Math.round(cssH*ts));
     var cv=document.createElement('canvas'); cv.width=tw; cv.height=th; var x=cv.getContext('2d');
     x.scale(ts,ts); x.font=font; x.fillStyle='#fff'; x.textBaseline='alphabetic';
-    var base=pad+(F-(fa+fd))/2+fa;
+    var base=pad+(LH-(fa+fd))/2+fa;
     if(hasLS){ x.letterSpacing=ls+'px'; x.fillText(txt,pad,base); }
     else { var cx=pad; for(var i=0;i<txt.length;i++){ x.fillText(txt[i],cx,base); cx+=x.measureText(txt[i]).width+ls; } }
     var id=x.getImageData(0,0,tw,th).data, n=tw*th, A=new Float32Array(n);
@@ -139,24 +146,27 @@ function glassLine(st,line){
     gl.bindTexture(gl.TEXTURE_2D,tex); gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,tw,th,0,gl.RGBA,gl.UNSIGNED_BYTE,out);
     gl.uniform2f(U.tx,1/tw,1/th); gl.uniform1f(U.K,F*ts*.03*2.2);
-    ready=true; st.classList.add('bl-gl'); }
+    ready=true; line.parentNode&&(IN?line:st).classList.add(IN?'gl-on':'bl-gl'); if(IN) size(); }
 
-  function size(){ DPR=Math.min(devicePixelRatio||1,1.5); var w=st.clientWidth, h=st.clientHeight;
+  function size(){ DPR=Math.min(devicePixelRatio||1,IN?2:1.5); var w=IN?cssW:st.clientWidth, h=IN?cssH:st.clientHeight;
+    if(IN){ c.style.left=-pad+'px'; c.style.top=(padT-pad)+'px'; c.style.width=cssW+'px'; c.style.height=cssH+'px'; }
     c.width=Math.max(1,Math.round(w*DPR)); c.height=Math.max(1,Math.round(h*DPR)); gl.viewport(0,0,c.width,c.height);
-    gl.uniform2f(U.res,c.width,c.height); gl.uniform1f(U.dpr,DPR); }
+    gl.uniform2f(U.res,c.width,c.height); gl.uniform1f(U.dpr,DPR); gl.uniform1f(U.qs,IN?Fs*3.4:h); gl.uniform1f(U.tone,IN?.55:0); }
 
-  line.insertAdjacentElement('afterend',c);
+  if(IN) line.appendChild(c); else line.insertAdjacentElement('afterend',c);
   size(); build();
   var vis=false, t0=performance.now();
   function frame(now){ if(!ready) return;
+    if(IN){ gl.uniform4f(U.box,0,0,cssW,cssH); gl.uniform1f(U.t,(now-t0)/1000); gl.uniform1f(U.sh,opt.sh?opt.sh():0);
+      gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES,0,3); return; }
     var sr=st.getBoundingClientRect(), r=line.getBoundingClientRect();
     if(r.right<sr.left-50||r.left>sr.right+50){ gl.clear(gl.COLOR_BUFFER_BIT); return; }
     /* the line box in the stage; the texture is the line plus the padding around it */
-    var bx=r.left-sr.left-pad, by=r.top-sr.top+(r.height-(cssH-pad*2))/2-pad;
+    var bx=r.left-sr.left-pad, by=r.top-sr.top+(r.height-lineH)/2-pad;
     gl.uniform4f(U.box,bx,by,cssW,cssH); gl.uniform1f(U.t,(now-t0)/1000); gl.uniform1f(U.sh,(r.left-sr.left)/Math.max(1,sr.width));
     gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES,0,3); }
-  addEventListener('resize',function(){ size(); build(); });
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(build);
-  if('IntersectionObserver' in window) new IntersectionObserver(function(e){ vis=e[0].isIntersecting; }).observe(st); else vis=true;
+  addEventListener('resize',function(){ if(!IN) size(); build(); });
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ build(); });
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){ vis=e[0].isIntersecting; }).observe(opt.observe||st); else vis=true;
   (function loop(now){ requestAnimationFrame(loop); if(vis&&!document.hidden) frame(now); })(t0);
 }
