@@ -1528,3 +1528,16 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
 .pa-stage .logos{gap:clamp(8px,.9vw,14px)!important;border:0!important}
 .pa-stage .logos li{border:1px solid rgba(67,18,145,.1)!important;border-radius:14px!important;background:#fff!important;box-shadow:0 10px 30px -12px rgba(40,12,90,.28)!important;overflow:hidden}
 @media (max-width:980px){ .pa-stage .logos{gap:8px!important} .pa-stage .logos li{border-radius:10px!important} }
+/* the Kloten pin in the same lilac as the pharmacy points, with their glow */
+@media (min-width:981px){
+  .ph-sec.ph-zoom .phmap .pin path{fill:#D2B0FF!important;stroke:#F4EAFF!important;filter:drop-shadow(0 0 4px rgba(190,140,255,.9)) drop-shadow(0 0 12px rgba(160,100,255,.5))}
+  .ph-sec.ph-zoom .phmap .pin .in{fill:#431291!important}
+}
+/* partners stage: the title and the table as one group in the middle of the screen, the table close under the title;
+   a smoother, softer ground (more steps, eased) with a blurred violet light behind the table */
+.pa-stage{display:flex;flex-direction:column;justify-content:center;align-items:stretch;padding:calc(64px + 2vh) 0 4vh;
+  background:radial-gradient(ellipse 70% 45% at 50% 66%,rgba(160,120,235,.38),rgba(160,120,235,0) 70%),
+    linear-gradient(180deg,#14052E 0%,#1C0842 14%,#290D5E 28%,#3B1680 40%,#5631A6 52%,#7C5CC6 62%,#A68DDF 72%,#CBBCEF 81%,#E7DFF8 89%,#F7F3FD 95%,#fff 100%)}
+.pa-stage .pa-t{position:relative;top:auto;left:auto;right:auto;padding:0 var(--pad)}
+.pa-wall{position:relative;left:auto;right:auto;bottom:auto;width:min(1320px,calc(100vw - 2 * var(--pad)));margin:clamp(28px,4.5vh,56px) auto 0}
+.gr.over-bl{margin-top:-100svh;visibility:hidden} .gr.over-bl.live{visibility:visible}

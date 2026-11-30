@@ -326,7 +326,11 @@
       gbi.forEach(function(im,i){ var d=+im.dataset.d||.8; im.style.filter='blur('+((4+6*d)+(10+8*d)*k).toFixed(1)+'px)'; var st=(i%7)*.07, q=Math.max(0,Math.min(1,(gbe.e-st)/(1-.42))), en=1-Math.pow(1-q,3); im.style.translate='0 '+(H*1.25*(1-en)-H*1.05*k*d).toFixed(1)+'px'; }); var e=Math.max(0,Math.min(1,k));
       /* the violet veil deepens as the roots come into view */
       if(gvl){ var dv=Math.max(0,Math.min(1,(k-.22)/.38)); gvl.style.opacity=(dv*dv*(3-2*dv)).toFixed(3); gvl.style.transform='none'; } if(k>0) gv.style.filter='blur('+(7+15*k).toFixed(1)+'px) brightness('+(1-.6*k).toFixed(3)+')'; } gbf();
-    var gt=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:gr,start:'top top',end:'+=420%',pin:true,scrub:1.2,anticipatePin:1,invalidateOnRefresh:true}});
+    /* after the giant line, whose window ends on this video's first frame, the block lies over the end of that scene (pulled
+       up by one screen) and shows only once pinned, so the picture and the video are never seen twice */
+    var overBl=gr.previousElementSibling&&gr.previousElementSibling.classList.contains('bl'); if(overBl) gr.classList.add('over-bl');
+    var gt=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:gr,start:'top top',end:'+=420%',pin:true,scrub:1.2,anticipatePin:1,invalidateOnRefresh:true,
+      onToggle:function(self){ if(overBl) gr.classList.toggle('live',self.isActive||self.progress>=1); }}});
     gt.to(gvt,{t:1,duration:1.2,onUpdate:function(){ var d=gv.duration; if(d&&isFinite(d)){ gw=Math.min(d-.05,gvt.t*d); gg(); } }},0)
       .to(gc[0],{autoAlpha:0,y:-14,filter:'blur(8px)',duration:.35,ease:'power1.inOut'},.7)
       /* the greenhouse goes soft: only the plant is in focus */
