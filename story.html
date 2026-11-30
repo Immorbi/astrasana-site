@@ -2878,7 +2878,8 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
   var gtags=[['Switzerland <b>HQ</b>',46.8,8.2,1,0,60],['<b>Czech Republic</b>',49.8,15.5,0,112,0],['<b>United Kingdom</b>',53.5,-2,0,-104,-24],['<b>Belgium</b>',50.6,4.6,0,-24,-56],['<b>Japan</b>',36.2,138.3,0,0,-30]].map(function(a){
     var m=new THREE.Mesh(new THREE.SphereGeometry(a[3]?1.9:1.5,20,14),new THREE.MeshBasicMaterial({color:a[3]?(window.__L?0x6f3fc4:0xffffff):(window.__L?0x8a68d4:0xa49cf0),transparent:true})); m.userData.base=1;
     m.position.copy(gv(a[1],a[2],GR*1.01)); gSpin.add(m);
-    var el=document.createElement('div'); el.className='hlbl gtag'+(a[3]?' hq':''); el.innerHTML=a[0]; labelsEl.appendChild(el); return {m:m,el:el,dx:a[4]||0,dy:a[5]||0,out:a[0].indexOf('Belgium')<0}; });
+    var el=document.createElement('div'); el.className='hlbl gtag'+(a[3]?' hq':''); el.innerHTML=a[0]; labelsEl.appendChild(el); /* on phones the tags stand in a column above their points instead of to the sides */ var my={'Czech':-16,'United':-88,'Belgium':-52}, mk=Object.keys(my).filter(function(k){ return a[0].indexOf(k)>-1; })[0];
+    return {m:m,el:el,dx:a[4]||0,dy:a[5]||0,my:mk?my[mk]:null,out:a[0].indexOf('Belgium')<0}; });
   /* international distribution, on the flat world map: three airliners take off together from Zurich Airport next to Kloten and fly great-circle routes
      to Prague, London and Tokyo. Each climbs, cruises and descends; a contrail follows it, the rest of its route waits dim ahead, its track runs along the map below. */
   var FL=[], flLbl=[]; (function(){
@@ -3040,7 +3041,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
       K.o.visible=e>.005; K.o.scale.set(1,Math.max(.001,e),1); K.o.position.y=K.y-(1-e)*3+Math.sin(uT.value*.8+K.ph)*.7*e; K.o.quaternion.copy(cam.quaternion);
       if(K.ring){ var ra=K.ring.a0-(window.__pa||0)*Math.PI/3; K.o.position.x=K.ring.c.x+Math.sin(ra)*K.ring.r; K.o.position.z=K.ring.c.z+Math.cos(ra)*K.ring.rz; } });
     gtags.forEach(function(g){ g.m.visible=kz<.12; g.m.getWorldPosition(tmp); var n=tmp.clone().sub(globe.position).normalize(), toCam=cam.position.clone().sub(tmp).normalize(), face=n.dot(toCam);
-      tmp.project(cam); var intro=gI>.45&&gL<.3, outro=gO>.62&&g.out, show=(intro||outro)&&face>.2; g.el.style.transform='translate('+((tmp.x*.5+.5)*W2+g.dx).toFixed(1)+'px,'+((-tmp.y*.5+.5)*H2-12+g.dy).toFixed(1)+'px) translate(-50%,-100%)'; g.el.style.opacity=show?Math.min(1,intro?(gI-.45)*4:(gO-.62)*4):0; });
+      tmp.project(cam); var intro=gI>.45&&gL<.3, outro=gO>.62&&g.out, show=(intro||outro)&&face>.2; /* on narrow screens the side offsets shrink, and a tag never runs past the screen edge */ var nar=W2<600, tw=g.w||(g.w=g.el.offsetWidth)||0, gx=(tmp.x*.5+.5)*W2+(nar?0:g.dx), gy=nar&&g.my!=null?g.my:g.dy; if(tw) gx=Math.max(tw/2+10,Math.min(W2-tw/2-10,gx)); g.el.style.transform='translate('+gx.toFixed(1)+'px,'+((-tmp.y*.5+.5)*H2-12+gy).toFixed(1)+'px) translate(-50%,-100%)'; g.el.style.opacity=show?Math.min(1,intro?(gI-.45)*4:(gO-.62)*4):0; });
     (function(){ var li=document.querySelector('.jr-steps .intl'); if(!li) return; tmp.copy(cl).project(cam); var on=oW>.6&&oT>.14&&f<7.79&&tmp.z<1; li.style.transform='translate('+((tmp.x*.5+.5)*W2).toFixed(1)+'px,'+(H2*.16).toFixed(1)+'px) translate(-50%,-100%)'; li.classList.toggle('on',on); li.classList.toggle('cur',on); })();
     first=false; }
   requestAnimationFrame(frame);
