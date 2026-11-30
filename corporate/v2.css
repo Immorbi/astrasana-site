@@ -1889,3 +1889,6 @@ html.ccur-on .hero,html.ccur-on .phx,html.ccur-on .bl,html.ccur-on .gr,html.ccur
 .bl-stage{isolation:isolate}
 .bl-stage .bl-mark{position:absolute;left:50%;top:50%;z-index:-1;width:min(78vh,86vw);height:auto;pointer-events:none;transform-origin:50% 50%;opacity:0;overflow:visible}
 .bl-stage .bl-mark path{fill:none;stroke:#CBB9EE;stroke-width:.14;stroke-dasharray:1;stroke-dashoffset:1;stroke-linejoin:round}
+/* ScrollExpand on the Four Countries block: the deeper ground round the opening card, the card in the block's violet */
+#about.has-se{background:#0B0218!important;padding:0!important}
+#about.has-se > .se-frame{background:#14052E;padding:clamp(72px,8vw,128px) 0;will-change:clip-path}

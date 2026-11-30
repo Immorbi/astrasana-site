@@ -50,9 +50,27 @@
       svg.style.opacity=(Math.min(1,k/.12)*(1-Math.max(0,(k-.88)/.12))).toFixed(3); };
     markAt(0);
     ST.create({trigger:bl,start:'top bottom',end:function(){ return '+='+Math.round(innerHeight*3.6); },scrub:true,invalidateOnRefresh:true,onUpdate:function(s){ markAt(s.progress); }}); }
+
+  /* ---- 5. ScrollExpand (React Bits), for some blocks: the block comes in as a small round-cornered card in the middle and
+     opens to the full screen as it scrolls up, its content easing back from a zoom; the same formulas as the component
+     (clip inset from startWidth x startHeight %, radius to 0, media zoom to 1), with its smoothing ---- */
+  function expandIn(el,inner,o){ if(!el) return; o=o||{}; var sw=o.startWidth||42, sh=o.startHeight||58, sr=o.startRadius!=null?o.startRadius:24, zoom=o.mediaZoom||1.12;
+    var cur=0, tgt=0, raf=0, sm=function(a,b,x){ var t=Math.max(0,Math.min(1,(x-a)/(b-a||1e-6))); return t*t*(3-2*t); };
+    function apply(p){ var e=sm(0,1,p), w=sw+(100-sw)*e, h=sh+(100-sh)*e, ix=Math.max(0,(100-w)/2), iy=Math.max(0,(100-h)/2), r=sr*(1-e);
+      el.style.clipPath=e>=1?'':'inset('+iy.toFixed(2)+'% '+ix.toFixed(2)+'% '+iy.toFixed(2)+'% '+ix.toFixed(2)+'% round '+r.toFixed(1)+'px)';
+      if(inner){ inner.style.transform=e>=1?'':'scale('+(zoom+(1-zoom)*e).toFixed(4)+')'; inner.style.transformOrigin='50% 30%'; } }
+    function tick(){ var k=1-Math.exp(-1/(60*.1)); cur+=(tgt-cur)*k; if(Math.abs(tgt-cur)<.0004) cur=tgt; apply(cur); raf=cur!==tgt?requestAnimationFrame(tick):0; }
+    apply(0);
+    ST.create({trigger:el,start:'top bottom',end:function(){ return '+='+Math.round(innerHeight*(o.distance||.9)); },invalidateOnRefresh:true,
+      onUpdate:function(s){ tgt=s.progress; if(!raf) raf=requestAnimationFrame(tick); },onRefresh:function(s){ tgt=cur=s.progress; apply(cur); }}); }
   /* wait for the page's own pins, so the trigger positions count them */
   function go(){ card(phx,document.querySelector('.bl'),'#fff');
-    card(document.querySelector('.gr'),document.querySelector('#about'),'#14052E');
+    card(document.querySelector('.gr'),document.querySelector('#about'),'#0B0218');
+    /* the Four Countries block opens from a card: its content is framed and the frame opens over the block's own deeper
+       ground, so no white of the page shows round the card */
+    var ab=document.querySelector('#about');
+    if(ab&&!ab.querySelector('.se-frame')){ var fr=document.createElement('div'); fr.className='se-frame'; while(ab.firstChild) fr.appendChild(ab.firstChild); ab.appendChild(fr); ab.classList.add('has-se');
+      expandIn(fr,fr.querySelector('.grid'),{startWidth:52,startHeight:46,startRadius:28,mediaZoom:1.1,distance:.95}); }
     ST.refresh(); }
   if(document.readyState==='complete') setTimeout(go,60); else addEventListener('load',function(){ setTimeout(go,60); });
 })();
