@@ -330,7 +330,7 @@
     function gg2(){ if(!gv2) return; var d=gv2.duration; if(!d||!isFinite(d)) return; if(!gsk2&&Math.abs(gv2.currentTime-gw2)>.03){ gsk2=true; gv2.currentTime=gw2; } }
     if(gv2){ gv2.pause(); gv2.addEventListener('seeked',function(){ gsk2=false; gg2(); }); gv2.addEventListener('loadedmetadata',gg2); }
     var gvt={t:0}; g.set(gc.slice(1),{autoAlpha:0,y:18,filter:'blur(8px)'}); var gbe={e:0}, gbk={k:0}, gbi=$('img',gb); function gbf(){ var k=gbk.k, H=innerHeight;
-      gb.style.filter='saturate(.7) sepia(.1) hue-rotate(-6deg) brightness('+(1.05-.6*k).toFixed(3)+') contrast(.96)';
+      gb.style.filter='brightness('+(1.05-.6*k).toFixed(3)+') contrast(.96)'; /* colour graded in the pictures themselves */
       /* each bush has its own depth: nearer ones are softer and travel faster (parallax) */
       gbi.forEach(function(im,i){ var d=+im.dataset.d||.8; im.style.filter='blur('+((4+6*d)+(10+8*d)*k).toFixed(1)+'px)'; var st=(i%7)*.07, q=Math.max(0,Math.min(1,(gbe.e-st)/(1-.42))), en=1-Math.pow(1-q,3); im.style.translate='0 '+(H*1.25*(1-en)-H*1.05*k*d+H*.58).toFixed(1)+'px'; /* +58% of the screen: the bushes sit lower, under the plant's tip */ }); var e=Math.max(0,Math.min(1,k));
       /* the violet veil deepens as the roots come into view */

@@ -1681,7 +1681,8 @@ html:not(.lg) .phx-card::before{-webkit-backdrop-filter:blur(16px) saturate(1.7)
 .phx-more{color:#fff}
 /* the pane is shown whole (it no longer grows with the text) */
 /* the plant in front graded toward the greenhouse video: muted, slightly olive greens instead of the bright green */
-.gr .gr-strip>img:first-child{filter:saturate(.68) sepia(.12) hue-rotate(-5deg) brightness(.97) contrast(.98)!important}
+/* the colour grade toward the video is baked into the pictures now (corporate/img/plant-roots-2/3.webp), so no filter here */
+.gr .gr-strip>img:first-child{filter:none}
 /* the violet pane is nearly opaque: an SVG refraction behind it was invisible but redrawn with every frame of the 3D walk;
    a plain light blur keeps the frosted edge and costs little */
 .phx-card::before,html:not(.lg) .phx-card::before{-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important}
