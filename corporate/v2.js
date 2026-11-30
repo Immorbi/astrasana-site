@@ -113,6 +113,21 @@
       .to({},{duration:.04});
   }
 
+  /* 1d. hero without the map panel: the stage is pinned while the scroll plays the filling video (a drop falls into the vial,
+         the camera pulls back, the liquid sways); the headline leaves near the end */
+  else if(stage&&hv&&hv.tagName==='VIDEO'){
+    var sw1=stage.querySelector('.sweep'); if(sw1) sw1.remove();
+    var vt1={t:0}, want1=0, seek1=false;
+    function seekV(){ var d=hv.duration; if(!d||!isFinite(d)) return; want1=Math.min(d-.04,vt1.t*d); if(!seek1&&Math.abs(hv.currentTime-want1)>.02){ seek1=true; hv.currentTime=want1; } }
+    hv.pause(); hv.muted=true;
+    var prime1=function(){ var pr=hv.play(); if(pr&&pr.then) pr.then(function(){ hv.pause(); hv.currentTime=0; }).catch(function(){}); else hv.pause(); };
+    if(hv.readyState>=1) prime1(); else hv.addEventListener('loadedmetadata',prime1,{once:true});
+    hv.addEventListener('seeked',function(){ seek1=false; if(Math.abs(hv.currentTime-want1)>.02){ seek1=true; hv.currentTime=want1; } });
+    var words1=$('.hero .stage h1');
+    g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:stage,start:'top top',end:'+=140%',pin:true,scrub:true,anticipatePin:1,invalidateOnRefresh:true}})
+      .to(vt1,{t:1,duration:.85,onUpdate:seekV},0)
+      .to(words1,{autoAlpha:0,yPercent:-8,duration:.15,ease:'power1.in'},.85); }
+
   /* 2. section headlines: lines rise from a mask when the headline reaches 80% of the screen */
   $('main h2').forEach(function(h){ if(h.closest('.hero')||h.closest('.sg')||h.closest('.cu')||(h.closest('.ph-sec')&&innerWidth>980)||(h.closest('.fig')&&innerWidth>980)) return; own(h);
     Split.create(keep(h),{type:'lines',mask:'lines',autoSplit:true,onSplit:function(s){
@@ -389,7 +404,7 @@
   /* 22. About Us stays pinned when its end is reached and the Pharmacies block slides up over it, while the band beneath
          sinks back (slight scale-down and darkening); the globe drifts slower than the page (parallax) */
   var ax=document.querySelector('.x3d-sec'), px=document.querySelector('.ph-sec');
-  if(ax&&px){ var axi=ax.querySelector('.grid');
+  if(ax&&px&&(ax.compareDocumentPosition(px)&4)){ var axi=ax.querySelector('.grid'); /* only when Pharmacies comes after About Us */
     ST.create({trigger:ax,start:'bottom bottom',end:function(){ return '+='+innerHeight; },pin:true,pinSpacing:false});
     g.to(axi,{scale:.92,opacity:.35,ease:'none',transformOrigin:'50% 100%',scrollTrigger:{trigger:px,start:'top bottom',end:'top top',scrub:true}});
     var gl=ax.querySelector('.pv'); if(gl) g.fromTo(gl,{y:90},{y:-90,ease:'none',scrollTrigger:{trigger:ax,start:'top bottom',end:'bottom top',scrub:true}}); }
@@ -445,6 +460,9 @@
       .fromTo(phw,{autoAlpha:0,yPercent:40},{autoAlpha:1,yPercent:0,duration:.25,stagger:.1,ease:'power2.out'},1.5)
       .fromTo(phL,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:.3,stagger:.15,ease:'power2.out'},2.0)
       .to({},{duration:.4}); }
+
+  /* the pins were made out of page order (the blocks were reordered): measure them again top to bottom */
+  ST.sort(function(a,b){ var x=a.pin||a.trigger, y=b.pin||b.trigger; if(!x||!y||x===y) return 0; return x.compareDocumentPosition(y)&4?-1:1; }); ST.refresh();
 
   /* 24. products: the six categories as a stack of large cards. The list is pinned and each card in turn slides up over the
          one before, which sinks back (smaller, darker); the count on the side follows. Desktop only; phones keep the grid */

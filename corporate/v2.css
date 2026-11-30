@@ -1394,3 +1394,27 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
 .pmap .chd{fill:url(#pm-ch-aer)!important}
 /* Japan's inset: its sea and land from the same satellite picture, the label kept legible over it */
 .pmap .jp .jt{paint-order:stroke;stroke:rgba(10,6,30,.55);stroke-width:3px}
+
+/* homepage block 4 (international presence): the original dark globe of dots on deep violet, white type, planes flying out of Switzerland */
+.x3d-sec.x3d-dark{background:#14052E!important;color:#fff}
+.x3d-sec.x3d-dark h2{color:#fff!important}
+.x3d-sec.x3d-dark .gtag{background:rgba(20,5,46,.78);color:#fff;box-shadow:inset 0 0 0 1px rgba(203,185,238,.45)}
+.x3d-sec.x3d-dark .gtag.hq{background:#fff;color:#14052E}
+.x3d-sec.x3d-dark .btn3d{background:#fff;color:#14052E}
+.globe-tags .gplane{position:absolute;left:0;top:0;width:22px;height:22px;pointer-events:none;will-change:transform,opacity;filter:drop-shadow(0 0 6px rgba(203,185,238,.8))}
+.globe-tags .gplane svg{display:block;width:100%;height:100%;fill:#fff}
+/* homepage block 2: the three side lines under the pharmacies headline */
+.ph-sec .ph-pts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ph-sec .ph-pts li{position:relative;padding-left:18px}
+.ph-sec .ph-pts li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:currentColor;opacity:.6}
+/* homepage block 3: the link to cultivation under the last caption */
+.gr .gr-more{margin-top:22px;color:#fff}
+.x3d-sec.x3d-dark .gtag.hq b{color:#14052E}
+.gr .gr-c1 .gr-t{font:500 clamp(22px,2.1vw,34px)/1.2 var(--display);letter-spacing:-.02em;color:#fff;max-width:none;margin-top:18px}
+.x3d-sec.x3d-dark .btn3d{color:#14052E!important;--bb:#fff!important;--bs:none!important}
+.x3d-sec.x3d-dark .btn3d:hover,.x3d-sec.x3d-dark .btn3d:focus-visible{--bb:#CBB9EE!important;color:#14052E!important}
+.x3d-sec.x3d-dark .globe-tags .gtag,.x3d-sec.x3d-dark .globe-tags .gtag b{color:#fff!important}
+.x3d-sec.x3d-dark .globe-tags .gtag{background:rgba(20,5,46,.82)!important;box-shadow:inset 0 0 0 1px rgba(203,185,238,.45)!important}
+.x3d-sec.x3d-dark .globe-tags .gtag.hq{background:#fff!important;box-shadow:none!important}
+.x3d-sec.x3d-dark .globe-tags .gtag.hq,.x3d-sec.x3d-dark .globe-tags .gtag.hq b{color:#14052E!important}
+.ph-sec .ph-pts{margin-top:clamp(16px,2vw,28px)}
