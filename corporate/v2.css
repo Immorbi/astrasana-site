@@ -1467,3 +1467,9 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
     -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:var(--rs,0px) auto;mask-size:var(--rs,0px) auto;-webkit-mask-position:var(--rx,0px) var(--ry,0px);mask-position:var(--rx,0px) var(--ry,0px)}
   .with-drop .ph-win.on{visibility:visible} .with-drop .ph-win.open{-webkit-mask-image:none;mask-image:none}
 }
+
+/* the Kloten plate on the dark map: light, with dark violet type */
+@media (min-width:981px){
+  .ph-sec.ph-zoom .phmap .lbl rect{fill:#F6F1FF!important;stroke:rgba(255,255,255,.9)!important;filter:drop-shadow(0 6px 18px rgba(20,5,46,.35))}
+  .ph-sec.ph-zoom .phmap .lbl text{fill:#1A063A!important} .ph-sec.ph-zoom .phmap .lbl text.s{fill:#5B3F8C!important}
+}
