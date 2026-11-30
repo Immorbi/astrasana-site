@@ -131,6 +131,6 @@
   /* on this site: the ground of the first screen, in the brand violets over the deep violet (the glow video stays only as
      the fallback where WebGL2 is missing) */
   var st=document.querySelector('.hero-glow .stage');
-  if(st){ var le=mount(st,{colors:['#5A2BB0','#9A74E0','#E6DDF6'],intensity:1.5,mouseForce:20,cursorSize:110,persistence:.75,autoDemo:true,autoSpeed:.5,autoIntensity:2.2,className:'le-bg'});
+  if(st){ var le=mount(st,{colors:['#4A2296','#7E5CC4','#A994D6'],intensity:1.4,mouseForce:20,cursorSize:110,persistence:.75,autoDemo:true,autoSpeed:.5,autoIntensity:2.2,className:'le-bg'});
     if(le){ st.classList.add('has-ether'); var v=st.querySelector('.hv'); if(v){ v.pause(); v.removeAttribute('autoplay'); [].slice.call(v.querySelectorAll('source')).forEach(function(x){ x.remove(); }); v.removeAttribute('src'); v.load(); } } }
 })();
