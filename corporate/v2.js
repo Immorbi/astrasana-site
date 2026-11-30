@@ -324,14 +324,14 @@
       sraf=requestAnimationFrame(spark); }
     /* the plant video behind the bushes, played from the pots up to the tips: scrubbed by seeking, like the flight */
     var gv2=gr.querySelector('.gr-v2'), gw2=0, gsk2=false, gvt2={t:0};
-    function gg2(){ if(!gv2) return; var d=gv2.duration; if(!d||!isFinite(d)) return; if(!gsk2&&Math.abs(gv2.currentTime-gw2)>.02){ gsk2=true; gv2.currentTime=gw2; } }
+    function gg2(){ if(!gv2) return; var d=gv2.duration; if(!d||!isFinite(d)) return; if(!gsk2&&Math.abs(gv2.currentTime-gw2)>.03){ gsk2=true; gv2.currentTime=gw2; } }
     if(gv2){ gv2.pause(); gv2.addEventListener('seeked',function(){ gsk2=false; gg2(); }); gv2.addEventListener('loadedmetadata',gg2); }
     var gvt={t:0}; g.set(gc.slice(1),{autoAlpha:0,y:18,filter:'blur(8px)'}); var gbe={e:0}, gbk={k:0}, gbi=$('img',gb); function gbf(){ var k=gbk.k, H=innerHeight;
-      gb.style.filter='saturate(.55) sepia(.14) hue-rotate(-6deg) brightness('+(.86-.5*k).toFixed(3)+') contrast(.94)';
+      gb.style.filter='saturate(.7) sepia(.1) hue-rotate(-6deg) brightness('+(1.05-.6*k).toFixed(3)+') contrast(.96)';
       /* each bush has its own depth: nearer ones are softer and travel faster (parallax) */
       gbi.forEach(function(im,i){ var d=+im.dataset.d||.8; im.style.filter='blur('+((4+6*d)+(10+8*d)*k).toFixed(1)+'px)'; var st=(i%7)*.07, q=Math.max(0,Math.min(1,(gbe.e-st)/(1-.42))), en=1-Math.pow(1-q,3); im.style.translate='0 '+(H*1.25*(1-en)-H*1.05*k*d+H*.58).toFixed(1)+'px'; /* +58% of the screen: the bushes sit lower, under the plant's tip */ }); var e=Math.max(0,Math.min(1,k));
       /* the violet veil deepens as the roots come into view */
-      if(gvl){ var dv=Math.max(0,Math.min(1,(k-.22)/.38)); gvl.style.opacity=(dv*dv*(3-2*dv)).toFixed(3); gvl.style.transform='none'; } if(k>0) gv.style.filter='blur('+(7+15*k).toFixed(1)+'px) brightness('+(1-.6*k).toFixed(3)+')'; if(gv2) gv2.style.filter='blur('+(6*k).toFixed(1)+'px) brightness('+(1-.55*k).toFixed(3)+')'; } gbf();
+      if(gvl){ var dv=Math.max(0,Math.min(1,(k-.22)/.38)); gvl.style.opacity=(dv*dv*(3-2*dv)).toFixed(3); gvl.style.transform='none'; } if(k>0) gv.style.filter='blur('+(7+15*k).toFixed(1)+'px) brightness('+(1-.6*k).toFixed(3)+')'; if(gv2) gv2.style.filter='blur('+(6*k).toFixed(1)+'px) brightness('+(1.1-.62*k).toFixed(3)+') contrast(1.03) saturate(1.06)'; } gbf();
     /* after the giant line, whose window ends on this video's first frame, the block lies over the end of that scene (pulled
        up by one screen) and shows only once pinned, so the picture and the video are never seen twice */
     var overBl=false; /* the block now follows the giant line in the normal flow */ if(overBl) gr.classList.add('over-bl');
@@ -345,7 +345,9 @@
       .to(gc[0],{autoAlpha:0,y:-14,filter:'blur(8px)',duration:.3,ease:'power1.inOut'},.45)
       .to(gc[1],{autoAlpha:1,y:0,filter:'blur(0px)',duration:.35,ease:'power1.out'},.65)
       /* the video and the bushes come in behind as the climb begins; the dark ground lightens on the way up */
-      .fromTo([gv2,gr.querySelector('.gr-read')],{autoAlpha:0},{autoAlpha:1,duration:.4,ease:'sine.inOut'},.9)
+      .fromTo(gv2,{autoAlpha:0},{autoAlpha:1,duration:.4,ease:'sine.inOut'},.9)
+      /* a light shade on the left only while the last caption is up, so the picture stays bright */
+      .fromTo(gr.querySelector('.gr-read'),{autoAlpha:0},{autoAlpha:.45,duration:.4,ease:'sine.inOut'},2.2)
       .fromTo(gb,{autoAlpha:0},{autoAlpha:1,duration:.2,ease:'none'},.9)
       .fromTo(gbe,{e:0},{e:1,duration:.4,ease:'none',immediateRender:false,onUpdate:gbf},.8)
       .fromTo(gvt2,{t:0},{t:1,duration:2.0,ease:'sine.inOut',immediateRender:false,onUpdate:function(){ var d=gv2&&gv2.duration; if(d&&isFinite(d)){ gw2=Math.min(d-.05,gvt2.t*d); gg2(); } }},.95)
