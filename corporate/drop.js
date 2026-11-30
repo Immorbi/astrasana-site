@@ -5,7 +5,7 @@
   /* on wide screens the scene is played inside the pinned pharmacies block (corporate/v2.js) */
   if(sec.classList.contains('in-ph')) return;
   var M=window.Motion; if(!M||M.reduce||!M.gsap||!M.ScrollTrigger) return;
-  var g=M.gsap, vial=sec.querySelector('.drop-vial'), hand=sec.querySelector('.drop-hand'), shadow=sec.querySelector('.drop-shadow'), txt=sec.querySelector('.drop-txt');
+  var g=M.gsap, vial=sec.querySelector('.drop-vial'), hand=sec.querySelector('.drop-hand'), shadow=sec.querySelector('.drop-shadow'), txt=sec.querySelector('.drop-txt'), refl=sec.querySelector('.drop-refl');
   var nar=function(){ return innerWidth<760; }, stage=sec.querySelector('.drop-stage');
   /* the vial starts below the text on a phone and below the fixed header otherwise, never above the section's edge */
   var room=function(){
@@ -17,8 +17,10 @@
   var tl=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:sec,start:'top top',end:'+=130%',pin:true,scrub:.8,anticipatePin:1,invalidateOnRefresh:true}});
   if(txt) tl.fromTo(txt,{autoAlpha:0,y:30},{autoAlpha:1,y:0,duration:.2,ease:'power2.out'},0);
   /* the vial simply glides down into the palm, upright, and its shadow gathers under it */
-  tl.fromTo(vial,{y:hi},{y:0,duration:.85,ease:'sine.inOut',immediateRender:true},0)
+  tl.fromTo([vial,refl].filter(Boolean),{y:hi},{y:0,duration:.85,ease:'sine.inOut',immediateRender:true},0)
     .to(shadow,{scale:1,opacity:.9,duration:.85,ease:'sine.in'},0)
+    /* the skin shows through the glass only as the vial nears the palm */
+    .fromTo(refl,{opacity:0},{opacity:1,duration:.3,ease:'sine.in'},.6)
     .to({},{duration:.15});
   /* this pin was made after the ones further down the page: measure them again in page order */
   M.ScrollTrigger.sort(function(a,b){ var x=a.pin||a.trigger, y=b.pin||b.trigger; if(!x||!y||x===y) return 0; return x.compareDocumentPosition(y)&4?-1:1; }); M.ScrollTrigger.refresh();

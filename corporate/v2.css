@@ -1506,3 +1506,10 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
   font-size:clamp(34px,4.4vw,76px);line-height:1.04;letter-spacing:-.035em}
 .pa-stage .pa-t span{display:block}
 .pa .mq{margin-top:clamp(32px,4vw,64px)}
+
+/* the hand seen through the glass: as the vial comes down onto the palm, a warm skin tone shows in the lower part of the
+   bottle (the picture's own shape is the mask, so it stays inside the glass) */
+.drop-refl{position:absolute;z-index:3;width:var(--vw);height:var(--vh);left:calc(45.8% - var(--vw) / 2);bottom:62%;transform-origin:50% 60%;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,rgba(222,146,122,0) 60%,rgba(222,146,122,.72) 73%,rgba(214,138,116,.8) 82%,rgba(222,146,122,.32) 91%,rgba(222,146,122,0) 96%);
+  -webkit-mask:url(img/drop-vial-mask.png) center/100% 100% no-repeat;mask:url(img/drop-vial-mask.png) center/100% 100% no-repeat;will-change:transform,opacity}
+.no-motion .drop-refl{opacity:1}
