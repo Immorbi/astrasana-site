@@ -1655,3 +1655,9 @@ html:not(.lg) .phx-card::before{-webkit-backdrop-filter:blur(16px) saturate(1.7)
 .phx.phx-still .phx-card .phx-cap{position:static}
 .phx.phx-still .phx-caps{display:block}
 @media (max-width:760px){ .phx-card{top:calc(56px + 4vh);border-radius:22px} }
+/* the giant line simply runs across the screen (no signifier window); the plant scene starts on the deep violet, without
+   the flight over the greenhouse */
+.bl .bl-disc{display:none!important}
+.gr .gr-v{display:none!important}
+/* from the white of the giant line down into the deep violet of the plant scene */
+.bl-gr{height:90svh;width:100vw;margin-left:calc(50% - 50vw);background:linear-gradient(180deg,#fff 0%,#F1EBFB 14%,#C9B6EC 34%,#7A54C4 58%,#2A0D62 78%,#140434 90%,#0B0218 100%)}

@@ -140,12 +140,12 @@ function glassLine(st,line,opt){
     var id=x.getImageData(0,0,tw,th).data, n=tw*th, A=new Float32Array(n);
     for(var j=0;j<n;j++) A[j]=id[j*4+3]/255;
     /* the bevel and the dome: blurred inside the letter only, so the glass is highest in the middle of each stroke */
-    var g1=blur(A,tw,th,F*ts*.03), g2=blur(A,tw,th,F*ts*.075), out=new Uint8Array(n*4);
+    var g1=blur(A,tw,th,F*ts*.013), g2=blur(A,tw,th,F*ts*.034), out=new Uint8Array(n*4);
     for(j=0;j<n;j++){ var a=A[j], b1=Math.min(1,Math.max(0,(g1[j]-.5)*2))*a, b2=Math.min(1,g2[j]*1.6)*a;
       out[j*4]=a*255; out[j*4+1]=Math.min(255,(b1*.7+Math.min(1,g1[j]*1.25)*.3)*255); out[j*4+2]=b2*255; out[j*4+3]=255; }
     gl.bindTexture(gl.TEXTURE_2D,tex); gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,tw,th,0,gl.RGBA,gl.UNSIGNED_BYTE,out);
-    gl.uniform2f(U.tx,1/tw,1/th); gl.uniform1f(U.K,F*ts*.03*2.2);
+    gl.uniform2f(U.tx,1/tw,1/th); gl.uniform1f(U.K,F*ts*.013*2.4);
     ready=true; line.parentNode&&(IN?line:st).classList.add(IN?'gl-on':'bl-gl'); if(IN) size(); }
 
   function size(){ DPR=Math.min(devicePixelRatio||1,IN?2:1.5); var w=IN?cssW:st.clientWidth, h=IN?cssH:st.clientHeight;
