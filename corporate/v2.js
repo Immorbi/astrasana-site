@@ -342,15 +342,14 @@
     /* after the giant line, whose window ends on this video's first frame, the block lies over the end of that scene (pulled
        up by one screen) and shows only once pinned, so the picture and the video are never seen twice */
     var overBl=false; /* the block now follows the giant line in the normal flow */ if(overBl) gr.classList.add('over-bl');
-    var gt=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:gr,start:'top top',end:'+=600%',pin:true,scrub:1.2,anticipatePin:1,invalidateOnRefresh:true,
-      onToggle:function(self){ if(overBl) gr.classList.toggle('live',self.isActive||self.progress>=1); }}});
+    /* the scene is built from the roots up and played backwards by the scroll (see below): it opens on the greenhouse
+       picture and travels down the plant to its roots */
+    var gt=g.timeline({defaults:{ease:'none'},paused:true});
     /* the scene: after the giant line the page goes down into the deep violet; the plant comes in from above until its roots
        are on screen, then the scroll rises along it to the tip while the greenhouse video behind runs from the pots up to
        the tips; at the end the plant and the bushes give way to the video's opening picture of the greenhouse */
     var gsH=function(){ return gs.offsetHeight; };
     gt.fromTo(gs,{y:function(){ return -gsH()+innerHeight*.18; },autoAlpha:1},{y:function(){ return -(gsH()-innerHeight); },autoAlpha:1,duration:.55,ease:'sine.out'},0)
-      .to(gc[0],{autoAlpha:0,y:-14,filter:'blur(8px)',duration:.3,ease:'power1.inOut'},.45)
-      .to(gc[1],{autoAlpha:1,y:0,filter:'blur(0px)',duration:.35,ease:'power1.out'},.65)
       /* the video and the bushes come in behind as the climb begins; the dark ground lightens on the way up */
       .fromTo(gv2,{autoAlpha:0},{autoAlpha:1,duration:.4,ease:'sine.inOut'},.9)
       /* a blurred deep-violet shade on the left under the captions on the video, so they read over the bright greenhouse */
@@ -361,14 +360,21 @@
       /* the view keeps rising without a stop: the plant passes its tip and leaves at the bottom as the video ends */
       .to(gs,{y:function(){ return innerHeight*1.1; },duration:2.1,ease:'none'},.85)
       .fromTo(gbk,{k:1},{k:0,duration:1.0,ease:'sine.inOut',immediateRender:false,onUpdate:gbf},.85)
-      .to(gc[1],{autoAlpha:0,y:-14,filter:'blur(8px)',duration:.35,ease:'power1.inOut'},1.75)
-      .to(gc[2],{autoAlpha:1,y:0,filter:'blur(0px)',duration:.4,ease:'power1.out'},2.25)
       /* the last stretch: the plant and the bushes step aside and leave the greenhouse picture */
       /* the bushes keep travelling down with the plant until the video ends */
       .fromTo(gb,{y:0},{y:function(){ return innerHeight*1.1; },duration:1.25,ease:'none',immediateRender:false},1.7)
       .to({},{duration:.5});
+    /* top to bottom: the scroll plays the timeline from its end to its start, with the same soft follow as a 1.2 s scrub */
+    gt.progress(1);
+    ST.create({trigger:gr,start:'top top',end:'+=600%',pin:true,anticipatePin:1,invalidateOnRefresh:true,
+      onToggle:function(self){ if(overBl) gr.classList.toggle('live',self.isActive||self.progress>=1); },
+      onUpdate:function(self){ g.to(gt,{progress:1-self.progress,duration:1.2,ease:'power3.out',overwrite:true}); },
+      onRefresh:function(self){ gt.invalidate(); gt.progress(1-self.progress); }});
     /* the root glow follows the timeline's own clock (a tween at the very end was not rendered reliably while scrubbing) */
-    gt.eventCallback('onUpdate',function(){ var t=gt.time(); /* from the climb past the buds on, the plant softens a little into the blurred greenhouse, so it does not stand out hard against it */ var sk=Math.max(0,Math.min(1,(t-1.6)/.6)); sk=sk*sk*(3-2*sk); var bk=Math.max(0,Math.min(1,(t-2.15)/.5)); bk=bk*bk*(3-2*bk); /* the plant stays sharp on the climb and softens only at the last picture of the greenhouse */ gs.style.filter=sk>0?'blur('+(9*bk).toFixed(2)+'px) brightness('+(1-.14*sk).toFixed(3)+') contrast('+(1-.12*sk).toFixed(3)+') saturate('+(1-.15*sk).toFixed(3)+')':''; var dk=t<2.95; if(dk!==gr.classList.contains('hd-dark')){ gr.classList.toggle('hd-dark',dk); if(window.__hdTone) window.__hdTone(); } var e=function(x){ x=Math.max(0,Math.min(1,x)); return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2; }; var gfd=gr.querySelector('.gr-fade'); if(gfd) gfd.style.opacity=(e(t/.6)*(1-e((t-1.1)/1.2))).toFixed(3);
+    gt.eventCallback('onUpdate',function(){ var t=gt.time(); /* the captions follow the scene's clock directly (so they read right in both directions): the labs line by the
+      greenhouse picture, GACP halfway, Swiss Precision by the roots */ (function(){ var sm=function(x){ x=Math.max(0,Math.min(1,x)); return x*x*(3-2*x); };
+      var A=[1-sm((t-.45)/.3), sm((t-.65)/.35)*(1-sm((t-1.75)/.35)), sm((t-2.25)/.4)];
+      gc.forEach(function(c,i){ var a=A[i]; c.style.opacity=a.toFixed(3); c.style.visibility=a>.005?'visible':'hidden'; c.style.transform='translate3d(0,'+((1-a)*14).toFixed(1)+'px,0)'; c.style.filter=a<.999?'blur('+((1-a)*8).toFixed(1)+'px)':''; }); })(); /* from the climb past the buds on, the plant softens a little into the blurred greenhouse, so it does not stand out hard against it */ var sk=Math.max(0,Math.min(1,(t-1.6)/.6)); sk=sk*sk*(3-2*sk); var bk=Math.max(0,Math.min(1,(t-1.6)/1.35)); /* depth of field: soft up by the tips against the greenhouse, sharpening on the way down to the roots */ gs.style.filter=sk>0?'blur('+(1.2*sk+7.8*Math.pow(bk,1.2)).toFixed(2)+'px) brightness('+(1-.14*sk).toFixed(3)+') contrast('+(1-.12*sk).toFixed(3)+') saturate('+(1-.15*sk).toFixed(3)+')':''; var dk=t<2.95; if(dk!==gr.classList.contains('hd-dark')){ gr.classList.toggle('hd-dark',dk); if(window.__hdTone) window.__hdTone(); } var e=function(x){ x=Math.max(0,Math.min(1,x)); return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2; }; var gfd=gr.querySelector('.gr-fade'); if(gfd) gfd.style.opacity=(e(t/.6)*(1-e((t-1.1)/1.2))).toFixed(3);
       /* first the sparks and a soft light at the root, then the violet fills the roots */
       /* no root glow: the scene now rises from the roots to the tip */ if(glo.v||glo.s){ glo.v=0; glo.s=0; glow(); } }); }
 

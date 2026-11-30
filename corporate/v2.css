@@ -1921,3 +1921,4 @@ html.ccur-on .hero,html.ccur-on .phx,html.ccur-on .bl,html.ccur-on .gr,html.ccur
 #about.has-se > .se-frame{background:#15062F}
 /* no bold in headings: a medium weight for every heading and heading-sized line */
 h1,h2,h3,h4,.gr-t,.gr-big,.phx-t,.pa-t,.drop .drop-txt h2,.hero h1,.hero-glow .stage h1{font-weight:500!important}
+.gr-topfade{height:72vh!important;background:linear-gradient(180deg,#0B0218 0%,rgba(11,2,24,.94) 14%,rgba(11,2,24,.78) 30%,rgba(11,2,24,.55) 48%,rgba(11,2,24,.3) 66%,rgba(11,2,24,.1) 84%,rgba(11,2,24,0) 100%)!important}

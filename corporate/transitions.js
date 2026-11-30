@@ -42,7 +42,7 @@
   if(gr){ var tf=document.createElement('i'); tf.className='gr-topfade'; tf.setAttribute('aria-hidden','true'); gr.appendChild(tf);
     /* full while the scene comes up, so no root tip shows cut; it clears over the first stretch of the pinned scene */
     tf.style.opacity=1;
-    ST.create({trigger:gr,start:'top top',end:function(){ return '+='+Math.round(innerHeight*.45); },scrub:true,invalidateOnRefresh:true,onUpdate:function(s){ var k=s.progress; tf.style.opacity=(1-k*k*(3-2*k)).toFixed(3); }}); }
+    ST.create({trigger:gr,start:'top top',end:function(){ return '+='+Math.round(innerHeight*.9); },scrub:true,invalidateOnRefresh:true,onUpdate:function(s){ var k=s.progress; tf.style.opacity=(1-k*k*(3-2*k)).toFixed(3); }}); }
 
   /* ---- 4. the giant line: the Astrasana mark in outline behind it, drawn by the scroll, growing and turning a little ---- */
   var bl=document.querySelector('.bl'), bst=bl&&bl.querySelector('.bl-stage');
