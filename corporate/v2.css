@@ -1936,10 +1936,27 @@ h1,h2,h3,h4,.gr-t,.gr-big,.phx-t,.pa-t,.drop .drop-txt h2,.hero h1,.hero-glow .s
 .ldr.done{opacity:0;visibility:hidden}
 .ldr svg{width:min(18vw,120px);height:auto;overflow:visible}
 .ldr .lo{fill:none;stroke:#CBB9EE;stroke-width:.5;stroke-dasharray:1;stroke-dashoffset:1;animation:ldr-draw 1.4s cubic-bezier(.6,0,.3,1) forwards}
-.ldr .lf{fill:#9A74E0;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.ldr .lf{transition:transform .5s cubic-bezier(.22,1,.36,1)}
 .ldr .bar{position:absolute;left:50%;bottom:calc(50% - min(14vw,95px));width:min(26vw,170px);height:2px;margin-left:calc(min(26vw,170px) / -2);border-radius:2px;background:rgba(203,185,238,.18);overflow:hidden}
 .ldr .bar i{position:absolute;inset:0;background:#CBB9EE;transform-origin:left;transform:scaleX(0);transition:transform .45s ease}
 @keyframes ldr-draw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){ .ldr .lo{animation:none;stroke-dashoffset:0} }
 /* the same deep violet as the end of the greenhouse scene, round its card and through the Four Countries block */
 #about.has-se,#about.has-se > .se-frame{background:#100423!important}
+/* news: the lines from the current site under each title */
+.nw .nw-sub{grid-column:1/-1;margin:10px 0 0;color:var(--ink-2);max-width:40em}
+.nw .nw-d{margin:12px 0 0;font:400 15px/1.45 var(--text);color:rgba(255,255,255,.78)}
+/* loader: bigger, in the middle, no outline; the mark fills, the bar below it */
+.ldr svg{width:min(34vw,220px)}
+.ldr .lo{display:none}
+.ldr g{opacity:1}
+.ldr .ldr-bg{fill:rgba(203,185,238,.14)}
+.ldr .bar{bottom:auto;top:calc(50% + min(34vw,220px) * .55);width:min(46vw,320px);height:3px;margin-left:calc(min(46vw,320px) / -2)}
+/* Four Countries: one ground running from the greenhouse's deep violet at the top to the partners' violet at the bottom;
+   the opening card is see-through over it, the globe's own (opaque) canvas fades out at its edges */
+#about.has-se{background:linear-gradient(180deg,#100423 0%,#120429 45%,#14052E 100%)!important}
+#about.has-se > .se-frame{background:transparent!important}
+#about .globe canvas{-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%)!important;mask-image:radial-gradient(closest-side,#000 70%,transparent 100%)!important}
+#about .globe{cursor:pointer}
+/* loader: the mark and the bar fill with a lilac-to-violet gradient */
+.ldr .bar i{background:linear-gradient(90deg,#E6DDF6,#9A74E0 55%,#5A2BB0)}

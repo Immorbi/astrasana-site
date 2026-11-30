@@ -5,7 +5,7 @@
 import * as THREE from '../land/vendor/three-0.170.module.min.js';
 const stage=document.querySelector('.hero-glow .stage');
 if(stage){
-  const CAPS=innerWidth<760?5:8, SEEDS=innerWidth<760?18:35, SPEED=.5, ROUGH=.16, SIZE=innerWidth<760?.85:1;
+  const CAPS=innerWidth<760?8:14, SEEDS=0, SPEED=.45, ROUGH=0, SIZE=innerWidth<760?1.25:1.7;
   let renderer; try{ renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'}); }catch(e){ renderer=null; }
   if(renderer){
     const box=document.createElement('div'); box.className='hero-caps'; box.setAttribute('aria-hidden','true'); stage.appendChild(box);
@@ -13,7 +13,10 @@ if(stage){
     renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
     /* the first screen's violet gradient is drawn inside the scene, so the liquid glass has a ground to refract */
     const bgc=document.createElement('canvas'); bgc.width=512; bgc.height=320; { const x=bgc.getContext('2d'), gr=x.createRadialGradient(512*.78,320*.08,0,512*.78,320*.08,512*1.05);
-      gr.addColorStop(0,'#5A2BB0'); gr.addColorStop(.28,'#431291'); gr.addColorStop(.55,'#2A0D62'); gr.addColorStop(.82,'#14052E'); gr.addColorStop(1,'#14052E'); x.fillStyle=gr; x.fillRect(0,0,512,320); }
+      gr.addColorStop(0,'#5A2BB0'); gr.addColorStop(.28,'#431291'); gr.addColorStop(.55,'#2A0D62'); gr.addColorStop(.82,'#14052E'); gr.addColorStop(1,'#14052E'); x.fillStyle=gr; x.fillRect(0,0,512,320);
+      /* soft beams from the top right, as the rays: they are what the glass bends and splits into colour */
+      x.globalCompositeOperation='lighter'; for(let i=0;i<7;i++){ const a=-2.35+i*.16+Math.random()*.06, w=6+Math.random()*16; x.save(); x.translate(480,0); x.rotate(a); const lg=x.createLinearGradient(0,0,560,0);
+        lg.addColorStop(0,'rgba(230,221,246,.55)'); lg.addColorStop(.6,'rgba(203,185,238,.18)'); lg.addColorStop(1,'rgba(203,185,238,0)'); x.fillStyle=lg; x.filter='blur(3px)'; x.fillRect(0,-w/2,560,w); x.restore(); } }
     const bgTex=new THREE.CanvasTexture(bgc); bgTex.colorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.15;
     box.appendChild(renderer.domElement);
     /* procedural studio: luminous soft boxes reflected in the glass */
@@ -24,8 +27,13 @@ if(stage){
     scene.background=bgTex;
     scene.add(new THREE.HemisphereLight(0xe9e5ff,0x48325e,1.4)); { const k=new THREE.DirectionalLight(0xffffff,1.6); k.position.set(-4,6,10); scene.add(k); }
     /* the capsules as liquid glass: fully clear, thick, bending the violet behind them, with a colour split at the edges */
-    const mats=[0xc9b8ff,0xb8ecd0,0xe6defa].map(color=>new THREE.MeshPhysicalMaterial({color,metalness:0,roughness:.05,transmission:1,thickness:.8,ior:1.5,dispersion:.45,emissive:new THREE.Color(color),emissiveIntensity:.12,
-      clearcoat:1,clearcoatRoughness:.04,iridescence:.3,iridescenceIOR:1.35,attenuationColor:new THREE.Color(color),attenuationDistance:12,envMapIntensity:2.4,specularIntensity:1}));
+    /* the capsules as clear liquid glass, after FluidGlass (React Bits): ior 1.5, colour dispersion at the edges, a strong
+       reflection, no frost, no tint; a faint lilac / mint / white cast only */
+    const mats=[0xf2ecff,0xeafff4,0xffffff].map(color=>{ const m=new THREE.MeshPhysicalMaterial({color,metalness:0,roughness:.02,transparent:true,opacity:.32,depthWrite:false,side:THREE.DoubleSide,
+        clearcoat:1,clearcoatRoughness:0,iridescence:.75,iridescenceIOR:1.3,iridescenceThicknessRange:[180,620],specularIntensity:1,envMapIntensity:3.2});
+      /* a bright Fresnel rim, as thick glass catches light at its edges */
+      m.onBeforeCompile=sh=>{ sh.fragmentShader=sh.fragmentShader.replace('#include <dithering_fragment>','float fr=pow(1.0-abs(dot(normalize(vNormal),normalize(vViewPosition))),2.2); gl_FragColor.rgb+=vec3(0.85,0.8,1.0)*fr*0.9; gl_FragColor.a=clamp(gl_FragColor.a+fr*0.65,0.0,1.0);\n#include <dithering_fragment>'); };
+      return m; });
     /* the seeds: a seed coat drawn in code, grey-brown with dark marbling and fine speckles, and the same picture as bumps */
     const seedTex=(()=>{ const W=512, H=256, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'), im=x.createImageData(W,H), d=im.data;
       const hsh=(i,j)=>{ const v=Math.sin(i*127.1+j*311.7)*43758.5453; return v-Math.floor(v); };
@@ -37,7 +45,7 @@ if(stage){
         d[k]=Math.round(255*Math.min(1,m*1.02+.06)); d[k+1]=Math.round(255*Math.min(1,m*.9+.05)); d[k+2]=Math.round(255*Math.min(1,m*.86+.07)); d[k+3]=255; }
       x.putImageData(im,0,0); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=4; return t; })();
     const seedMats=[0xf0e2cf,0xe4d8ec,0xdccbb4].map(color=>new THREE.MeshPhysicalMaterial({color,map:seedTex,bumpMap:seedTex,bumpScale:2.2,roughness:.55,metalness:0,clearcoat:.5,clearcoatRoughness:.35,sheen:.6,sheenColor:new THREE.Color(0xe6dcff),envMapIntensity:1.6}));
-    const seam=new THREE.MeshPhysicalMaterial({color:0xc6dfd8,metalness:.35,roughness:.2,transparent:true,opacity:.65});
+    const seam=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:0,transmission:1,thickness:.2,ior:1.5,clearcoat:1,transparent:true,opacity:.5});
     const capsuleGeo=new THREE.CapsuleGeometry(.23,.65,12,24), ringGeo=new THREE.TorusGeometry(.231,.009,8,48);
     /* a solid seed: an asymmetric tapered ellipsoid with a shallow crease along it */
     const seedGeo=(()=>{ const g=new THREE.SphereGeometry(1,48,32), p=g.attributes.position;

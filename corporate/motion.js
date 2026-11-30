@@ -27,7 +27,7 @@
 
   /* Lenis drives the scroll; GSAP's ticker drives Lenis, so ScrollTrigger and Lenis read the same position every frame */
   if(wantLenis&&!reduce&&window.Lenis){
-    lenis=new window.Lenis({ autoRaf:false, anchors:false, lerp:.1, wheelMultiplier:1 });
+    lenis=new window.Lenis({ autoRaf:false, anchors:false, lerp:.075, wheelMultiplier:.9, touchMultiplier:1.2, smoothWheel:true });
     if(window.ScrollTrigger) lenis.on('scroll',window.ScrollTrigger.update);
     g.ticker.add(function(t){ lenis.raf(t*1000); });
     g.ticker.lagSmoothing(0);
