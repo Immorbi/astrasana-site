@@ -1701,3 +1701,6 @@ html:not(.lg) .phx-card::before{-webkit-backdrop-filter:blur(16px) saturate(1.7)
 @media (max-width:760px){ .hero-conv .stage h1{top:61%!important} }
 /* out of the grid cell, so it is placed against the whole screen */
 .hero-conv .stage h1{grid-column:auto!important;grid-row:auto!important}
+/* the headline set large on the white above the bottles (between the menu and the dropper caps), clear of them */
+.hero-conv .stage h1{top:calc(64px + (39vh - 64px) / 2 + 6px)!important;font-size:clamp(40px,min(7.4vw,12.5vh),150px)!important;line-height:.98!important}
+@media (max-width:760px){ .hero-conv .stage h1{top:calc(56px + (38svh - 56px) / 2)!important;font-size:clamp(30px,11vw,48px)!important} }
