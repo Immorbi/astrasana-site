@@ -364,7 +364,7 @@
       .fromTo(gb,{y:0},{y:function(){ return innerHeight*1.1; },duration:1.25,ease:'none',immediateRender:false},1.7)
       .to({},{duration:.5});
     /* the root glow follows the timeline's own clock (a tween at the very end was not rendered reliably while scrubbing) */
-    gt.eventCallback('onUpdate',function(){ var t=gt.time(); var dk=t<2.95; if(dk!==gr.classList.contains('hd-dark')){ gr.classList.toggle('hd-dark',dk); if(window.__hdTone) window.__hdTone(); } var e=function(x){ x=Math.max(0,Math.min(1,x)); return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2; }; var gfd=gr.querySelector('.gr-fade'); if(gfd) gfd.style.opacity=(e(t/.6)*(1-e((t-1.1)/1.2))).toFixed(3);
+    gt.eventCallback('onUpdate',function(){ var t=gt.time(); /* from the climb past the buds on, the plant softens a little into the blurred greenhouse, so it does not stand out hard against it */ var sk=Math.max(0,Math.min(1,(t-1.6)/.6)); sk=sk*sk*(3-2*sk); gs.style.filter=sk>0?'blur('+(sk*2.2).toFixed(2)+'px) brightness('+(1-.14*sk).toFixed(3)+') contrast('+(1-.12*sk).toFixed(3)+') saturate('+(1-.15*sk).toFixed(3)+')':''; var dk=t<2.95; if(dk!==gr.classList.contains('hd-dark')){ gr.classList.toggle('hd-dark',dk); if(window.__hdTone) window.__hdTone(); } var e=function(x){ x=Math.max(0,Math.min(1,x)); return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2; }; var gfd=gr.querySelector('.gr-fade'); if(gfd) gfd.style.opacity=(e(t/.6)*(1-e((t-1.1)/1.2))).toFixed(3);
       /* first the sparks and a soft light at the root, then the violet fills the roots */
       /* no root glow: the scene now rises from the roots to the tip */ if(glo.v||glo.s){ glo.v=0; glo.s=0; glow(); } }); }
 
