@@ -1858,3 +1858,9 @@ html.ccur-on .hero,html.ccur-on .phx,html.ccur-on .bl,html.ccur-on .gr,html.ccur
 #about.has-ether > .grid{position:relative;z-index:1}
 /* the globe's canvas is opaque (for its glow): its edges fade out so the fluid behind shows and no box is seen */
 #about.has-ether .globe canvas{-webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent 100%);mask-image:radial-gradient(closest-side,#000 74%,transparent 100%)}
+/* the fluid is the ground of the first screen now (not of the Four Countries block) */
+.hero-glow .stage.has-ether .le-bg{position:absolute;inset:0;z-index:1;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 66%,rgba(0,0,0,.78) 76%,rgba(0,0,0,.4) 87%,rgba(0,0,0,.12) 95%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 66%,rgba(0,0,0,.78) 76%,rgba(0,0,0,.4) 87%,rgba(0,0,0,.12) 95%,transparent 100%)}
+.hero-glow .stage.has-ether .hv{display:none!important}
+.hero-glow .stage.has-ether::after{display:none!important}

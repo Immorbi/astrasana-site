@@ -128,7 +128,9 @@
       if(!gl.isContextLost()){ dropTargets(); gl.deleteTexture(paletteTexture); gl.deleteVertexArray(vao); for(var k in programs) gl.deleteProgram(programs[k].program); } wrap.remove(); }};
   }
   window.LiquidEther={mount:mount};
-  /* on this site: the ground of the "Four Countries" block, in the brand violets (calm deep violet to bright lilac) */
-  var sec=document.querySelector('#about.x3d-sec');
-  if(sec){ var le=mount(sec,{colors:['#5A2BB0','#9A74E0','#E6DDF6'],intensity:1.5,mouseForce:20,cursorSize:110,persistence:.75,autoDemo:true,autoSpeed:.5,autoIntensity:2.2,className:'le-bg'}); if(le) sec.classList.add('has-ether'); }
+  /* on this site: the ground of the first screen, in the brand violets over the deep violet (the glow video stays only as
+     the fallback where WebGL2 is missing) */
+  var st=document.querySelector('.hero-glow .stage');
+  if(st){ var le=mount(st,{colors:['#5A2BB0','#9A74E0','#E6DDF6'],intensity:1.5,mouseForce:20,cursorSize:110,persistence:.75,autoDemo:true,autoSpeed:.5,autoIntensity:2.2,className:'le-bg'});
+    if(le){ st.classList.add('has-ether'); var v=st.querySelector('.hv'); if(v){ v.pause(); v.removeAttribute('autoplay'); [].slice.call(v.querySelectorAll('source')).forEach(function(x){ x.remove(); }); v.removeAttribute('src'); v.load(); } } }
 })();
