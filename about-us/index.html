@@ -105,11 +105,22 @@ body:not(.ready) .back{color:#fff!important;background:linear-gradient(180deg,rg
 @media (prefers-reduced-motion:reduce){ .load .mk svg{animation:none} }
 @media (max-width:560px){ .load .alt{flex-direction:column;align-items:stretch;max-width:300px;margin-left:auto;margin-right:auto} .load .alt a,.load .alt button{justify-content:center} }
 </style>
+<style id="theme-switch">/* the theme switch next to Back to website: light (realistic map) and dark (the flat, vector original) */
+.bar .acts{display:flex;align-items:center;gap:10px}
+.theme{display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.theme button{min-height:36px;padding:0 14px;border-radius:999px;font:600 13px/1 var(--display);color:var(--fg-2);background:none;border:0;cursor:pointer;transition:background .2s ease,color .2s ease}
+.theme button[aria-pressed="true"]{background:#431291;color:#fff}
+html.dark .theme{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+html.dark .theme button{color:rgba(255,255,255,.72)} html.dark .theme button[aria-pressed="true"]{background:#fff;color:#1A063A}
+@media (max-width:560px){ .theme button{padding:0 10px;font-size:12px} .bar .acts{gap:6px} }
+</style>
+<script>/* dark theme: ?theme=dark, or the visitor's last choice */ (function(){ var q=new URLSearchParams(location.search).get('theme'), t=q||(function(){ try{ return localStorage.getItem('astrasana-story-theme'); }catch(e){ return null; } })(); if(t==='dark'){ document.documentElement.classList.add('dark'); } })();</script>
 </head>
 <body>
 <div class="bar">
   <a class="logo" href="../" data-leave="home" aria-label="Astrasana Holding AG, home"><img class="l-white" src="../corporate/img/brand/logo-white.svg" alt="" width="128" height="24"><img class="l-col" src="../corporate/img/brand/logo-color.svg" alt="" width="128" height="24"></a>
-  <button class="back" type="button" data-leave="back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>Back to&nbsp;website</button>
+  <div class="acts"><div class="theme" role="group" aria-label="Theme"><button type="button" data-theme="light">Light</button><button type="button" data-theme="dark">Dark</button></div>
+  <button class="back" type="button" data-leave="back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>Back to&nbsp;website</button></div>
 </div>
 
 <div class="load" role="status" aria-live="polite">
@@ -130,7 +141,7 @@ body:not(.ready) .back{color:#fff!important;background:linear-gradient(180deg,rg
 
 <script>
 (function(){
-  var HOME='../', ABOUT='../#about', SRC='../story.html?v=lake2';
+  var HOME='../', ABOUT='../#about', SRC='../story.html?v=flat2';
   var frame=document.getElementById('story'), ret=document.getElementById('ret'), body=document.body;
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var leaving=false;
@@ -138,7 +149,14 @@ body:not(.ready) .back{color:#fff!important;background:linear-gradient(180deg,rg
 
   /* a chapter can be opened directly: ?chapter=1 opens Tagelswangen */
   var ch=new URLSearchParams(location.search).get('chapter');
-  var src=SRC+(ch!==null&&/^\d{1,2}$/.test(ch)?'#history-'+ch:'');
+  /* the theme: light shows the realistic map, dark the flat vector original; the light styles of this layer go off in dark */
+  var DARK=document.documentElement.classList.contains('dark'); if(DARK){ var al=document.getElementById('about-light'); if(al) al.disabled=true; }
+  var src=SRC+(DARK?'&theme=dark':'')+(ch!==null&&/^\d{1,2}$/.test(ch)?'#history-'+ch:'');
+  [].forEach.call(document.querySelectorAll('.theme button'),function(b){ var on=(b.dataset.theme==='dark')===DARK; b.setAttribute('aria-pressed',on?'true':'false');
+    b.addEventListener('click',function(){ if(on) return; var t=b.dataset.theme; try{ localStorage.setItem('astrasana-story-theme',t); }catch(e){}
+      /* keep the place in the story: the scroll position goes along and is restored after the reload */
+      try{ var d=frame.contentDocument, se=d.scrollingElement||d.documentElement; sessionStorage.setItem('astrasana-story-y',String(se.scrollTop/Math.max(1,se.scrollHeight-frame.contentWindow.innerHeight))); }catch(e){}
+      var u=new URL(location.href); u.searchParams.set('theme',t); location.replace(u.toString()); }); });
 
   /* devices without WebGL get the way back instead of an empty screen */
   function hasGL(){ try{ var c=document.createElement('canvas'); return !!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl'))); }catch(e){ return false; } }
@@ -160,6 +178,8 @@ body:not(.ready) .back{color:#fff!important;background:linear-gradient(180deg,rg
       st.textContent='header.nav,#sheet,.hist-rail{display:none!important} footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))!important}';
       d.head.appendChild(st);
       watchEnd(frame.contentWindow,d);
+      var ry=null; try{ ry=sessionStorage.getItem('astrasana-story-y'); sessionStorage.removeItem('astrasana-story-y'); }catch(e){}
+      if(ry!==null){ var fw=frame.contentWindow; setTimeout(function(){ var se=d.scrollingElement||d.documentElement; fw.scrollTo(0,(+ry||0)*Math.max(0,se.scrollHeight-fw.innerHeight)); },400); }
     }
     /* lift the loading screen after the story has drawn two frames; no artificial wait */
     var w=frame.contentWindow; (w.requestAnimationFrame||requestAnimationFrame)(function(){ (w.requestAnimationFrame||requestAnimationFrame)(function(){ body.classList.add('ready'); try{ w.focus(); }catch(e){} }); });

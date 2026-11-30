@@ -36,7 +36,7 @@ html.light select option{background:#fff;color:#1A063A}
 header.nav,#sheet{display:none!important}
 html.light .nav .wrap::before,html.light .nav.solid .wrap::before{background:rgba(255,255,255,.88);box-shadow:inset 0 0 0 1px var(--line-2),0 16px 40px -20px rgba(26,6,58,.3)}
 </style>
-<script>/* light unless asked for the dark original; window.__L lets the scene swap its mint accents for violets */ if(!/[?&]theme=dark\b/.test(location.search)){ document.documentElement.classList.add('light'); window.__L=true; }</script>
+<script>/* light unless asked for the dark original; window.__L lets the scene swap its mint accents for violets */ if(!/[?&]theme=dark\b/.test(location.search)){ document.documentElement.classList.add('light'); window.__L=true; } else window.__FLAT=true; /* dark: the flat, vector original without photographs */</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="land/favicon.svg" type="image/svg+xml"><title>Astrasana Story</title>
@@ -1919,7 +1919,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
      sharper piece over Europe, both in the story's projection, in their own colours (slightly softened) and prepared in
      reverse for the light theme's invert filter. They lie just over the country plates and under the borders; lit plates rise
      above them. They fade with distance like the map, and give way to the swisstopo photographs as the camera comes down */
-  (function(){ var mats=[], L=[{n:'earth-bluemarble',w:[-180,180],h:[-90,90],y:2.010,f:0},{n:'europe-bluemarble',w:[-26,46],h:[30,72],y:2.014,f:.06}];
+  if(!window.__FLAT)(function(){ var mats=[], L=[{n:'earth-bluemarble',w:[-180,180],h:[-90,90],y:2.010,f:0},{n:'europe-bluemarble',w:[-26,46],h:[30,72],y:2.014,f:.06}];
     L.forEach(function(l,i){ var g=new THREE.PlaneGeometry((l.w[1]-l.w[0])*K*CX,(l.h[1]-l.h[0])*K,1,1); g.rotateX(-Math.PI/2);
       var m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,fog:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2,/* kept clear of the country plates just under it, so no plate shows through in stripes */uniforms:{map:{value:null},op:{value:0},fe:{value:l.f},fz:uF,inv:{value:window.__L?1:0}},
         vertexShader:'varying vec2 vUv; varying float vZ; void main(){ vUv=uv; vec4 mv=modelViewMatrix*vec4(position,1.); vZ=-mv.z; gl_Position=projectionMatrix*mv; }',
@@ -1935,8 +1935,11 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
     window.__wph=function(o){ mats.forEach(function(m){ m.uniforms.op.value=o; }); }; })();
 
   /* highlight materials are per country so each can fade on its own */
-  if(!window.__chAer){ window.__chAer={value:null}; new THREE.TextureLoader().load('corporate/img/ch-aerial.webp?v=nat',function(t){ t.anisotropy=renderer.capabilities.getMaxAnisotropy(); window.__chAer.value=t; }); }
+  if(!window.__chAer&&!window.__FLAT){ window.__chAer={value:null}; new THREE.TextureLoader().load('corporate/img/ch-aerial.webp?v=nat',function(t){ t.anisotropy=renderer.capabilities.getMaxAnisotropy(); window.__chAer.value=t; }); }
   function lit(id){ var pl=plates[id]; if(!pl||pl.lm) return pl;
+    /* dark theme: the original flat tint */
+    if(window.__FLAT){ pl.lm=new THREE.MeshBasicMaterial({color:0x34323e,transparent:true,opacity:0,fog:true,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4}); pl.ls=new THREE.MeshBasicMaterial({color:0x1f1e25,transparent:true,opacity:0,fog:true,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4}); pl.le=new THREE.LineBasicMaterial({color:W,transparent:true,opacity:0,fog:true});
+      var tp=new THREE.Mesh(pl.mesh.geometry,[pl.lm,pl.ls]); tp.renderOrder=2; pl.g.add(tp); pl.top=tp; pl.lines.forEach(function(l){ var c=l.clone(); c.material=pl.le; c.position.y=2.1; pl.g.add(c); }); return pl; }
     /* the lit country shows its own ground: the satellite photograph under it, only lighter (no flat fill) */
     var wm=window.__wmap||[];
     pl.lm=new THREE.ShaderMaterial({transparent:true,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4,
@@ -2498,7 +2501,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
        CSS filter, so there the colours are prepared in reverse (saturate, contrast, hue-rotate, invert undone) and the page shows a light photograph,
        not a negative. The photographs come in under the lines as the camera comes down and leave again close to the ground. */
     var aerM=[];
-    (function(){ var AER=[{n:'aerial-corridor',e:[-9000,2400],s:[-2400,4400],y:-3.74,f:.04},{n:'aerial-tagelswangen',e:[-1300,1300],s:[-1300,1300],y:-3.73,f:.1},{n:'aerial-kloten',e:[-7995.5,-5795.5],s:[824.7,3024.7],y:-3.73,f:.12}];
+    if(!window.__FLAT)(function(){ var AER=[{n:'aerial-corridor',e:[-9000,2400],s:[-2400,4400],y:-3.74,f:.04},{n:'aerial-tagelswangen',e:[-1300,1300],s:[-1300,1300],y:-3.73,f:.1},{n:'aerial-kloten',e:[-7995.5,-5795.5],s:[824.7,3024.7],y:-3.73,f:.12}];
       var ld=new THREE.TextureLoader(), an=renderer.capabilities.getMaxAnisotropy();
       AER.forEach(function(L,i){ var cx=(L.e[0]+L.e[1])/2, cy=(L.s[0]+L.s[1])/2, w=L.e[1]-L.e[0], h=L.s[1]-L.s[0], g=new THREE.PlaneGeometry(1,1,1,1), ps=g.attributes.position;
         for(var k=0;k<ps.count;k++){ var v=g2j(cx+ps.getX(k)*w,cy+ps.getY(k)*h,L.y); ps.setXYZ(k,v.x,v.y,v.z); }
@@ -2855,7 +2858,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
     /* the real Earth: NASA Blue Marble Next Generation (NASA Earth Observatory, public domain) on a sphere, lit softly from the front with a
        violet edge of atmosphere. In the light theme the colours are prepared in reverse for the canvas's invert filter. The sphere is turned so
        the photograph's longitudes meet gv(): three.js puts longitude 0 on -x, the land dots put it on +z */
-    (function(){ var em=new THREE.ShaderMaterial({transparent:true,depthWrite:true,uniforms:{map:{value:null},op:{value:1},inv:{value:window.__L?1:0}},
+    if(!window.__FLAT)(function(){ var em=new THREE.ShaderMaterial({transparent:true,depthWrite:true,uniforms:{map:{value:null},op:{value:1},inv:{value:window.__L?1:0}},
         vertexShader:'varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vUv=uv; vec4 mv=modelViewMatrix*vec4(position,1.); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }',
         fragmentShader:['uniform sampler2D map; uniform float op,inv; varying vec2 vUv; varying vec3 vN; varying vec3 vV;',
           'void main(){ vec3 c=texture2D(map,vUv).rgb; float l=dot(c,vec3(.299,.587,.114)); c=mix(vec3(l),c,.88); c=mix(c*vec3(.9,.86,1.1),c,smoothstep(.05,.45,l)); c=pow(c,vec3(.92));',
@@ -2867,7 +2870,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
           ' gl_FragColor=vec4(clamp(c,0.,1.),op); }'].join('\n')});
       var earth=new THREE.Mesh(new THREE.SphereGeometry(GR*.992,96,64),em); earth.rotation.y=-Math.PI/2; earth.visible=false; earth.onBeforeRender=function(){ em.uniforms.op.value=em.opacity; }; gSpin.add(earth);
       new THREE.TextureLoader().load('land/story/earth-bluemarble.webp',function(t){ t.anisotropy=renderer.capabilities.getMaxAnisotropy(); em.uniforms.map.value=t; earth.visible=true; }); })();
-    LANDPTS=lp; /* no land dots over the photograph of the Earth */ gOcean=pts(fp.filter(function(_,i){ return (Math.floor(i/3)%5)===0; }),0x6d64a8,.9,.08); /* the dots now lie lightly over the photograph of the Earth */ gSpin.add(gOcean);
+    LANDPTS=lp; /* no land dots over the photograph of the Earth (dark theme: the dotted globe of the original) */ if(window.__FLAT) gSpin.add(pts(lp,0xa99ff5,1.5,.95)); gOcean=pts(fp.filter(function(_,i){ return (Math.floor(i/3)%5)===0; }),0x6d64a8,.9,window.__FLAT?.35:.08); /* the dots now lie lightly over the photograph of the Earth */ gSpin.add(gOcean);
     var seed=7; function rnd(){ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; }
     var shell=[], SR=GR*1.18; for(var j=0;j<64;j++){ var uu=rnd()*2-1, tt=rnd()*Math.PI*2, qq=Math.sqrt(1-uu*uu); shell.push(new THREE.Vector3(qq*Math.cos(tt)*SR,uu*SR,qq*Math.sin(tt)*SR)); }
     var ls=[]; shell.forEach(function(a,ai){ shell.map(function(b,bi){ return [a.distanceTo(b),bi]; }).filter(function(d){ return d[1]!==ai; }).sort(function(p,q){ return p[0]-q[0]; }).slice(0,3)
@@ -3006,7 +3009,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
     /* countries: the active ones glow and rise, visited ones keep a soft tint */
     Object.keys(plates).forEach(function(id){ var pl=plates[id]; if(!pl.lm) return; var act=CHIDS[chap].indexOf(id)>=0||(id==='756')||(oW>.3&&(id==='203'||id==='826'||id==='392'));
       var seen=CHIDS.slice(0,chap+1).some(function(a){ return a.indexOf(id)>=0; }); var tgt=act?1:0;
-      pl.on+=(tgt-pl.on)*.08; pl.lm.opacity=.85*pl.on*mrv; pl.lm.uniforms.fl.value=1-sst(35,95,dd); pl.ls.opacity=0; pl.le.opacity=pl.on*mrv; pl.top.visible=pl.on>.01&&!(id==='756'&&jw>.01); /* the local map lies on this plate: its lifted highlight would cover the streets */ pl.g.scale.y=1; });
+      pl.on+=(tgt-pl.on)*.08; pl.lm.opacity=.85*pl.on*mrv; if(pl.lm.uniforms) pl.lm.uniforms.fl.value=1-sst(35,95,dd); pl.ls.opacity=0; pl.le.opacity=pl.on*mrv; pl.top.visible=pl.on>.01&&!(id==='756'&&jw>.01); /* the local map lies on this plate: its lifted highlight would cover the streets */ pl.g.scale.y=1; });
     groups.forEach(function(g,k){ var a=Math.min(1,Math.max(0,(f-k+.55)/.55)), keep=k<chap?0:1; a*=keep*mrv; g.visible=a>.01;
       g.traverse(function(o){ if(o.material&&o.userData.base!==undefined) o.material.opacity=o.userData.base*a; }); });
     pulses.forEach(function(q){ var arr=q.pt.geometry.attributes.position.array; for(var j=0;j<q.m;j++){ var s=((t*.0001*q.sp*10)+j/q.m)%1; q.cv.getPoint(s,tmp); arr[j*3]=tmp.x; arr[j*3+1]=tmp.y; arr[j*3+2]=tmp.z; } q.pt.geometry.attributes.position.needsUpdate=true; });
