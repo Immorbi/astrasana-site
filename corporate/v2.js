@@ -129,7 +129,7 @@
       .to(words1,{autoAlpha:0,yPercent:-8,duration:.15,ease:'power1.in'},.85); }
 
   /* 2. section headlines: lines rise from a mask when the headline reaches 80% of the screen */
-  $('main h2').forEach(function(h){ if(h.closest('.hero')||h.closest('.sg')||h.closest('.cu')||h.closest('.pa-stage')||h.closest('.bl')||(h.closest('.ph-sec')&&innerWidth>980)||(h.closest('.fig')&&innerWidth>980)) return; own(h);
+  $('main h2').forEach(function(h){ if(h.closest('.hero')||h.closest('.sg')||h.closest('.cu')||h.closest('.pa-stage')||h.closest('.bl')||h.closest('.drop')||(h.closest('.ph-sec')&&innerWidth>980)||(h.closest('.fig')&&innerWidth>980)) return; own(h);
     Split.create(keep(h),{type:'lines',mask:'lines',autoSplit:true,onSplit:function(s){
       return g.from(s.lines,{yPercent:110,duration:.8,stagger:.1,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 80%',once:true}}); }}); });
 

@@ -16,6 +16,11 @@
   g.set(vial,{y:hi}); g.set(shadow,{scale:.3,opacity:0});
   var tl=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:sec,start:'top top',end:'+=230%',pin:true,scrub:.8,anticipatePin:1,invalidateOnRefresh:true}});
   if(txt) tl.fromTo(txt,{autoAlpha:0,y:30},{autoAlpha:1,y:0,duration:.2,ease:'power2.out'},0);
+  /* the title: the glass word gets its sheen across while the vial falls; the other words come up from pale lilac to ink */
+  var dg=sec.querySelector('.dg'), dw=[].slice.call(sec.querySelectorAll('.dw')), lede=sec.querySelector('.drop-l');
+  if(dg) tl.fromTo(dg,{'--sx':'-40%'},{'--sx':'140%',duration:.8,ease:'sine.inOut'},0);
+  if(dw.length) tl.fromTo(dw,{color:'#DCD2EE'},{color:'#1A063A',duration:.22,stagger:.14,ease:'power1.out'},.18);
+  if(lede) tl.fromTo(lede,{autoAlpha:0,y:12},{autoAlpha:1,y:0,duration:.2,ease:'power2.out'},.5);
   /* the vial simply glides down into the palm, upright, and its shadow gathers under it */
   tl.fromTo([vial,refl].filter(Boolean),{y:hi},{y:0,duration:.85,ease:'sine.inOut',immediateRender:true},0)
     .to(shadow,{scale:1,opacity:.9,duration:.85,ease:'sine.in'},0)
