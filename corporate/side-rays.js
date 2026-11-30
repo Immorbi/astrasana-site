@@ -176,6 +176,6 @@ void main() {
   /* on this site: the first screen, over a corporate violet gradient to deep violet; lilac and violet rays from the top
      right, a little dust */
   var st=document.querySelector('.hero-glow .stage');
-  if(st){ var r=mount(st,{rayColor1:'#CBB9EE',rayColor2:'#9A74E0',blend:.55,origin:'top-right',speed:2.2,intensity:2,spread:2,density:5,sharpness:.5,falloff:1.6,glow:1,saturation:1,dust:.35,followMouse:true,mouseInfluence:.5,className:'hero-rays'});
+  if(st){ var r=mount(st,{rayColor1:'#CBB9EE',rayColor2:'#9A74E0',blend:.55,origin:'top-right',speed:2.2,intensity:2,spread:2,density:5,sharpness:.5,falloff:1.6,glow:1,saturation:1,dust:.35,followMouse:false,mouseInfluence:0,className:'hero-rays'});
     if(r){ st.classList.add('has-rays'); var v=st.querySelector('.hv'); if(v){ v.pause(); v.removeAttribute('autoplay'); [].slice.call(v.querySelectorAll('source')).forEach(function(x){ x.remove(); }); v.removeAttribute('src'); v.load(); } } }
 })();

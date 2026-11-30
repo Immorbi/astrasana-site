@@ -34,7 +34,7 @@
   function card(out,next,bg){ if(!out||!next) return; var sp=out.parentNode&&out.parentNode.classList.contains('pin-spacer')?out.parentNode:null;
     if(sp&&bg) sp.style.background=bg;
     ST.create({trigger:next,start:'top bottom',end:'top 15%',scrub:true,invalidateOnRefresh:true,onUpdate:function(s){ var k=s.progress, e=1-Math.pow(1-k,2);
-      out.style.clipPath=k>0?'inset(0 '+(e*4).toFixed(2)+'vw '+(e*10).toFixed(2)+'vh '+(e*4).toFixed(2)+'vw round '+(e*40).toFixed(1)+'px)':'';
+      out.style.clipPath=k>0?'inset(0 '+(e*4).toFixed(2)+'vw '+(e*10).toFixed(2)+'vh '+(e*4).toFixed(2)+'vw round '+(18+22*Math.min(1,k*3)).toFixed(1)+'px)':'';
       out.style.filter=k>0?'brightness('+(1-.25*e).toFixed(3)+')':''; }});
   }
   /* ---- 3. the roots come out of the deep violet: a fade over the top edge of the plant scene while it comes up ---- */
@@ -62,7 +62,7 @@
      (clip inset from startWidth x startHeight %, radius to 0, media zoom to 1), with its smoothing ---- */
   function expandIn(el,inner,o){ if(!el) return; o=o||{}; var sw=o.startWidth||42, sh=o.startHeight||58, sr=o.startRadius!=null?o.startRadius:24, zoom=o.mediaZoom||1.12;
     var cur=0, tgt=0, raf=0, sm=function(a,b,x){ var t=Math.max(0,Math.min(1,(x-a)/(b-a||1e-6))); return t*t*(3-2*t); };
-    function apply(p){ var e=sm(0,1,p), w=sw+(100-sw)*e, h=sh+(100-sh)*e, ix=Math.max(0,(100-w)/2), iy=Math.max(0,(100-h)/2), r=sr*(1-e);
+    function apply(p){ var e=sm(0,1,p), w=sw+(100-sw)*e, h=sh+(100-sh)*e, ix=Math.max(0,(100-w)/2), iy=Math.max(0,(100-h)/2), r=sr*(1-Math.pow(e,4));
       el.style.clipPath=e>=1?'':'inset('+iy.toFixed(2)+'% '+ix.toFixed(2)+'% '+iy.toFixed(2)+'% '+ix.toFixed(2)+'% round '+r.toFixed(1)+'px)';
       if(inner){ inner.style.transform=e>=1?'':'scale('+(zoom+(1-zoom)*e).toFixed(4)+')'; inner.style.transformOrigin='50% 30%'; } }
     function tick(){ var k=1-Math.exp(-1/(60*.1)); cur+=(tgt-cur)*k; if(Math.abs(tgt-cur)<.0004) cur=tgt; apply(cur); raf=cur!==tgt?requestAnimationFrame(tick):0; }
@@ -71,7 +71,7 @@
       onUpdate:function(s){ tgt=s.progress; if(!raf) raf=requestAnimationFrame(tick); },onRefresh:function(s){ tgt=cur=s.progress; apply(cur); }}); }
   /* wait for the page's own pins, so the trigger positions count them */
   function go(){ card(phx,document.querySelector('.bl'),'#fff');
-    card(document.querySelector('.gr'),document.querySelector('#about'),'#110428');
+    card(document.querySelector('.gr'),document.querySelector('#about'),'#100423');
     /* the Four Countries block opens from a card: its content is framed and the frame opens over the block's own deeper
        ground, so no white of the page shows round the card */
     var ab=document.querySelector('#about');

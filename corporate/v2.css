@@ -1922,3 +1922,24 @@ html.ccur-on .hero,html.ccur-on .phx,html.ccur-on .bl,html.ccur-on .gr,html.ccur
 /* no bold in headings: a medium weight for every heading and heading-sized line */
 h1,h2,h3,h4,.gr-t,.gr-big,.phx-t,.pa-t,.drop .drop-txt h2,.hero h1,.hero-glow .stage h1{font-weight:500!important}
 .gr-topfade{height:72vh!important;background:linear-gradient(180deg,#0B0218 0%,rgba(11,2,24,.94) 14%,rgba(11,2,24,.78) 30%,rgba(11,2,24,.55) 48%,rgba(11,2,24,.3) 66%,rgba(11,2,24,.1) 84%,rgba(11,2,24,0) 100%)!important}
+/* the capsule scene now paints the violet ground itself; the rays lie over it as light, the headline over both */
+.hero-glow .stage.has-caps .hero-caps{z-index:1;-webkit-mask-image:none;mask-image:none}
+.hero-glow .stage.has-caps .hero-rays{z-index:2;mix-blend-mode:screen}
+.hero-glow .stage.has-caps h1{z-index:3!important}
+.hero-glow .stage.has-caps::before{z-index:2}
+.phx-t [data-count]{color:#CBB9EE}
+/* one deep violet round the greenhouse card going out, round the Four Countries card and in it: no step between grounds */
+#about.has-se,#about.has-se > .se-frame{background:#14052E!important}
+.gr{background:#14052E}
+/* the page loader: the Astrasana mark drawn in outline and filled with violet as the page loads */
+.ldr{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#14052E;transition:opacity .7s ease,visibility .7s}
+.ldr.done{opacity:0;visibility:hidden}
+.ldr svg{width:min(18vw,120px);height:auto;overflow:visible}
+.ldr .lo{fill:none;stroke:#CBB9EE;stroke-width:.5;stroke-dasharray:1;stroke-dashoffset:1;animation:ldr-draw 1.4s cubic-bezier(.6,0,.3,1) forwards}
+.ldr .lf{fill:#9A74E0;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.ldr .bar{position:absolute;left:50%;bottom:calc(50% - min(14vw,95px));width:min(26vw,170px);height:2px;margin-left:calc(min(26vw,170px) / -2);border-radius:2px;background:rgba(203,185,238,.18);overflow:hidden}
+.ldr .bar i{position:absolute;inset:0;background:#CBB9EE;transform-origin:left;transform:scaleX(0);transition:transform .45s ease}
+@keyframes ldr-draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){ .ldr .lo{animation:none;stroke-dashoffset:0} }
+/* the same deep violet as the end of the greenhouse scene, round its card and through the Four Countries block */
+#about.has-se,#about.has-se > .se-frame{background:#100423!important}

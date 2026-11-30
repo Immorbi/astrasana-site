@@ -10,15 +10,33 @@ if(stage){
   if(renderer){
     const box=document.createElement('div'); box.className='hero-caps'; box.setAttribute('aria-hidden','true'); stage.appendChild(box);
     const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(42,1,.1,100); camera.position.z=18;
-    renderer.setPixelRatio(Math.min(devicePixelRatio,1.6)); renderer.setClearColor(0x000000,0); renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.15;
+    renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
+    /* the first screen's violet gradient is drawn inside the scene, so the liquid glass has a ground to refract */
+    const bgc=document.createElement('canvas'); bgc.width=512; bgc.height=320; { const x=bgc.getContext('2d'), gr=x.createRadialGradient(512*.78,320*.08,0,512*.78,320*.08,512*1.05);
+      gr.addColorStop(0,'#5A2BB0'); gr.addColorStop(.28,'#431291'); gr.addColorStop(.55,'#2A0D62'); gr.addColorStop(.82,'#14052E'); gr.addColorStop(1,'#14052E'); x.fillStyle=gr; x.fillRect(0,0,512,320); }
+    const bgTex=new THREE.CanvasTexture(bgc); bgTex.colorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.15;
     box.appendChild(renderer.domElement);
     /* procedural studio: luminous soft boxes reflected in the glass */
     const env=new THREE.Scene(); env.background=new THREE.Color(0x252039);
     const softbox=(c,x,y,z,w,h)=>{ const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide})); m.position.set(x,y,z); m.lookAt(0,0,0); env.add(m); };
     softbox(0xffffff,-5,5,4,3,9); softbox(0xc0a5ff,5,2,2,2,8); softbox(0x9fffd2,1,-5,3,7,2); softbox(0x8c76db,0,3,-5,8,3);
     const pm=new THREE.PMREMGenerator(renderer); scene.environment=pm.fromScene(env,.05).texture; pm.dispose();
-    scene.add(new THREE.HemisphereLight(0xe9e5ff,0x48325e,1.4));
-    const mats=[0xb9a5fa,0xa4deb5,0xdad2f7].map(color=>new THREE.MeshPhysicalMaterial({color,metalness:0,roughness:ROUGH,transmission:.92,thickness:.45,ior:1.46,clearcoat:1,clearcoatRoughness:.09,iridescence:.22,iridescenceIOR:1.35,envMapIntensity:1.5}));
+    scene.background=bgTex;
+    scene.add(new THREE.HemisphereLight(0xe9e5ff,0x48325e,1.4)); { const k=new THREE.DirectionalLight(0xffffff,1.6); k.position.set(-4,6,10); scene.add(k); }
+    /* the capsules as liquid glass: fully clear, thick, bending the violet behind them, with a colour split at the edges */
+    const mats=[0xc9b8ff,0xb8ecd0,0xe6defa].map(color=>new THREE.MeshPhysicalMaterial({color,metalness:0,roughness:.05,transmission:1,thickness:.8,ior:1.5,dispersion:.45,emissive:new THREE.Color(color),emissiveIntensity:.12,
+      clearcoat:1,clearcoatRoughness:.04,iridescence:.3,iridescenceIOR:1.35,attenuationColor:new THREE.Color(color),attenuationDistance:12,envMapIntensity:2.4,specularIntensity:1}));
+    /* the seeds: a seed coat drawn in code, grey-brown with dark marbling and fine speckles, and the same picture as bumps */
+    const seedTex=(()=>{ const W=512, H=256, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'), im=x.createImageData(W,H), d=im.data;
+      const hsh=(i,j)=>{ const v=Math.sin(i*127.1+j*311.7)*43758.5453; return v-Math.floor(v); };
+      const vn=(u,v)=>{ const i=Math.floor(u), j=Math.floor(v), f=u-i, g=v-j, a=hsh(i,j), b=hsh(i+1,j), cc=hsh(i,j+1), dd=hsh(i+1,j+1), sf=f*f*(3-2*f), sg=g*g*(3-2*g); return (a+(b-a)*sf)+((cc+(dd-cc)*sf)-(a+(b-a)*sf))*sg; };
+      const fbm=(u,v)=>{ let s=0, a=.5; for(let k=0;k<5;k++){ s+=a*vn(u,v); u*=2.03; v*=2.03; a*=.5; } return s; };
+      for(let j=0;j<H;j++) for(let i=0;i<W;i++){ const u=i/W*14, v=j/H*7, w=fbm(u+fbm(u*.5,v*.5)*3,v*1.6);
+        const marble=Math.pow(Math.abs(Math.sin(w*9+u*.35)),.35), spk=hsh(i,j)>.985?.55:1, base=.42+.25*fbm(u*2,v*2);
+        const k=(j*W+i)*4, m=base*(.45+.55*marble)*spk;
+        d[k]=Math.round(255*Math.min(1,m*1.02+.06)); d[k+1]=Math.round(255*Math.min(1,m*.9+.05)); d[k+2]=Math.round(255*Math.min(1,m*.86+.07)); d[k+3]=255; }
+      x.putImageData(im,0,0); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=4; return t; })();
+    const seedMats=[0xf0e2cf,0xe4d8ec,0xdccbb4].map(color=>new THREE.MeshPhysicalMaterial({color,map:seedTex,bumpMap:seedTex,bumpScale:2.2,roughness:.55,metalness:0,clearcoat:.5,clearcoatRoughness:.35,sheen:.6,sheenColor:new THREE.Color(0xe6dcff),envMapIntensity:1.6}));
     const seam=new THREE.MeshPhysicalMaterial({color:0xc6dfd8,metalness:.35,roughness:.2,transparent:true,opacity:.65});
     const capsuleGeo=new THREE.CapsuleGeometry(.23,.65,12,24), ringGeo=new THREE.TorusGeometry(.231,.009,8,48);
     /* a solid seed: an asymmetric tapered ellipsoid with a shallow crease along it */
@@ -26,7 +44,7 @@ if(stage){
       for(let i=0;i<p.count;i++){ const x=p.getX(i), y=p.getY(i), z=p.getZ(i), taper=1-.22*y, crease=.055*Math.exp(-Math.pow(x/.15,2))*Math.max(0,z)*Math.max(0,1-y*y);
         p.setXYZ(i,x*.32*taper+.045*(1-y*y),y*.53,z*.23*taper-crease); } g.computeVertexNormals(); return g; })();
     const rnd=(a,b)=>a+Math.random()*(b-a);
-    const make=(kind,i)=>{ const group=new THREE.Group(); group.add(new THREE.Mesh(kind==='caps'?capsuleGeo:seedGeo,mats[i%3]));
+    const make=(kind,i)=>{ const group=new THREE.Group(); group.add(new THREE.Mesh(kind==='caps'?capsuleGeo:seedGeo,kind==='caps'?mats[i%3]:seedMats[i%3]));
       if(kind==='caps'){ const r=new THREE.Mesh(ringGeo,seam); r.rotation.x=Math.PI/2; group.add(r); } scene.add(group);
       const z=rnd(-5,6); let y=rnd(-1,1);
       /* the nearer ones keep out of the headline's band (the upper middle of the screen) */
@@ -43,7 +61,7 @@ if(stage){
       const ie=1-Math.pow(1-intro,3);
       for(const p of items){ const g=p.group, h=Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*(18-p.z), w=h*camera.aspect;
         g.position.set(p.x*w*.93+.45*Math.sin(t*p.v+p.phase),p.y*h*.94+.42*Math.cos(t*p.v+p.phase)-(1-ie)*h*.25,p.z+.25*Math.sin(t+p.phase));
-        let tx=0, ty=0; if(!reduced.matches){ proj.copy(g.position).project(camera); const dx=(proj.x-pointer.x)*camera.aspect, dy=proj.y-pointer.y, d=Math.hypot(dx,dy); if(d<.35&&d>.001){ const f=(.35-d)*h*2.2; tx=dx/d*f; ty=dy/d*f; } }
+        let tx=0, ty=0; /* no reaction to the pointer on the first screen */ if(false){ proj.copy(g.position).project(camera); const dx=(proj.x-pointer.x)*camera.aspect, dy=proj.y-pointer.y, d=Math.hypot(dx,dy); if(d<.35&&d>.001){ const f=(.35-d)*h*2.2; tx=dx/d*f; ty=dy/d*f; } }
         const a=1-Math.exp(-dt*5); p.ox+=(tx-p.ox)*a; p.oy+=(ty-p.oy)*a; g.position.x+=p.ox; g.position.y+=p.oy;
         g.rotation.set(p.rx+t*p.v*.2,p.ry+t*p.v*.31,p.rz+t*p.v*.13); g.scale.setScalar(p.s*SIZE*(.6+.4*ie)); }
       renderer.render(scene,camera); if(!reduced.matches||intro<1) raf=requestAnimationFrame(frame); };

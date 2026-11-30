@@ -17,7 +17,7 @@
     VID.addEventListener('seeked',function(){ vbusy=false; vseek(); }); VID.addEventListener('loadedmetadata',vseek);
     /* the scroll sets where the film should be; the film follows it softly, frame by frame, so fast scrolling never makes
        it jump (every frame of the file is a keyframe, so each small seek is quick) */
-    var want=0, vraf=0, vstep=function(){ vraf=0; var dd=want-vw; vw=Math.abs(dd)<.0004?want:vw+dd*.2; vseek(); if(vw!==want) vraf=requestAnimationFrame(vstep); };
+    var want=0, vraf=0, vstep=function(){ vraf=0; var dd=want-vw; vw=Math.abs(dd)<.0003?want:vw+dd*.14; vseek(); if(vw!==want) vraf=requestAnimationFrame(vstep); };
     draw=function(){ want=Math.max(0,Math.min(1,p.t)); if(!vraf) vraf=requestAnimationFrame(vstep); }; }
   /* the text comes up with the scroll, one piece after another (each at its own point of the walk), and stays */
   /* first the empty glass pane comes up whole with the scroll (fades in, sharpens, settles), then the text comes out of a
