@@ -1842,3 +1842,10 @@ html.ccur-on .hero,html.ccur-on .phx,html.ccur-on .bl,html.ccur-on .gr,html.ccur
 @media (max-width:980px){ .pn-f,.pn-b,.pn-dot{display:none!important} .pn-l{display:inline} }
 @media (prefers-reduced-motion:reduce){ .pn-f,.pn-a,.pn-b,.pn-dot{transition:none!important} }
 .hd nav#menu a.pn,.hd nav#menu a.pn .pn-l,.hd nav#menu a.pn .pn-a,.hd nav#menu a.pn .pn-b{text-shadow:none!important}
+/* first screen: the WebGL waves (corporate/waves.js) are the background; the glow video is only the fallback */
+.gwaves{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 66%,rgba(0,0,0,.78) 76%,rgba(0,0,0,.4) 87%,rgba(0,0,0,.12) 95%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 66%,rgba(0,0,0,.78) 76%,rgba(0,0,0,.4) 87%,rgba(0,0,0,.12) 95%,transparent 100%)}
+.has-waves .hv{display:none!important}
+.has-waves::after{display:none!important} /* the shader has its own grain */
+.hero-glow .stage h1{pointer-events:none}
