@@ -1722,3 +1722,6 @@ html:not(.lg) .phx-card::before{-webkit-backdrop-filter:blur(16px) saturate(1.7)
 .gr .gr-cap::before{filter:none!important;left:-22%;right:-30%;top:-55%;bottom:-55%;
   background:radial-gradient(closest-side,rgba(14,3,34,.88) 0%,rgba(14,3,34,.82) 30%,rgba(14,3,34,.62) 50%,rgba(14,3,34,.36) 68%,rgba(14,3,34,.14) 84%,rgba(14,3,34,0) 100%)}
 .gr .gr-cap::before{background:radial-gradient(closest-side,rgba(16,3,40,.96) 0%,rgba(16,3,40,.92) 35%,rgba(16,3,40,.76) 55%,rgba(16,3,40,.48) 72%,rgba(16,3,40,.2) 87%,rgba(16,3,40,0) 100%)!important}
+/* greenhouse caption shade: lighter, smaller, a little to the left, with a long soft falloff */
+.gr .gr-cap::before{left:-26%!important;right:-16%!important;top:-62%!important;bottom:-30%!important;
+  background:radial-gradient(closest-side,rgba(16,3,40,.86) 0%,rgba(16,3,40,.8) 25%,rgba(16,3,40,.64) 42%,rgba(16,3,40,.42) 57%,rgba(16,3,40,.25) 71%,rgba(16,3,40,.1) 85%,rgba(16,3,40,0) 100%)!important}
