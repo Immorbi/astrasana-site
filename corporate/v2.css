@@ -1912,3 +1912,7 @@ html.ccur-on .hero,html.ccur-on .phx,html.ccur-on .bl,html.ccur-on .gr,html.ccur
 .hd nav a,.hd nav a .pn-a,.hd nav a .pn-b,.hd nav .b3d,.hd .menu-btn,.hd .menu-btn i{transition:color .6s ease,background-color .6s ease,border-color .6s ease,opacity .6s ease,transform .5s cubic-bezier(.22,1,.36,1)!important}
 .hd nav a::before{transition:background-color .6s ease,box-shadow .6s ease,opacity .6s ease}
 .hd .logo img{transition:opacity .6s ease!important}
+/* first screen: the glass capsules and seeds (corporate/hero-capsules.js) float between the rays and the headline */
+.hero-glow .stage .hero-caps{position:absolute;inset:0;z-index:1;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 70%,rgba(0,0,0,.5) 86%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 70%,rgba(0,0,0,.5) 86%,transparent 100%)}
+.hero-glow .stage .hero-caps canvas{display:block;width:100%!important;height:100%!important}
