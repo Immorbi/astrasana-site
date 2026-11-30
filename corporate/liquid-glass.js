@@ -63,7 +63,7 @@
   window.LiquidGlass={attach:attach,refracts:REFRACT};
   /* on this site: the header capsule on wide screens, the menu button on narrow ones */
   function site(){ var g=document.querySelector('.hd > .grid'), mb=document.querySelector('.hd .menu-btn');
-    if(matchMedia('(min-width:981px)').matches){ if(g) attach(g,{bezel:11,depth:18,blur:7}); }
+    if(matchMedia('(min-width:981px)').matches){ if(g) attach(g,{bezel:13,depth:34,split:.55,blur:6}); }
     else if(mb) attach(mb,{bezel:12,depth:14,blur:2}); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',site); else site();
 })();

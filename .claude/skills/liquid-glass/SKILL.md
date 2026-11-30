@@ -67,3 +67,27 @@ It is included on every page that has the `.hd` header. When a new page gets tha
   video, the pharmacy and the greenhouse.
 - **Check in a browser.** Take a Chromium screenshot of the header at a few scroll positions; `work/qa/` has the
   scripts. Look at the rim and at the gap around the Contact pill.
+
+## Matching React Bits' GlassSurface
+
+The site has no React, so `LiquidGlass.attach` plays the part of GlassSurface. Its props map like this:
+
+- `distortionScale` → `depth`. GlassSurface's −180 is about `depth: 34` here, the header's value.
+- The red, green and blue offsets → `split`.
+- `displace` → `blur`.
+- `backgroundOpacity` → `tint` alpha. Keep it high on this site: the header must stay legible over the busy blocks.
+- `borderRadius` → `radius`.
+
+GlassSurface's `shape` (a logo as the glass outline) and `backdrop` (an image drawn under the glass where SVG
+refraction is missing) are not implemented.
+
+## Pill menu (corporate/pill-nav.js)
+
+The menu on top of the glass, in the manner of React Bits' PillNav:
+
+- **Hover fill**: a pill of colour rises under a label, and the label rolls up to its copy.
+- **Bounce and stretch**: on hover a GSAP `elastic.out` spring briefly widens the item, then settles it.
+- **Dot**: marks the current page (`aria-current="page"`). On the home page it marks the block on screen.
+- **Intro**: the logo comes in first, then the items one by one.
+
+It runs on wide screens only and is included on every page with the header.

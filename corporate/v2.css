@@ -1817,3 +1817,28 @@ html.ccur-on .hero,html.ccur-on .phx,html.ccur-on .bl,html.ccur-on .gr,html.ccur
 .hero-glow .stage,.phx.phx-rev{background:#14052E!important}
 /* the grain fades out with the glow, so its texture does not end on a line */
 .hero-glow .stage::after{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,rgba(0,0,0,.45) 66%,transparent 75%);mask-image:linear-gradient(180deg,#000 0%,#000 55%,rgba(0,0,0,.45) 66%,transparent 75%)}
+/* pill navigation (corporate/pill-nav.js), wide screens: a pill of colour rises under the label and the label rolls up to
+   its copy; a dot marks the current page or the block on screen */
+@media (min-width:981px){
+  .hd nav#menu{position:relative}
+  .hd nav#menu a.pn{position:relative;overflow:hidden;isolation:isolate;transform-origin:50% 50%}
+  .pn-f{position:absolute;z-index:-1;left:-10%;right:-10%;top:0;height:260%;border-radius:50%;background:#431291;pointer-events:none;
+    transform:translateY(40%);transition:transform .55s cubic-bezier(.22,1,.36,1)}
+  .hd nav#menu a.pn:hover .pn-f,.hd nav#menu a.pn:focus-visible .pn-f{transform:translateY(-32%)}
+  .pn-l{display:inline-grid;overflow:hidden;line-height:1.25}
+  .pn-a,.pn-b{grid-area:1/1;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+  .pn-b{transform:translateY(115%);color:#fff}
+  .hd nav#menu a.pn:hover .pn-a,.hd nav#menu a.pn:focus-visible .pn-a{transform:translateY(-115%)}
+  .hd nav#menu a.pn:hover .pn-b,.hd nav#menu a.pn:focus-visible .pn-b{transform:none}
+  .hd nav#menu a.pn:not(.contact):hover{background:none!important}
+  .hd.dark .pn-f,.hd.tint .pn-f{background:#CBB9EE} .hd.dark .pn-b,.hd.tint .pn-b{color:#1A063A}
+  .hd nav#menu a.contact .pn-f{background:#7E52CC}
+  .hd.dark nav#menu a.contact .pn-f,.hd.tint nav#menu a.contact .pn-f{background:#CBB9EE}
+  .hd nav#menu a.contact .pn-b{color:#fff} .hd.dark nav#menu a.contact .pn-b,.hd.tint nav#menu a.contact .pn-b{color:#1A063A}
+  .pn-dot{position:absolute;left:0;bottom:-1px;width:5px;height:5px;border-radius:50%;background:#431291;opacity:0;pointer-events:none;
+    transition:transform .6s cubic-bezier(.34,1.56,.64,1),opacity .3s ease}
+  .hd.dark .pn-dot,.hd.tint .pn-dot{background:#fff}
+}
+@media (max-width:980px){ .pn-f,.pn-b,.pn-dot{display:none!important} .pn-l{display:inline} }
+@media (prefers-reduced-motion:reduce){ .pn-f,.pn-a,.pn-b,.pn-dot{transition:none!important} }
+.hd nav#menu a.pn,.hd nav#menu a.pn .pn-l,.hd nav#menu a.pn .pn-a,.hd nav#menu a.pn .pn-b{text-shadow:none!important}
