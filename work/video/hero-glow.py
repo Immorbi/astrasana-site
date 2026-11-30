@@ -13,7 +13,12 @@ def grade(f):
   g=g+warm*np.array([.10,-.02,-.04])*L[...,None]+np.clip(-warm,0,1)*np.array([-.06,0,.08])*L[...,None]
   return np.clip(g,0,1)
 p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','24','-i','-','-c:v','libx264','-crf','14','-pix_fmt','yuv444p',out],stdin=subprocess.PIPE)
-G=[(grade(f)*255+.5).astype(np.uint8) for f in F[:N-1]]
-seq=G+G[-2:0:-1]   # forward, then back: no seam, no ghosting
-for g in seq: p.stdin.write(g.tobytes())
-p.stdin.close(); p.wait(); print('frames',len(seq))
+G=[grade(f) for f in F[:N-1]]; M=len(G)
+# forward and back on an eased clock: the motion slows to rest at both turns and picks up again, so the loop has no
+# visible turn and no seam (in-between positions are blended from the two nearest frames: the glow is soft enough)
+T=360
+for k in range(T):
+  pos=(M-1)*(1-np.cos(2*np.pi*k/T))/2; a=int(pos); b=min(M-1,a+1); w=pos-a
+  g=G[a]*(1-w)+G[b]*w
+  p.stdin.write((g*255+.5).astype(np.uint8).tobytes())
+p.stdin.close(); p.wait(); print('frames',T)
