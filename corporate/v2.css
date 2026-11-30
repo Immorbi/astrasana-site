@@ -1970,3 +1970,4 @@ h1,h2,h3,h4,.gr-t,.gr-big,.phx-t,.pa-t,.drop .drop-txt h2,.hero h1,.hero-glow .s
 /* the capsules fade out by themselves at the bottom (front ones too); no dark band over them */
 .hero-glow .stage.has-caps::before{display:none!important}
 .hero-glow .stage .hero-caps-front{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 48%,rgba(0,0,0,.6) 70%,transparent 92%)!important;mask-image:linear-gradient(180deg,#000 0%,#000 48%,rgba(0,0,0,.6) 70%,transparent 92%)!important}
+.nw li a p.nw-d{display:block!important;visibility:visible!important;grid-column:1/-1!important;grid-row:auto!important;align-self:start;font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.8)!important;margin:10px 0 0;max-width:34em}

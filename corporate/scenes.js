@@ -27,7 +27,7 @@
       disc.style.setProperty('--rs',S.toFixed(1)+'px'); disc.style.setProperty('--rx',(px-AX*S).toFixed(1)+'px'); disc.style.setProperty('--ry',(py-AY*S*AR).toFixed(1)+'px');
       disc.classList.toggle('on',p.c>0); disc.classList.toggle('open',p.c>=.999); }
     draw(); addEventListener('resize',draw);
-    glassLine(st,lines[0]);
+    if(innerWidth>760) glassLine(st,lines[0]); /* on phones the plain lilac line reads better than the glass one */
     /* the glass word by the vial ("Pharmaceutical-grade"), drawn the same way; its sheen follows --sx from corporate/drop.js */
     var dg=document.querySelector('.drop .dg');
     if(dg) glassLine(null,dg,{inline:true,observe:dg.closest('.drop'),sh:function(){ return (parseFloat(dg.style.getPropertyValue('--sx'))||0)/100; }});
