@@ -1616,3 +1616,7 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
 .phx.phx-still .phx-cap:nth-of-type(2){top:calc(64px + 9vh + 30px + 2.4em)} .phx.phx-still .phx-cap:nth-of-type(3){top:calc(64px + 9vh + 30px + 4.8em)}
 @media (max-width:760px){ .phx-cap{font-size:clamp(28px,8vw,40px)} .phx-k{top:calc(56px + 5vh)} .phx-cap{top:calc(56px + 5vh + 26px)}
   .phx-stage::after{background:linear-gradient(180deg,rgba(255,255,255,.75) 0%,rgba(255,255,255,.4) 30%,rgba(255,255,255,0) 50%)} }
+/* the 3D pharmacy draws into its own canvas over a light ground that matches the model's walls */
+.phx{background:radial-gradient(120% 90% at 50% 45%,#F7F6FA 0%,#ECEAF2 70%,#E2DFEB 100%)}
+.phx-cv{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1s ease}
+.phx.phx-ready .phx-cv{opacity:1}
