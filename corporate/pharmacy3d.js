@@ -1,18 +1,18 @@
 /* Inside a partner pharmacy, in 3D: the client's Blender model with its lighting baked in Blender (Cycles: every surface's colour
    with the scene's own lights, shadows and bounced light, stored in one texture), so the browser draws it like the render. The block is pinned and the scroll moves the camera along one path: the whole shop, up to the
-   counter, then a turn to the consultation corner; three short lines from the pharmacies block come up along the way.
+   counter, then a turn to the consultation corner; the block's title, its three points and the link come up along the way.
    three.js and the model load only when the block comes near the screen; a frame is drawn only when the camera moves. */
 (function(){
   var box=document.querySelector('.phx'); if(!box) return;
   var BASE=box.getAttribute('data-vendor'), MODEL=box.getAttribute('data-model'), LMAP=box.getAttribute('data-lightmap'), LMS=+box.getAttribute('data-lm-scale')||1;
-  var stage=box.querySelector('.phx-stage'), caps=[].slice.call(box.querySelectorAll('.phx-cap'));
+  var stage=box.querySelector('.phx-stage'), rv=[].slice.call(box.querySelectorAll('.phx-r'));
   var M=window.Motion, ok=M&&!M.reduce&&M.gsap&&M.ScrollTrigger;
   /* the camera path (glTF axes: y up, the open front of the shop towards +z), the points it looks at, horizontal field of view */
   var KP=[[0,3.3,11.5],[.34,1.62,3.7],[.15,1.6,1.1],[.7,1.6,.5]], KT=[[0,1.2,-.6],[.25,1.42,-3],[-.7,1.5,-3.3],[3.5,1.05,-1.7]], HF=[48.5,78.6,78.6,78.6];
-  var CAP=[[-.1,.34],[.28,.7],[.64,1.1]];
   var p={t:0}, draw=null;
-  function showCaps(t){ caps.forEach(function(c,i){ var r=CAP[i]; var a=Math.max(0,Math.min(1,(t-r[0])/.07))*Math.max(0,Math.min(1,(r[1]-t)/.07));
-    c.style.opacity=a.toFixed(3); c.style.transform='translate3d(0,'+((1-a)*16).toFixed(1)+'px,0)'; c.style.visibility=a>0?'visible':'hidden'; }); }
+  /* the text comes up with the scroll, one piece after another (each at its own point of the walk), and stays */
+  function showCaps(t){ rv.forEach(function(el){ var a=Math.max(0,Math.min(1,(t-(+el.getAttribute('data-at')||0))/.06)), e=a*a*(3-2*a);
+    el.style.opacity=e.toFixed(3); el.style.transform='translate3d(0,'+((1-e)*18).toFixed(1)+'px,0)'; el.style.filter=e<1?'blur('+((1-e)*6).toFixed(1)+'px)':''; }); }
   if(ok){
     showCaps(0);
     /* drawn from the tween itself, so the camera keeps moving while the scrub eases out after the scroll stops */

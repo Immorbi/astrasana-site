@@ -1661,3 +1661,15 @@ html:not(.lg) .phx-card::before{-webkit-backdrop-filter:blur(16px) saturate(1.7)
 .gr .gr-v{display:none!important}
 /* from the white of the giant line down into the deep violet of the plant scene */
 .bl-gr{height:90svh;width:100vw;margin-left:calc(50% - 50vw);background:linear-gradient(180deg,#fff 0%,#F1EBFB 14%,#C9B6EC 34%,#7A54C4 58%,#2A0D62 78%,#140434 90%,#0B0218 100%)}
+/* the pharmacies block is the 3D pharmacy now (the map block is gone): its title, three points and link sit on the glass pane
+   and come up one by one with the scroll */
+.phx-card{top:calc(64px + 7vh);max-width:min(34rem,calc(100vw - 2 * var(--pad)));will-change:transform}
+.phx-t{margin:0;font:700 clamp(30px,3.2vw,54px)/1.04 var(--display);letter-spacing:-.035em;color:#2A1650}
+.phx-t .phx-r{display:block}
+.phx-pts{list-style:none;margin:clamp(18px,2.2vh,28px) 0 0;padding:0;display:grid;gap:8px;font:400 clamp(16px,1.25vw,20px)/1.35 var(--text);color:#3A2F55}
+.phx-pts li{position:relative;padding-left:22px} .phx-pts li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:1.5px;background:#7E52CC;border-radius:2px}
+.phx-more{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(18px,2.4vh,30px);font:600 16px/1 var(--display);color:#431291;text-decoration:none}
+.phx-more svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+.phx-r{will-change:opacity,transform}
+@media (max-width:760px){ .phx-t{font-size:clamp(26px,7.4vw,36px)} .phx-card{top:calc(56px + 3vh)} }
+.phx-card{width:min(31rem,calc(100vw - 2 * var(--pad)))}
