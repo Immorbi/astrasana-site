@@ -505,9 +505,16 @@
       pt.to(li,{y:0,duration:1,ease:'power2.out'},at);
       for(var j=0;j<i;j++) pt.to(cards[j],{scale:1-.05*(i-j),yPercent:-3.2*(i-j),duration:1,ease:'power2.out'},at); }); }
 
-  /* 25. partners: the logo cells come in one after another, row by row */
+  /* 25. partners: the logo tiles come together like the two halves of the signifier above them: the tiles left of the
+         middle slide in from the left, those on the right from the right, turned a little, and settle into the wall as it
+         scrolls into view; the middle column rises from below */
   var lw=document.querySelector('.pa .logos:not([aria-hidden])'); if(lw){ own(lw); var lc=$('li',lw); lc.forEach(own);
-    g.from(lc,{autoAlpha:0,y:24,duration:.8,stagger:{each:.06,grid:'auto',from:'start'},ease:'expo.out',scrollTrigger:{trigger:lw,start:'top 85%',once:true}}); }
+    var side=function(li){ var W=lw.clientWidth, c=li.offsetLeft+li.offsetWidth/2-W/2; return Math.abs(c)<li.offsetWidth*.5?0:(c<0?-1:1); };
+    var far=function(li){ return Math.abs(li.offsetLeft+li.offsetWidth/2-lw.clientWidth/2)/(lw.clientWidth/2); };
+    g.timeline({scrollTrigger:{trigger:lw,start:'top 95%',end:'top 30%',scrub:1,invalidateOnRefresh:true}})
+      .fromTo(lc,{x:function(i,li){ var sd=side(li); return sd*innerWidth*(.28+.22*far(li)); },y:function(i,li){ return side(li)?0:90; },
+          rotation:function(i,li){ return side(li)*7; },autoAlpha:0},
+        {x:0,y:0,rotation:0,autoAlpha:1,duration:1,ease:'power2.inOut',stagger:{each:.04,from:'center'}},0); }
 
   /* layout settles after fonts and images; measure again */
   addEventListener('load',function(){ ST.refresh(); });
