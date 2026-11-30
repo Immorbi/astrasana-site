@@ -1418,3 +1418,5 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
 .x3d-sec.x3d-dark .globe-tags .gtag.hq{background:#fff!important;box-shadow:none!important}
 .x3d-sec.x3d-dark .globe-tags .gtag.hq,.x3d-sec.x3d-dark .globe-tags .gtag.hq b{color:#14052E!important}
 .ph-sec .ph-pts{margin-top:clamp(16px,2vw,28px)}
+/* the vial block has no text of its own now: the hand and the vial sit in the middle of the screen */
+.drop .drop-stage{left:calc(50vw - var(--hw) * .458)}
