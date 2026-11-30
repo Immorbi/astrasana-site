@@ -27,6 +27,7 @@
       disc.style.setProperty('--rs',S.toFixed(1)+'px'); disc.style.setProperty('--rx',(px-AX*S).toFixed(1)+'px'); disc.style.setProperty('--ry',(py-AY*S*AR).toFixed(1)+'px');
       disc.classList.toggle('on',p.c>0); disc.classList.toggle('open',p.c>=.999); }
     draw(); addEventListener('resize',draw);
+    glassLine(st,lines[0]);
     g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:bl,start:'top top',end:'+=260%',pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}})
       .to(p,{x:1,duration:1,ease:'none',onUpdate:draw},0)
       .to(p,{c:.5,duration:.35,ease:'power1.out',onUpdate:draw},.1)
@@ -54,3 +55,108 @@
 
   if(ok){ var ST=M.ScrollTrigger; ST.sort(function(a,b){ var x=a.pin||a.trigger, y=b.pin||b.trigger; if(!x||!y||x===y) return 0; return x.compareDocumentPosition(y)&4?-1:1; }); ST.refresh(); }
 })();
+
+/* The giant line as glass, the way the glass Astrasana mark was made in the old hero: the letters are a bevelled glass
+   body that refracts a slowly moving lilac silk, with a spectral split at the edges, a light Fresnel rim and two
+   highlights. The letters are drawn once into a height map (sharp shape, a narrow bevel and a wide dome); a WebGL canvas
+   over the line shades it every frame where the line is. The real heading stays in the page for screen readers and
+   selection, only its paint is hidden. Without WebGL the CSS glass stays. */
+function glassLine(st,line){
+  if(!st||!line) return;
+  var c=document.createElement('canvas'); c.className='bl-glc'; c.setAttribute('aria-hidden','true');
+  var gl=c.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false}); if(!gl) return;
+  var VS='attribute vec2 p; void main(){ gl_Position=vec4(p,0.,1.); }';
+  var FS=['precision highp float;',
+  'uniform sampler2D M; uniform vec2 res,tx; uniform vec4 box; uniform float t,dpr,K,sh;',
+  'float H(vec2 u){ vec4 m=texture2D(M,u); return m.g*.62+m.b*.38; }',
+  /* the lilac silk the glass refracts: soft bands that drift with time and with the scroll */
+  'vec3 env(vec2 q){',
+  '  float a=sin(q.x*2.1+q.y*3.4+t*.22+sh*2.6)*.5+.5;',
+  '  float b=sin(q.x*4.9-q.y*2.2-t*.31+sh*1.3)*.5+.5;',
+  '  float f=sin(q.x*9.3+q.y*6.1+t*.4)*.5+.5;',
+  '  vec3 col=mix(vec3(.95,.93,1.),vec3(.70,.58,.96),smoothstep(.15,.85,a));',
+  '  col=mix(col,vec3(.40,.22,.78),pow(b,3.)*.72);',
+  '  col=mix(col,vec3(1.),pow(f,12.)*.55);',
+  '  return col; }',
+  'void main(){',
+  '  vec2 p=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y)/dpr;',
+  '  vec2 u=(p-box.xy)/box.zw; if(u.x<0.||u.y<0.||u.x>1.||u.y>1.) discard;',
+  '  vec4 m=texture2D(M,u); float a=m.r; if(a<.003) discard;',
+  '  vec2 d=tx*1.5; float hL=H(u-vec2(d.x,0.)),hR=H(u+vec2(d.x,0.)),hU=H(u-vec2(0.,d.y)),hD=H(u+vec2(0.,d.y));',
+  '  vec3 n=normalize(vec3(-(hR-hL)*K,(hD-hU)*K,1.));',
+  '  vec2 q=p/res.y*dpr; vec2 o=vec2(n.x,-n.y);',
+  /* spectral split: each colour is refracted a little further than the last */
+  '  float r=env(q+o*.050).r, g=env(q+o*.062).g, b=env(q+o*.076).b; vec3 col=vec3(r,g,b);',
+  '  float fr=pow(1.-n.z,2.2); col=mix(col,vec3(.97,.95,1.),fr*.55);',
+  '  vec3 L1=normalize(vec3(-.55,.75,.75)), L2=normalize(vec3(.6,-.5,.6));',
+  '  float s=pow(max(dot(n,normalize(L1+vec3(0.,0.,1.))),0.),70.)*1.15+pow(max(dot(n,normalize(L2+vec3(0.,0.,1.))),0.),40.)*.35;',
+  /* a thin deeper edge inside the outline, where the glass is seen through its whole thickness */
+  '  float edge=1.-smoothstep(.0,.55,m.g); col=mix(col,vec3(.33,.17,.66),edge*.38*a);',
+  '  col=col+s; gl_FragColor=vec4(min(col,1.)*a,a); }'].join('\n');
+  function sh(type,src){ var s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); return s; }
+  var pr=gl.createProgram(); gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS)); gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS)); gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)) return;
+  gl.useProgram(pr);
+  var buf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  var lp=gl.getAttribLocation(pr,'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+  var U={}; ['M','res','tx','box','t','dpr','K','sh'].forEach(function(k){ U[k]=gl.getUniformLocation(pr,k); });
+  var tex=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,tex);
+  [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(function(a){ gl.texParameteri(gl.TEXTURE_2D,a[0],a[1]); });
+  gl.uniform1i(U.M,0); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  var maxT=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),8192), DPR=1, pad=0, cssW=1, cssH=1, ready=false;
+
+  /* box blur, three passes per axis, close to a gaussian */
+  function blur(src,w,h,r){ var a=new Float32Array(src), b=new Float32Array(src.length), k, x, y, s, i;
+    r=Math.max(1,Math.round(r)); var inv=1/(2*r+1);
+    for(k=0;k<3;k++){
+      for(y=0;y<h;y++){ i=y*w; s=0; for(x=-r;x<=r;x++) s+=a[i+Math.min(w-1,Math.max(0,x))];
+        for(x=0;x<w;x++){ b[i+x]=s*inv; s+=a[i+Math.min(w-1,x+r+1)]-a[i+Math.max(0,x-r)]; } }
+      for(x=0;x<w;x++){ s=0; for(y=-r;y<=r;y++) s+=b[Math.min(h-1,Math.max(0,y))*w+x];
+        for(y=0;y<h;y++){ a[y*w+x]=s*inv; s+=b[Math.min(h-1,y+r+1)*w+x]-b[Math.max(0,y-r)*w+x]; } } }
+    return a; }
+
+  function build(){
+    var cs=getComputedStyle(line), F=parseFloat(cs.fontSize), ls=parseFloat(cs.letterSpacing)||0, txt=line.textContent;
+    var font=cs.fontStyle+' '+cs.fontWeight+' '+F+'px '+cs.fontFamily;
+    /* wait for the page font, or the letters would be drawn in the fallback and miss the real line */
+    if(document.fonts&&!document.fonts.check(font,txt)){ document.fonts.load(font,txt).then(function(){ if(document.fonts.check(font,txt)) build(); }); return; }
+    var m=document.createElement('canvas').getContext('2d'); m.font=font;
+    var hasLS='letterSpacing' in m; if(hasLS) m.letterSpacing=ls+'px';
+    var mt=m.measureText(txt), w=hasLS?mt.width:mt.width+ls*txt.length, fa=mt.fontBoundingBoxAscent||F*.93, fd=mt.fontBoundingBoxDescent||F*.24;
+    pad=Math.ceil(F*.12); cssW=Math.ceil(w)+pad*2; cssH=Math.ceil(F)+pad*2;
+    var ts=Math.min(1.25,devicePixelRatio||1,(maxT-4)/cssW), tw=Math.max(1,Math.round(cssW*ts)), th=Math.max(1,Math.round(cssH*ts));
+    var cv=document.createElement('canvas'); cv.width=tw; cv.height=th; var x=cv.getContext('2d');
+    x.scale(ts,ts); x.font=font; x.fillStyle='#fff'; x.textBaseline='alphabetic';
+    var base=pad+(F-(fa+fd))/2+fa;
+    if(hasLS){ x.letterSpacing=ls+'px'; x.fillText(txt,pad,base); }
+    else { var cx=pad; for(var i=0;i<txt.length;i++){ x.fillText(txt[i],cx,base); cx+=x.measureText(txt[i]).width+ls; } }
+    var id=x.getImageData(0,0,tw,th).data, n=tw*th, A=new Float32Array(n);
+    for(var j=0;j<n;j++) A[j]=id[j*4+3]/255;
+    /* the bevel and the dome: blurred inside the letter only, so the glass is highest in the middle of each stroke */
+    var g1=blur(A,tw,th,F*ts*.03), g2=blur(A,tw,th,F*ts*.075), out=new Uint8Array(n*4);
+    for(j=0;j<n;j++){ var a=A[j], b1=Math.min(1,Math.max(0,(g1[j]-.5)*2))*a, b2=Math.min(1,g2[j]*1.6)*a;
+      out[j*4]=a*255; out[j*4+1]=Math.min(255,(b1*.7+Math.min(1,g1[j]*1.25)*.3)*255); out[j*4+2]=b2*255; out[j*4+3]=255; }
+    gl.bindTexture(gl.TEXTURE_2D,tex); gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,tw,th,0,gl.RGBA,gl.UNSIGNED_BYTE,out);
+    gl.uniform2f(U.tx,1/tw,1/th); gl.uniform1f(U.K,F*ts*.03*2.2);
+    ready=true; st.classList.add('bl-gl'); }
+
+  function size(){ DPR=Math.min(devicePixelRatio||1,1.5); var w=st.clientWidth, h=st.clientHeight;
+    c.width=Math.max(1,Math.round(w*DPR)); c.height=Math.max(1,Math.round(h*DPR)); gl.viewport(0,0,c.width,c.height);
+    gl.uniform2f(U.res,c.width,c.height); gl.uniform1f(U.dpr,DPR); }
+
+  line.insertAdjacentElement('afterend',c);
+  size(); build();
+  var vis=false, t0=performance.now();
+  function frame(now){ if(!ready) return;
+    var sr=st.getBoundingClientRect(), r=line.getBoundingClientRect();
+    if(r.right<sr.left-50||r.left>sr.right+50){ gl.clear(gl.COLOR_BUFFER_BIT); return; }
+    /* the line box in the stage; the texture is the line plus the padding around it */
+    var bx=r.left-sr.left-pad, by=r.top-sr.top+(r.height-(cssH-pad*2))/2-pad;
+    gl.uniform4f(U.box,bx,by,cssW,cssH); gl.uniform1f(U.t,(now-t0)/1000); gl.uniform1f(U.sh,(r.left-sr.left)/Math.max(1,sr.width));
+    gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES,0,3); }
+  addEventListener('resize',function(){ size(); build(); });
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(build);
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){ vis=e[0].isIntersecting; }).observe(st); else vis=true;
+  (function loop(now){ requestAnimationFrame(loop); if(vis&&!document.hidden) frame(now); })(t0);
+}

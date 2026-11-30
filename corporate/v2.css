@@ -1620,3 +1620,8 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
 .phx{background:radial-gradient(120% 90% at 50% 45%,#F7F6FA 0%,#ECEAF2 70%,#E2DFEB 100%)}
 .phx-cv{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1s ease}
 .phx.phx-ready .phx-cv{opacity:1}
+
+/* the giant line drawn as WebGL glass (corporate/scenes.js glassLine): the canvas paints the letters, the heading stays
+   for screen readers and selection with its paint hidden; the greenhouse window lies above the canvas */
+.bl-glc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bl > .bl-stage.bl-gl > .bl-line{-webkit-text-fill-color:transparent!important;color:transparent!important;filter:none!important}
