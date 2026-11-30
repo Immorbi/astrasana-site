@@ -1,6 +1,5 @@
-/* Inside a partner pharmacy, in 3D: the client's Blender model with its lighting baked in Blender (Cycles: the scene's own
-   lights, shadows and bounced light stored in one lightmap), so the browser draws it like the render at the cost of a flat
-   colour per surface. The block is pinned and the scroll moves the camera along one path: the whole shop, up to the
+/* Inside a partner pharmacy, in 3D: the client's Blender model with its lighting baked in Blender (Cycles: every surface's colour
+   with the scene's own lights, shadows and bounced light, stored in one texture), so the browser draws it like the render. The block is pinned and the scroll moves the camera along one path: the whole shop, up to the
    counter, then a turn to the consultation corner; three short lines from the pharmacies block come up along the way.
    three.js and the model load only when the block comes near the screen; a frame is drawn only when the camera moves. */
 (function(){
@@ -16,8 +15,9 @@
     c.style.opacity=a.toFixed(3); c.style.transform='translate3d(0,'+((1-a)*16).toFixed(1)+'px,0)'; c.style.visibility=a>0?'visible':'hidden'; }); }
   if(ok){
     showCaps(0);
-    M.gsap.to(p,{t:1,ease:'none',scrollTrigger:{trigger:box,start:'top top',end:'+=380%',pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true,
-      onUpdate:function(){ showCaps(p.t); if(draw) draw(); }}});
+    /* drawn from the tween itself, so the camera keeps moving while the scrub eases out after the scroll stops */
+    M.gsap.to(p,{t:1,ease:'none',onUpdate:function(){ showCaps(p.t); if(draw) draw(); },
+      scrollTrigger:{trigger:box,start:'top top',end:'+=380%',pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}});
     /* this pin is made after the page script's pins further down: put them back in page order */
     M.ScrollTrigger.sort(); M.ScrollTrigger.refresh();
   } else { box.classList.add('phx-still'); p.t=.5; }
@@ -47,11 +47,10 @@
     var lm=new T.TextureLoader().load(LMAP,function(){ draw(); }); lm.flipY=false; lm.encoding=T.sRGBEncoding; lm.anisotropy=4;
     new T.GLTFLoader().load(MODEL,function(gltf){
       gltf.scene.traverse(function(o){ if(!o.isMesh) return; var g=o.geometry, m=o.material;
-        if(g.attributes.uv&&!g.attributes.uv2) g.setAttribute('uv2',g.attributes.uv);
-        var n=(m.name||'').toLowerCase(), b;
+                var n=(m.name||'').toLowerCase(), b;
         if(m.emissive&&m.emissive.getHex()&&/led|light/.test(n)){ b=new T.MeshBasicMaterial({color:m.emissive.clone().multiplyScalar(Math.min(4,(m.emissiveIntensity||1)))}); }
-        else if(/glaz|glass/.test(n)||m.transmission>0){ b=new T.MeshBasicMaterial({color:0xe9eef6,transparent:true,opacity:.22,depthWrite:false,lightMap:lm,lightMapIntensity:LMS}); }
-        else b=new T.MeshBasicMaterial({color:m.color,lightMap:lm,lightMapIntensity:LMS,side:m.side});
+        else if(/glaz|glass/.test(n)||m.transmission>0){ b=new T.MeshBasicMaterial({color:0xe9eef6,transparent:true,opacity:.22,depthWrite:false}); }
+        else b=new T.MeshBasicMaterial({map:lm,color:new T.Color(LMS,LMS,LMS),side:m.side});
         o.material=b; });
       scene.add(gltf.scene); box.classList.add('phx-ready'); draw(); },undefined,function(){});
     draw();

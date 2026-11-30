@@ -1637,3 +1637,21 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
   background:linear-gradient(90deg,rgba(18,6,44,.62) 0%,rgba(18,6,44,.38) 32%,rgba(18,6,44,0) 62%)}
 @media (max-width:760px){ .gr-read{background:linear-gradient(180deg,rgba(18,6,44,.5) 0%,rgba(18,6,44,.25) 45%,rgba(18,6,44,0) 70%)} }
 .no-motion .gr-read,.reduce .gr-read{display:none}
+
+/* the lines sit on a pane of lilac liquid glass (as the menu capsule): frosted, refracting, a bright rim, a soft violet shadow;
+   the three lines change in place inside it, and the white shade over the picture is no longer needed */
+.phx-stage::after{display:none}
+.phx-card{position:absolute;z-index:2;left:max(var(--pad),calc((100vw - 1680px) / 2 + var(--pad)));top:calc(64px + 8vh);isolation:isolate;
+  padding:clamp(20px,2vw,30px) clamp(24px,2.4vw,38px) clamp(24px,2.4vw,36px);border-radius:28px;max-width:min(36rem,calc(100vw - 2 * var(--pad)))}
+.phx-card::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(160deg,rgba(246,240,255,.62) 0%,rgba(214,198,246,.42) 55%,rgba(190,168,240,.36) 100%);
+  -webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:url(#liquid) blur(16px) saturate(1.7);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.55),
+    0 22px 48px -18px rgba(67,18,145,.42),0 0 0 .5px rgba(67,18,145,.14)}
+html:not(.lg) .phx-card::before{-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7)}
+.phx-card .phx-k{position:static;margin:0 0 14px}
+.phx-caps{display:grid}
+.phx-card .phx-cap{position:static;grid-area:1/1;max-width:10.5em;color:#2A1650}
+.phx.phx-still .phx-card .phx-cap{position:static}
+.phx.phx-still .phx-caps{display:block}
+@media (max-width:760px){ .phx-card{top:calc(56px + 4vh);border-radius:22px} }
