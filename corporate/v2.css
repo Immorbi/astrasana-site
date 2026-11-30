@@ -1541,3 +1541,6 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
 .pa-stage .pa-t{position:relative;top:auto;left:auto;right:auto;padding:0 var(--pad)}
 .pa-wall{position:relative;left:auto;right:auto;bottom:auto;width:min(1320px,calc(100vw - 2 * var(--pad)));margin:clamp(28px,4.5vh,56px) auto 0}
 .gr.over-bl{margin-top:-100svh;visibility:hidden} .gr.over-bl.live{visibility:visible}
+
+/* the globe block slides up over the pinned vial scene: pulled up by one screen, above it, with rounded top corners */
+.drop + .x3d-sec,.pin-spacer:has(> .drop) + .x3d-sec{position:relative;z-index:5;margin-top:-100svh!important;border-radius:28px 28px 0 0;box-shadow:0 -30px 60px -20px rgba(20,5,46,.35)}

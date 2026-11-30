@@ -14,14 +14,16 @@
   };
   var hi=function(){ return -Math.min(innerHeight*.42,room()); };
   g.set(vial,{y:hi}); g.set(shadow,{scale:.3,opacity:0});
-  var tl=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:sec,start:'top top',end:'+=130%',pin:true,scrub:.8,anticipatePin:1,invalidateOnRefresh:true}});
+  var tl=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:sec,start:'top top',end:'+=230%',pin:true,scrub:.8,anticipatePin:1,invalidateOnRefresh:true}});
   if(txt) tl.fromTo(txt,{autoAlpha:0,y:30},{autoAlpha:1,y:0,duration:.2,ease:'power2.out'},0);
   /* the vial simply glides down into the palm, upright, and its shadow gathers under it */
   tl.fromTo([vial,refl].filter(Boolean),{y:hi},{y:0,duration:.85,ease:'sine.inOut',immediateRender:true},0)
     .to(shadow,{scale:1,opacity:.9,duration:.85,ease:'sine.in'},0)
     /* the skin shows through the glass only as the vial nears the palm */
     .fromTo(refl,{opacity:0},{opacity:1,duration:.3,ease:'sine.in'},.6)
-    .to({},{duration:.15});
+    .to({},{duration:.15})
+    /* then the next block (the globe) slides up over the scene, which settles back a little and dims under it */
+    .to([stage,txt].filter(Boolean),{scale:.93,autoAlpha:.45,duration:.77,ease:'power1.in',transformOrigin:'50% 30%'},1);
   /* this pin was made after the ones further down the page: measure them again in page order */
   M.ScrollTrigger.sort(function(a,b){ var x=a.pin||a.trigger, y=b.pin||b.trigger; if(!x||!y||x===y) return 0; return x.compareDocumentPosition(y)&4?-1:1; }); M.ScrollTrigger.refresh();
 })();
