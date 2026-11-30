@@ -1916,3 +1916,8 @@ html.ccur-on .hero,html.ccur-on .phx,html.ccur-on .bl,html.ccur-on .gr,html.ccur
 .hero-glow .stage .hero-caps{position:absolute;inset:0;z-index:1;pointer-events:none;
   -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 70%,rgba(0,0,0,.5) 86%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 70%,rgba(0,0,0,.5) 86%,transparent 100%)}
 .hero-glow .stage .hero-caps canvas{display:block;width:100%!important;height:100%!important}
+/* the grounds round the Four Countries card and in it are nearly the same violet: the card reads by its corners only */
+#about.has-se{background:#110428!important}
+#about.has-se > .se-frame{background:#15062F}
+/* no bold in headings: a medium weight for every heading and heading-sized line */
+h1,h2,h3,h4,.gr-t,.gr-big,.phx-t,.pa-t,.drop .drop-txt h2,.hero h1,.hero-glow .stage h1{font-weight:500!important}

@@ -71,7 +71,7 @@
       onUpdate:function(s){ tgt=s.progress; if(!raf) raf=requestAnimationFrame(tick); },onRefresh:function(s){ tgt=cur=s.progress; apply(cur); }}); }
   /* wait for the page's own pins, so the trigger positions count them */
   function go(){ card(phx,document.querySelector('.bl'),'#fff');
-    card(document.querySelector('.gr'),document.querySelector('#about'),'#0B0218');
+    card(document.querySelector('.gr'),document.querySelector('#about'),'#110428');
     /* the Four Countries block opens from a card: its content is framed and the frame opens over the block's own deeper
        ground, so no white of the page shows round the card */
     var ab=document.querySelector('#about');
