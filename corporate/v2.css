@@ -1085,7 +1085,7 @@ main .nw{padding-bottom:clamp(64px,7vw,120px)!important}
 .pa .logos{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:0!important;padding:0!important;
   border-top:1px solid rgba(67,18,145,.14);border-left:1px solid rgba(67,18,145,.14)}
 .pa .logos li{width:auto!important;height:clamp(110px,9vw,150px)!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;
-  border-right:1px solid rgba(67,18,145,.14);border-bottom:1px solid rgba(67,18,145,.14);padding:24px 32px!important;transform:none!important;transition:background-color .35s ease}
+  border-right:1px solid rgba(67,18,145,.14);border-bottom:1px solid rgba(67,18,145,.14);padding:24px 32px!important;transition:background-color .35s ease}
 .pa .logos img{max-height:52px;max-width:72%;filter:grayscale(1) sepia(.35) hue-rotate(220deg) saturate(1.6) brightness(.55)!important;opacity:.75!important;transition:filter .35s ease,opacity .35s ease,transform .5s var(--ease)}
 @media (hover:hover){ .pa .logos li:hover{background:#F6F2FD!important} .pa .logos li:hover img{filter:none!important;opacity:1!important;transform:scale(1.06)} }
 @media (max-width:980px){ .pa .logos{grid-template-columns:repeat(3,minmax(0,1fr))} }
@@ -1497,11 +1497,11 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
 .pa.sec{padding-top:0}
 .pa-stage{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:100svh;min-height:560px;overflow:hidden;
   background:linear-gradient(180deg,#14052E 0%,#2B0E62 32%,#7A55C4 64%,#DCCEF5 86%,#fff 100%)}
-.pa-mark{position:absolute;z-index:1;left:50%;top:60%;width:min(30vw,44vh,460px);aspect-ratio:60.1/53.6;transform:translate(-50%,-50%)}
-.pa-mark{filter:drop-shadow(0 24px 48px rgba(20,5,46,.35))}
-.pa-mark svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:#fff}
-.pa-mark .pm-a{clip-path:inset(-20% 49% -20% -20%)} .pa-mark .pm-b{clip-path:inset(-20% -20% -20% 50%)}
-@media (max-width:760px){ .pa-mark{width:min(62vw,40vh);top:62%} }
+.pa-wall{position:absolute;z-index:2;left:max(var(--pad),calc((100vw - 1320px) / 2));right:max(var(--pad),calc((100vw - 1320px) / 2));bottom:clamp(28px,6vh,72px)}
+.pa-stage .mq{margin:0!important}
+.pa-stage .logos li{height:clamp(84px,7.4vw,124px)!important;padding:18px 26px!important}
+.pa-stage .pa-t{font-size:clamp(30px,3.8vw,64px)}
+@media (max-width:980px){ .pa-stage .logos{grid-template-columns:repeat(3,minmax(0,1fr))!important} .pa-stage .logos li{height:clamp(64px,10.5vh,96px)!important;padding:12px!important} .pa-stage .pa-t{top:calc(56px + 4vh)} }
 .pa-stage .pa-t{position:absolute;z-index:2;left:var(--pad);right:var(--pad);top:calc(64px + 9vh);margin:0;text-align:center;color:#fff;
   font-size:clamp(34px,4.4vw,76px);line-height:1.04;letter-spacing:-.035em}
 .pa-stage .pa-t span{display:block}
@@ -1513,3 +1513,5 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
   background:linear-gradient(180deg,rgba(222,146,122,0) 60%,rgba(222,146,122,.72) 73%,rgba(214,138,116,.8) 82%,rgba(222,146,122,.32) 91%,rgba(222,146,122,0) 96%);
   -webkit-mask:url(img/drop-vial-mask.png) center/100% 100% no-repeat;mask:url(img/drop-vial-mask.png) center/100% 100% no-repeat;will-change:transform,opacity}
 .no-motion .drop-refl{opacity:1}
+/* the giant line in a light corporate violet instead of black (white inside the signifier window) */
+.bl > .bl-stage > .bl-line{color:#BDAED5;color:color-mix(in srgb,var(--lav-3) 70%,#9A7BDB)}

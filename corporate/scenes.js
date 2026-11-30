@@ -2,8 +2,8 @@
    1. The giant line: "Cultivated to the Highest Standards." runs through the screen in one line while the greenhouse shows
       through the Astrasana signifier, sliding in from the left edge; inside it the line is white. The signifier grows over the screen with the
       first frame of the greenhouse video, so the next block continues from the same picture.
-   2. Partners: the two halves of the Astrasana signifier come together into one mark while the three phrases of the title
-      appear one after another; the ground runs from the deep violet of the globe block into the white of the logo wall.
+   2. Partners: the partner table comes together from both sides while the three phrases of the title appear one after
+      another; the ground runs from the deep violet of the globe block into the white of the logo wall.
    Without GSAP or with reduced motion the scenes stand still in their final state. */
 (function(){
   var M=window.Motion, ok=M&&!M.reduce&&M.gsap&&M.ScrollTrigger, g=ok&&M.gsap;
@@ -32,15 +32,19 @@
       .to({},{duration:.06});
   }
 
-  /* ---------- 2. partners: the two halves of the signifier come together while the title appears phrase by phrase ---------- */
+  /* ---------- 2. partners: the partner table comes together from both sides while the title appears phrase by phrase ---------- */
   var pa=document.querySelector('.pa-stage');
   if(pa&&ok){
-    var parts=[].slice.call(pa.querySelectorAll('.pa-t span')), ha=pa.querySelector('.pm-a'), hb=pa.querySelector('.pm-b');
+    var parts=[].slice.call(pa.querySelectorAll('.pa-t span')), wall=pa.querySelector('.logos'), lc=wall?[].slice.call(wall.querySelectorAll('li')):[];
+    /* which side of the middle a tile sits on, and how far out */
+    var side=function(li){ var W=wall.clientWidth, c=li.offsetLeft+li.offsetWidth/2-W/2; return Math.abs(c)<li.offsetWidth*.5?0:(c<0?-1:1); };
+    var far=function(li){ return Math.abs(li.offsetLeft+li.offsetWidth/2-wall.clientWidth/2)/(wall.clientWidth/2); };
     g.set(parts,{autoAlpha:0,y:24});
-    g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:pa,start:'top top',end:'+=200%',pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}})
-      .fromTo(ha,{x:function(){ return -innerWidth*.42; },rotation:-10,autoAlpha:0},{x:0,rotation:0,autoAlpha:1,duration:.85,ease:'power2.inOut'},0)
-      .fromTo(hb,{x:function(){ return innerWidth*.42; },rotation:10,autoAlpha:0},{x:0,rotation:0,autoAlpha:1,duration:.85,ease:'power2.inOut'},0)
-      .to(parts[0],{autoAlpha:1,y:0,duration:.18,ease:'power2.out'},.02)
+    var tl=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:pa,start:'top top',end:'+=220%',pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}});
+    if(lc.length) tl.fromTo(lc,{x:function(i,li){ return side(li)*innerWidth*(.3+.25*far(li)); },y:function(i,li){ return side(li)?0:innerHeight*.35; },
+        rotation:function(i,li){ return side(li)*8; },autoAlpha:0},
+      {x:0,y:0,rotation:0,autoAlpha:1,duration:.7,ease:'power2.inOut',stagger:{each:.012,from:'center'}},0);
+    tl.to(parts[0],{autoAlpha:1,y:0,duration:.18,ease:'power2.out'},.02)
       .to(parts[1],{autoAlpha:1,y:0,duration:.18,ease:'power2.out'},.34)
       .to(parts[2],{autoAlpha:1,y:0,duration:.18,ease:'power2.out'},.66)
       .to({},{duration:.25});

@@ -508,7 +508,7 @@
   /* 25. partners: the logo tiles come together like the two halves of the signifier above them: the tiles left of the
          middle slide in from the left, those on the right from the right, turned a little, and settle into the wall as it
          scrolls into view; the middle column rises from below */
-  var lw=document.querySelector('.pa .logos:not([aria-hidden])'); if(lw){ own(lw); var lc=$('li',lw); lc.forEach(own);
+  var lw=document.querySelector('.pa .logos:not([aria-hidden])'); if(lw&&!lw.closest('.pa-stage')){ own(lw); var lc=$('li',lw); lc.forEach(own);
     var side=function(li){ var W=lw.clientWidth, c=li.offsetLeft+li.offsetWidth/2-W/2; return Math.abs(c)<li.offsetWidth*.5?0:(c<0?-1:1); };
     var far=function(li){ return Math.abs(li.offsetLeft+li.offsetWidth/2-lw.clientWidth/2)/(lw.clientWidth/2); };
     g.timeline({scrollTrigger:{trigger:lw,start:'top 95%',end:'top 30%',scrub:1,invalidateOnRefresh:true}})
