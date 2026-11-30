@@ -19,6 +19,10 @@ if(stage){
         lg.addColorStop(0,'rgba(230,221,246,.55)'); lg.addColorStop(.6,'rgba(203,185,238,.18)'); lg.addColorStop(1,'rgba(203,185,238,0)'); x.fillStyle=lg; x.filter='blur(3px)'; x.fillRect(0,-w/2,560,w); x.restore(); } }
     const bgTex=new THREE.CanvasTexture(bgc); bgTex.colorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.15;
     box.appendChild(renderer.domElement);
+    /* a few capsules swim in front of the headline: they are drawn by a second, transparent canvas that lies above it */
+    let fr=null; try{ fr=new THREE.WebGLRenderer({antialias:true,alpha:true}); }catch(e){ fr=null; }
+    const fbox=document.createElement('div'); fbox.className='hero-caps hero-caps-front'; fbox.setAttribute('aria-hidden','true');
+    if(fr){ fr.setPixelRatio(Math.min(devicePixelRatio,1.6)); fr.setClearColor(0x000000,0); fr.outputColorSpace=renderer.outputColorSpace; fbox.appendChild(fr.domElement); stage.appendChild(fbox); }
     /* procedural studio: luminous soft boxes reflected in the glass */
     const env=new THREE.Scene(); env.background=new THREE.Color(0x252039);
     const softbox=(c,x,y,z,w,h)=>{ const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide})); m.position.set(x,y,z); m.lookAt(0,0,0); env.add(m); };
@@ -33,7 +37,7 @@ if(stage){
        texture, sampled at the pixel's place on screen) is bent towards the rim by the surface normal, split into colour at
        the edge, with a bright Fresnel rim and a soft highlight; the middle stays nearly clear */
     const glassU={uBg:{value:bgTex},uRes:{value:new THREE.Vector2(1,1)}};
-    const mats=[new THREE.Color(0xf2ecff),new THREE.Color(0xeafff4),new THREE.Color(0xffffff)].map(tint=>new THREE.ShaderMaterial({
+    const mats=[new THREE.Color(0xd9c9f7),new THREE.Color(0xcbb9ee),new THREE.Color(0xe6ddf6)].map(tint=>new THREE.ShaderMaterial({
       uniforms:{uBg:glassU.uBg,uRes:glassU.uRes,uTint:{value:tint}},
       vertexShader:`varying vec3 vN; varying vec3 vV; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.0); vN=normalize(normalMatrix*normal); vV=-mv.xyz; gl_Position=projectionMatrix*mv; }`,
       fragmentShader:`uniform sampler2D uBg; uniform vec2 uRes; uniform vec3 uTint; varying vec3 vN; varying vec3 vV;
@@ -41,7 +45,7 @@ if(stage){
         void main(){ vec3 n=normalize(vN), v=normalize(vV); float ndv=clamp(dot(n,v),0.0,1.0), edge=1.0-ndv;
           vec2 uv=gl_FragCoord.xy/uRes; float k=0.035+0.16*pow(edge,2.2); vec2 off=-n.xy*k;
           vec3 col=vec3(bg(uv+off*1.06).r,bg(uv+off).g,bg(uv+off*0.94).b);
-          col=col*mix(vec3(1.0),uTint,0.35)*1.22+vec3(0.025,0.02,0.04);
+          col=col*mix(vec3(1.0),uTint,0.55)*1.2+uTint*0.07;
           float fr=pow(edge,2.4); col+=vec3(0.9,0.86,1.0)*fr*0.75;
           vec3 l=normalize(vec3(-0.45,0.65,0.62)); vec3 h=normalize(l+v); col+=vec3(1.0)*pow(max(dot(n,h),0.0),90.0)*0.9+vec3(1.0)*pow(max(dot(n,h),0.0),18.0)*0.12;
           gl_FragColor=vec4(col,1.0);
@@ -69,13 +73,14 @@ if(stage){
       if(kind==='caps'){ const r=new THREE.Mesh(ringGeo,seam); r.rotation.x=Math.PI/2; group.add(r); } scene.add(group);
       const z=rnd(-5,6); let y=rnd(-1,1);
       /* the nearer ones keep out of the headline's band (the upper middle of the screen) */
-      if(z>1&&y>-.05&&y<.55) y=Math.random()<.5?rnd(-1,-.12):rnd(.62,1);
-      return {group,x:rnd(-1,1),y,z,phase:rnd(0,6.28),rx:rnd(0,6.28),ry:rnd(0,6.28),rz:rnd(0,6.28),s:rnd(.65,1.6),v:rnd(.3,1),ox:0,oy:0}; };
+      const front=kind==='caps'&&i<(innerWidth<760?2:4);
+      if(!front&&z>1&&y>-.05&&y<.55) y=Math.random()<.5?rnd(-1,-.12):rnd(.62,1);
+      return {group,front,x:rnd(-1,1),y,z:front?rnd(3,6.5):z,phase:rnd(0,6.28),rx:rnd(0,6.28),ry:rnd(0,6.28),rz:rnd(0,6.28),s:rnd(.65,1.6),v:rnd(.3,1),ox:0,oy:0}; };
     const items=[...Array.from({length:CAPS},(_,i)=>make('caps',i)),...Array.from({length:SEEDS},(_,i)=>make('seed',i))];
     const pointer=new THREE.Vector2(99,99), proj=new THREE.Vector3(), reduced=matchMedia('(prefers-reduced-motion: reduce)');
     addEventListener('pointermove',e=>{ const r=box.getBoundingClientRect(); pointer.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2); },{passive:true});
     document.documentElement.addEventListener('pointerleave',()=>pointer.set(99,99));
-    const size=()=>{ const r=box.getBoundingClientRect(); if(!r.width||!r.height) return; camera.aspect=r.width/r.height; camera.updateProjectionMatrix(); renderer.setSize(r.width,r.height,false); const v=new THREE.Vector2(); renderer.getDrawingBufferSize(v); glassU.uRes.value.copy(v); };
+    const size=()=>{ const r=box.getBoundingClientRect(); if(!r.width||!r.height) return; camera.aspect=r.width/r.height; camera.updateProjectionMatrix(); renderer.setSize(r.width,r.height,false); if(fr) fr.setSize(r.width,r.height,false); const v=new THREE.Vector2(); renderer.getDrawingBufferSize(v); glassU.uRes.value.copy(v); };
     size(); new ResizeObserver(size).observe(box);
     let t=0, last=performance.now(), on=true, raf=0, intro=0;
     const frame=now=>{ raf=0; if(!on) return; const dt=Math.min(.05,(now-last)/1000); last=now; t+=dt*(reduced.matches?0:SPEED); intro=Math.min(1,intro+dt/1.8);
@@ -85,7 +90,9 @@ if(stage){
         let tx=0, ty=0; /* no reaction to the pointer on the first screen */ if(false){ proj.copy(g.position).project(camera); const dx=(proj.x-pointer.x)*camera.aspect, dy=proj.y-pointer.y, d=Math.hypot(dx,dy); if(d<.35&&d>.001){ const f=(.35-d)*h*2.2; tx=dx/d*f; ty=dy/d*f; } }
         const a=1-Math.exp(-dt*5); p.ox+=(tx-p.ox)*a; p.oy+=(ty-p.oy)*a; g.position.x+=p.ox; g.position.y+=p.oy;
         g.rotation.set(p.rx+t*p.v*.2,p.ry+t*p.v*.31,p.rz+t*p.v*.13); g.scale.setScalar(p.s*SIZE*(.6+.4*ie)); }
-      renderer.render(scene,camera); if(!reduced.matches||intro<1) raf=requestAnimationFrame(frame); };
+      if(fr){ for(const p of items) p.group.visible=!p.front; renderer.render(scene,camera);
+        scene.background=null; for(const p of items) p.group.visible=p.front; fr.render(scene,camera); scene.background=bgTex; for(const p of items) p.group.visible=true; }
+      else renderer.render(scene,camera); if(!reduced.matches||intro<1) raf=requestAnimationFrame(frame); };
     new IntersectionObserver(en=>{ on=en[0].isIntersecting; if(on&&!raf){ last=performance.now(); raf=requestAnimationFrame(frame); } }).observe(box);
     raf=requestAnimationFrame(frame);
     stage.classList.add('has-caps');
