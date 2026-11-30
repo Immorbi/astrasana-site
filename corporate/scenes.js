@@ -45,7 +45,7 @@
     var tl=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:pa,start:'top top',end:'+=220%',pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}});
     if(lc.length) tl.fromTo(lc,{x:function(i,li){ return side(li)*innerWidth*(.3+.25*far(li)); },y:function(i,li){ return side(li)?0:innerHeight*.35; },
         rotation:function(i,li){ return side(li)*8; },autoAlpha:0},
-      {x:0,y:0,rotation:0,autoAlpha:1,duration:.7,ease:'power2.inOut',stagger:{each:.012,from:'center'}},0);
+      {x:0,y:0,rotation:0,autoAlpha:1,duration:.6,ease:'power3.out',stagger:{each:.01,from:'center'}},0);
     tl.to(parts[0],{autoAlpha:1,y:0,duration:.18,ease:'power2.out'},.02)
       .to(parts[1],{autoAlpha:1,y:0,duration:.18,ease:'power2.out'},.34)
       .to(parts[2],{autoAlpha:1,y:0,duration:.18,ease:'power2.out'},.66)
