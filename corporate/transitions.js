@@ -39,7 +39,7 @@
       onLeave:function(){ tf.style.opacity=0; },onEnterBack:function(){}}); }
   /* wait for the page's own pins, so the trigger positions count them */
   function go(){ card(phx,document.querySelector('.bl'),'#fff');
-    card(document.querySelector('.gr'),document.querySelector('#about'),'#0B0218');
+    card(document.querySelector('.gr'),document.querySelector('#about'),'#14052E');
     ST.refresh(); }
   if(document.readyState==='complete') setTimeout(go,60); else addEventListener('load',function(){ setTimeout(go,60); });
 })();

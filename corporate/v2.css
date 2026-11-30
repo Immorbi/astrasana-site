@@ -1752,3 +1752,11 @@ html.ccur-on .hero,html.ccur-on .phx,html.ccur-on .bl,html.ccur-on .gr,html.ccur
    top edge of the scene, gone by the time the scene is pinned (corporate/transitions.js) */
 .gr-topfade{position:absolute;left:0;right:0;top:-1px;height:38vh;z-index:3;pointer-events:none;
   background:linear-gradient(180deg,#0B0218 0%,rgba(11,2,24,.92) 18%,rgba(11,2,24,.6) 45%,rgba(11,2,24,.22) 72%,rgba(11,2,24,0) 100%)}
+/* header capsule: even spacing - the same distance between every two labels and from the logo to the first one */
+@media (min-width:981px){
+  .hd > .grid{gap:16px!important;padding:5px 5px 5px 22px!important}
+  .hd nav#menu{gap:4px!important}
+  .hd nav#menu a{padding:0 14px!important}
+  .hd nav#menu a.contact{padding:0 20px!important;margin-left:6px}
+  .hd nav .nav3d{gap:7px}
+}
