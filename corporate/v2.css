@@ -1473,3 +1473,28 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
   .ph-sec.ph-zoom .phmap .lbl rect{fill:#F6F1FF!important;stroke:rgba(255,255,255,.9)!important;filter:drop-shadow(0 6px 18px rgba(20,5,46,.35))}
   .ph-sec.ph-zoom .phmap .lbl text{fill:#1A063A!important} .ph-sec.ph-zoom .phmap .lbl text.s{fill:#5B3F8C!important}
 }
+
+/* ---------- one giant line through the screen, with a half circle of the greenhouse growing from the left edge ---------- */
+.bl{position:relative;width:100vw;margin-left:calc(50% - 50vw);background:#fff}
+.bl-stage{position:relative;height:100svh;min-height:560px;overflow:hidden}
+.bl-line{position:absolute;left:0;top:50%;margin:0;white-space:nowrap;font:600 clamp(96px,17vw,300px)/1 var(--display);letter-spacing:-.045em;color:var(--ink);
+  transform:translate3d(100vw,-50%,0);will-change:transform}
+.bl-disc{position:absolute;inset:0;clip-path:circle(0px at 0% 50%);will-change:clip-path}
+.bl-disc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.bl-disc .bl-line{color:#fff}
+@media (max-width:760px){ .bl-line{font-size:clamp(84px,30vw,160px)} }
+/* without motion: the line wraps and sits beside the picture */
+.no-motion .bl-stage,.reduce .bl-stage{height:auto;min-height:0;display:grid;gap:32px;padding:var(--sec) var(--pad)}
+.no-motion .bl-line,.reduce .bl-line{position:static;transform:none;white-space:normal;font-size:clamp(40px,6vw,96px)}
+.no-motion .bl-disc,.reduce .bl-disc{position:relative;clip-path:none;aspect-ratio:16/9;border-radius:50% 50% 50% 50%/50% 50% 50% 50%;overflow:hidden}
+.no-motion .bl-disc .bl-line,.reduce .bl-disc .bl-line{display:none}
+
+/* ---------- partners: two glass spheres meet and merge on a deep violet ground that lightens into the logo wall ---------- */
+.pa.sec{padding-top:0}
+.pa-stage{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:100svh;min-height:560px;overflow:hidden;
+  background:linear-gradient(180deg,#14052E 0%,#2B0E62 32%,#7A55C4 64%,#DCCEF5 86%,#fff 100%)}
+.pa-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pa-stage .pa-t{position:absolute;z-index:2;left:var(--pad);right:var(--pad);top:calc(64px + 9vh);margin:0;text-align:center;color:#fff;
+  font-size:clamp(34px,4.4vw,76px);line-height:1.04;letter-spacing:-.035em}
+.pa-stage .pa-t span{display:block}
+.pa .mq{margin-top:clamp(32px,4vw,64px)}
