@@ -1685,3 +1685,19 @@ html:not(.lg) .phx-card::before{-webkit-backdrop-filter:blur(16px) saturate(1.7)
 /* the violet pane is nearly opaque: an SVG refraction behind it was invisible but redrawn with every frame of the 3D walk;
    a plain light blur keeps the frosted edge and costs little */
 .phx-card::before,html:not(.lg) .phx-card::before{-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important}
+
+/* ---------- first screen on the conveyor: the dropper bottles ride along the line in a loop; the headline stands in the middle,
+   behind them: the video is multiplied over it, so on the white it reads as it is and behind the violet glass it darkens as
+   if seen through the bottles ---------- */
+.hero-conv .stage{background:#fff!important}
+.hero-conv .hv{z-index:2!important;mix-blend-mode:multiply!important;object-position:50% 50%!important;transform:none!important}
+.hero-conv .stage h1{position:absolute!important;z-index:1!important;left:0;right:0;top:58%;translate:0 -50%;margin:0 auto!important;padding:0 var(--pad);
+  max-width:none!important;text-align:center;font-size:clamp(40px,6.2vw,118px)!important;line-height:.98!important;letter-spacing:-.045em!important;color:#431291!important}
+@media (max-width:760px){ .hero-conv .stage h1{font-size:clamp(34px,10vw,54px)!important;top:56%} }
+/* two lines, set inside the band of the bottles' glass (between the caps and the belt), so the whole headline stands behind them */
+.hero-conv .stage h1{top:62%;font-size:clamp(32px,4.5vw,86px)!important;line-height:1!important}
+@media (max-width:760px){ .hero-conv .stage h1{top:63%;font-size:clamp(24px,7.6vw,34px)!important} }
+.hero-conv .stage h1{top:62%!important;bottom:auto!important;translate:0 -50%!important}
+@media (max-width:760px){ .hero-conv .stage h1{top:61%!important} }
+/* out of the grid cell, so it is placed against the whole screen */
+.hero-conv .stage h1{grid-column:auto!important;grid-row:auto!important}

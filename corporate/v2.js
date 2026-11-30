@@ -115,6 +115,9 @@
 
   /* 1d. hero without the map panel: the stage is pinned while the scroll plays the filling video (a drop falls into the vial,
          the camera pulls back, the liquid sways); the headline leaves near the end */
+  /* 1e. hero on the conveyor: the video loops on its own (bottles moving along the line) and the headline stands behind the
+         glass; the scroll does not drive it */
+  else if(stage&&hv&&hv.tagName==='VIDEO'&&hv.loop){ var sw2=stage.querySelector('.sweep'); if(sw2) sw2.remove(); hv.muted=true; var pl=hv.play(); if(pl&&pl.catch) pl.catch(function(){}); }
   else if(stage&&hv&&hv.tagName==='VIDEO'){
     var sw1=stage.querySelector('.sweep'); if(sw1) sw1.remove();
     var vt1={t:0}, want1=0, seek1=false;
