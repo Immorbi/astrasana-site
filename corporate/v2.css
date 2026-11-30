@@ -1679,6 +1679,6 @@ html:not(.lg) .phx-card::before{-webkit-backdrop-filter:blur(16px) saturate(1.7)
 .phx-t{color:#fff}
 .phx-pts{color:rgba(255,255,255,.86)} .phx-pts li::before{background:#CBB9EE}
 .phx-more{color:#fff}
-.phx-card::before{bottom:auto!important;height:var(--ph,100%)}
+/* the pane is shown whole (it no longer grows with the text) */
 /* the plant in front graded toward the greenhouse video: muted, slightly olive greens instead of the bright green */
 .gr .gr-strip>img:first-child{filter:saturate(.68) sepia(.12) hue-rotate(-5deg) brightness(.97) contrast(.98)!important}
