@@ -1849,3 +1849,4 @@ html.ccur-on .hero,html.ccur-on .phx,html.ccur-on .bl,html.ccur-on .gr,html.ccur
 .has-waves .hv{display:none!important}
 .has-waves::after{display:none!important} /* the shader has its own grain */
 .hero-glow .stage h1{pointer-events:none}
+.pn-dot{display:none!important} /* no dot in the menu at all */
