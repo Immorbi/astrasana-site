@@ -2501,17 +2501,17 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
        CSS filter, so there the colours are prepared in reverse (saturate, contrast, hue-rotate, invert undone) and the page shows a light photograph,
        not a negative. The photographs come in under the lines as the camera comes down and leave again close to the ground. */
     var aerM=[];
-    if(!window.__FLAT)(function(){ var AER=[{n:'aerial-corridor',e:[-9000,2400],s:[-2400,4400],y:-3.74,f:.04},{n:'aerial-tagelswangen',e:[-1300,1300],s:[-1300,1300],y:-3.73,f:.1},{n:'aerial-kloten',e:[-7995.5,-5795.5],s:[824.7,3024.7],y:-3.73,f:.12}];
+    if(!window.__FLAT)(function(){ var AER=[{n:'aerial-wide',e:[-15000,8000],s:[-9000,9000],y:-3.75,f:.07,wide:1},{n:'aerial-corridor',e:[-9000,2400],s:[-2400,4400],y:-3.74,f:.04},{n:'aerial-tagelswangen',e:[-1300,1300],s:[-1300,1300],y:-3.73,f:.1},{n:'aerial-kloten',e:[-7995.5,-5795.5],s:[824.7,3024.7],y:-3.73,f:.12}];
       var ld=new THREE.TextureLoader(), an=renderer.capabilities.getMaxAnisotropy();
       AER.forEach(function(L,i){ var cx=(L.e[0]+L.e[1])/2, cy=(L.s[0]+L.s[1])/2, w=L.e[1]-L.e[0], h=L.s[1]-L.s[0], g=new THREE.PlaneGeometry(1,1,1,1), ps=g.attributes.position;
         for(var k=0;k<ps.count;k++){ var v=g2j(cx+ps.getX(k)*w,cy+ps.getY(k)*h,L.y); ps.setXYZ(k,v.x,v.y,v.z); }
-        var m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,fog:false,uniforms:{map:{value:null},op:{value:0},fe:{value:L.f},inv:{value:window.__L?1:0},fz:uLF,bx:{value:new THREE.Vector4(L.e[0],L.s[0],L.e[1],L.s[1])}},
+        var m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,fog:false,uniforms:{map:{value:null},op:{value:0},fe:{value:L.f},inv:{value:window.__L?1:0},fz:uLF,cap:{value:L.wide?0:1},bx:{value:new THREE.Vector4(L.e[0],L.s[0],L.e[1],L.s[1])}},
           vertexShader:'varying vec2 vUv; varying float vZ; void main(){ vUv=uv; vec4 mv=modelViewMatrix*vec4(position,1.); vZ=-mv.z; gl_Position=projectionMatrix*mv; }',
-          fragmentShader:['uniform sampler2D map; uniform float op,fe,inv; uniform vec2 fz; uniform vec4 bx; varying vec2 vUv; varying float vZ;',
+          fragmentShader:['uniform sampler2D map; uniform float op,fe,inv,cap; uniform vec2 fz; uniform vec4 bx; varying vec2 vUv; varying float vZ;',
             'void main(){ vec3 c=texture2D(map,vUv).rgb; float l=dot(c,vec3(.299,.587,.114));',
             ' vec2 e=smoothstep(vec2(0.),vec2(fe),vUv)*smoothstep(vec2(0.),vec2(fe),1.-vUv); float a=op*e.x*e.y*(1.-smoothstep(fz.x*.9,fz.x*2.2,vZ));',
             /* a soft capsule along the trip from Tagelswangen to Kloten, so no straight edge of a photograph shows */
-            ' vec2 en=mix(bx.xy,bx.zw,vUv), K=vec2(-6895.5,1924.7); float h=clamp(dot(en,K)/dot(K,K),0.,1.); a*=1.-smoothstep(1500.,3000.,length(en-K*h));',
+            ' vec2 en=mix(bx.xy,bx.zw,vUv), K=vec2(-6895.5,1924.7); float h=clamp(dot(en,K)/dot(K,K),0.,1.); a*=mix(1.,1.-smoothstep(1500.,3000.,length(en-K*h)),cap);' /* the wide photograph under everything has no capsule: it fills the whole view */,
             ' vec3 d=mix(vec3(l),c,.9); d=pow(d,vec3(.9)); if(inv>.5){',
             '  float dl=dot(d,vec3(.2126,.7152,.0722)); d=mix(vec3(dl),d,1./1.2); d=(d-.5)/1.14+.5;',
             '  d=vec3(dot(d,vec3(-.574,1.43,.144)),dot(d,vec3(.426,.43,.144)),dot(d,vec3(.426,1.43,-.856))); d=1.-d; }',

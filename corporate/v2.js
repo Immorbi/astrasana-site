@@ -324,7 +324,7 @@
       sraf=requestAnimationFrame(spark); }
     /* the plant video behind the bushes, played from the pots up to the tips: scrubbed by seeking, like the flight */
     var gv2=gr.querySelector('.gr-v2'), gw2=0, gsk2=false, gvt2={t:0};
-    function gg2(){ if(!gv2) return; var d=gv2.duration; if(!d||!isFinite(d)) return; if(!gsk2&&Math.abs(gv2.currentTime-gw2)>.03){ gsk2=true; gv2.currentTime=gw2; } }
+    function gg2(){ if(!gv2) return; var d=gv2.duration; if(!d||!isFinite(d)) return; if(!gsk2&&Math.abs(gv2.currentTime-gw2)>.02){ gsk2=true; gv2.currentTime=gw2; } }
     if(gv2){ gv2.pause(); gv2.addEventListener('seeked',function(){ gsk2=false; gg2(); }); gv2.addEventListener('loadedmetadata',gg2); }
     var gvt={t:0}; g.set(gc.slice(1),{autoAlpha:0,y:18,filter:'blur(8px)'}); var gbe={e:0}, gbk={k:0}, gbi=$('img',gb); function gbf(){ var k=gbk.k, H=innerHeight;
       gb.style.filter='saturate(.55) sepia(.14) hue-rotate(-6deg) brightness('+(.86-.5*k).toFixed(3)+') contrast(.94)';
