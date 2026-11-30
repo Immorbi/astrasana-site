@@ -2825,7 +2825,7 @@ function stwP(F,N){ var k=stwK(N); for(var i=1;i<k.length;i++) if(F<=k[i][0]) re
     lines(RM.munis,0x6a62a8,.14,0,.002);
     lines(RM.cantons,(window.__L?0x9d80e0:0xa498f0),.55,.035,.006);
     /* lakes: dark water that hides the relief lines under it, with a light shore */
-    RM.lakes.forEach(function(lk){ fill(lk.p,0x120f1c,.94,.01,false,4.6); lines(lk.p,(window.__L?0x8f6fdb:0xb9b0ff),.85,0,.012,5.2); });
+    RM.lakes.forEach(function(lk){ fill(lk.p,window.__L?0x7AA6CF:0x1d3550,.94,.01,false,4.6); /* natural water: blue (the light theme's canvas is inverted, so its colour is set in reverse) */ lines(lk.p,(window.__L?0x8f6fdb:0xb9b0ff),.85,0,.012,5.2); });
     lines(RM.rivers,0x8f86f0,.7,0,.008);
     lines(RM.rail,0x9a94b8,.4,.02,.009);
     lines(RM.roads,(window.__L?0x8f6fdb:0xe9e5ff),.5,0,.01);
