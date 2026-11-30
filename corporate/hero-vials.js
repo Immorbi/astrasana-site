@@ -4,15 +4,15 @@
    first screen is in view; with reduced motion they stand still. */
 (function(){
   var stage=document.querySelector('.hero-conv .stage'); if(!stage) return;
-  var SRC='corporate/img/hero-vial-sprite.webp?v=hv1', COLS=9, N=45, FW=280, FH=420;
+  var SRC='corporate/img/hero-vial-sprite.webp?v=hv2', COLS=9, N=45, FW=280, FH=420;
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* x, bottom (parts of the screen), height (part of the screen height), turn speed (turns a second, negative = the other
      way), start frame, depth (more = nearer: bigger parallax, softer), only on wide screens */
   var V=[
     {x:.035,b:-.06,h:.36,s:.12,f:0, d:1, wide:0},
     {x:.80, b:.01, h:.29,s:-.09,f:17,d:.8,wide:0},
-    {x:.33, b:-.10,h:.19,s:.15,f:31,d:.45,wide:1},
-    {x:.60, b:-.13,h:.23,s:-.11,f:9,d:.6,wide:1}
+    {x:.30, b:.035,h:.17,s:.15,f:31,d:.45,wide:1},
+    {x:.585,b:.015,h:.2,s:-.11,f:9,d:.6,wide:1}
   ];
   var box=document.createElement('div'); box.className='hvials'; box.setAttribute('aria-hidden','true'); stage.appendChild(box);
   var cv=V.map(function(v){ var c=document.createElement('canvas'); c.className='hvial'+(v.wide?' hvial-w':''); box.appendChild(c); return {v:v,c:c,x:c.getContext('2d')}; });
