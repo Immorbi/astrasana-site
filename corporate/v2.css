@@ -1864,3 +1864,9 @@ html.ccur-on .hero,html.ccur-on .phx,html.ccur-on .bl,html.ccur-on .gr,html.ccur
   mask-image:linear-gradient(180deg,#000 0%,#000 66%,rgba(0,0,0,.78) 76%,rgba(0,0,0,.4) 87%,rgba(0,0,0,.12) 95%,transparent 100%)}
 .hero-glow .stage.has-ether .hv{display:none!important}
 .hero-glow .stage.has-ether::after{display:none!important}
+/* WarpText (corporate/warp-text.js): the warped copy of the first screen's headline; the real h1 keeps its place, unpainted */
+.warp-text{position:relative;display:block;width:100%;overflow:hidden;isolation:isolate}
+.warp-text canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-glow .stage .hero-warp{position:absolute;left:0;right:0;z-index:2;pointer-events:none;min-height:0}
+.hero-glow .stage.has-warp h1{color:transparent!important;-webkit-text-fill-color:transparent!important}
+.hero-glow .stage.has-warp h1 *{color:transparent!important;-webkit-text-fill-color:transparent!important}
