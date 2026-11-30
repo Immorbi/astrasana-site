@@ -354,7 +354,7 @@
       .fromTo(gv2,{autoAlpha:0},{autoAlpha:1,duration:.4,ease:'sine.inOut'},.9)
       /* a blurred deep-violet shade on the left under the captions on the video, so they read over the bright greenhouse */
       .fromTo(gr.querySelector('.gr-read'),{autoAlpha:0},{autoAlpha:1,duration:.4,ease:'sine.inOut'},.6)
-      .fromTo(gb,{autoAlpha:0},{autoAlpha:1,duration:.2,ease:'none'},.9)
+      .fromTo(gb,{autoAlpha:0},{autoAlpha:1,duration:.75,ease:'sine.inOut'},.62)
       .fromTo(gbe,{e:0},{e:1,duration:.4,ease:'none',immediateRender:false,onUpdate:gbf},.8)
       .fromTo(gvt2,{t:0},{t:1,duration:2.0,ease:'sine.inOut',immediateRender:false,onUpdate:function(){ gwant=gvt2.t; if(!graf) graf=requestAnimationFrame(gstep); }},.95)
       /* the view keeps rising without a stop: the plant passes its tip and leaves at the bottom as the video ends */

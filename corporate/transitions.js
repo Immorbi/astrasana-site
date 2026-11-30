@@ -19,7 +19,7 @@
       if(pv) pv.style.transform=q>=1?'':'scale('+(ZM+(1-ZM)*z).toFixed(4)+')';
       if(q>=1){ ps.style.webkitMaskImage=ps.style.maskImage='none'; phx.classList.remove('phx-rev'); return; }
       phx.classList.add('phx-rev');
-      var S0=Math.min(H*.42/AR,W*.42), S1=Math.hypot(W,H)*6, e=q*q, S=S0*Math.exp(Math.log(S1/S0)*e*e),
+      var S0=Math.min(H*.42/AR,W*.42), S1=Math.hypot(W,H)*6, e=q*q*(3-2*q), S=S0*Math.exp(Math.log(S1/S0)*Math.pow(e,1.35)),
           m=Math.min(1,q*1.6), mm=m*m*(3-2*m),
           x=(W-S)/2+((W/2-AX*S)-(W-S)/2)*mm, y=(H-S*AR)/2+((H/2-AY*S*AR)-(H-S*AR)/2)*mm;
       ps.style.webkitMaskImage=ps.style.maskImage=MASK;
@@ -27,7 +27,7 @@
       ps.style.webkitMaskPosition=ps.style.maskPosition=x.toFixed(1)+'px '+y.toFixed(1)+'px'; };
     var ptick=function(){ pc+=(pt-pc)*(1-Math.exp(-1/(60*.1))); if(Math.abs(pt-pc)<.0004) pc=pt; set(pc); praf=pc!==pt?requestAnimationFrame(ptick):0; };
     set(0);
-    ST.create({trigger:phx,start:'top 85%',end:function(){ return '+='+Math.round(innerHeight*1.25); },invalidateOnRefresh:true,
+    ST.create({trigger:phx,start:'top 85%',end:function(){ return '+='+Math.round(innerHeight*2); },invalidateOnRefresh:true,
       onUpdate:function(s){ pt=s.progress; if(!praf) praf=requestAnimationFrame(ptick); }, onRefresh:function(s){ pt=pc=s.progress; set(pc); }});
   }
   /* ---- 2. a full-screen picture draws in to a card as it leaves ---- */
