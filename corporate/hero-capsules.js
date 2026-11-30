@@ -29,11 +29,24 @@ if(stage){
     /* the capsules as liquid glass: fully clear, thick, bending the violet behind them, with a colour split at the edges */
     /* the capsules as clear liquid glass, after FluidGlass (React Bits): ior 1.5, colour dispersion at the edges, a strong
        reflection, no frost, no tint; a faint lilac / mint / white cast only */
-    const mats=[0xf2ecff,0xeafff4,0xffffff].map(color=>{ const m=new THREE.MeshPhysicalMaterial({color,metalness:0,roughness:.02,transparent:true,opacity:.32,depthWrite:false,side:THREE.DoubleSide,
-        clearcoat:1,clearcoatRoughness:0,iridescence:.75,iridescenceIOR:1.3,iridescenceThicknessRange:[180,620],specularIntensity:1,envMapIntensity:3.2});
-      /* a bright Fresnel rim, as thick glass catches light at its edges */
-      m.onBeforeCompile=sh=>{ sh.fragmentShader=sh.fragmentShader.replace('#include <dithering_fragment>','float fr=pow(1.0-abs(dot(normalize(vNormal),normalize(vViewPosition))),2.2); gl_FragColor.rgb+=vec3(0.85,0.8,1.0)*fr*0.9; gl_FragColor.a=clamp(gl_FragColor.a+fr*0.65,0.0,1.0);\n#include <dithering_fragment>'); };
-      return m; });
+    /* the capsules as liquid glass, the same look as the header: the violet ground behind (the scene's own background
+       texture, sampled at the pixel's place on screen) is bent towards the rim by the surface normal, split into colour at
+       the edge, with a bright Fresnel rim and a soft highlight; the middle stays nearly clear */
+    const glassU={uBg:{value:bgTex},uRes:{value:new THREE.Vector2(1,1)}};
+    const mats=[new THREE.Color(0xf2ecff),new THREE.Color(0xeafff4),new THREE.Color(0xffffff)].map(tint=>new THREE.ShaderMaterial({
+      uniforms:{uBg:glassU.uBg,uRes:glassU.uRes,uTint:{value:tint}},
+      vertexShader:`varying vec3 vN; varying vec3 vV; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.0); vN=normalize(normalMatrix*normal); vV=-mv.xyz; gl_Position=projectionMatrix*mv; }`,
+      fragmentShader:`uniform sampler2D uBg; uniform vec2 uRes; uniform vec3 uTint; varying vec3 vN; varying vec3 vV;
+        vec3 bg(vec2 uv){ return texture2D(uBg,clamp(uv,0.001,0.999)).rgb; }
+        void main(){ vec3 n=normalize(vN), v=normalize(vV); float ndv=clamp(dot(n,v),0.0,1.0), edge=1.0-ndv;
+          vec2 uv=gl_FragCoord.xy/uRes; float k=0.035+0.16*pow(edge,2.2); vec2 off=-n.xy*k;
+          vec3 col=vec3(bg(uv+off*1.06).r,bg(uv+off).g,bg(uv+off*0.94).b);
+          col=col*mix(vec3(1.0),uTint,0.35)*1.22+vec3(0.025,0.02,0.04);
+          float fr=pow(edge,2.4); col+=vec3(0.9,0.86,1.0)*fr*0.75;
+          vec3 l=normalize(vec3(-0.45,0.65,0.62)); vec3 h=normalize(l+v); col+=vec3(1.0)*pow(max(dot(n,h),0.0),90.0)*0.9+vec3(1.0)*pow(max(dot(n,h),0.0),18.0)*0.12;
+          gl_FragColor=vec4(col,1.0);
+          #include <colorspace_fragment>
+          }`,toneMapped:false}));
     /* the seeds: a seed coat drawn in code, grey-brown with dark marbling and fine speckles, and the same picture as bumps */
     const seedTex=(()=>{ const W=512, H=256, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'), im=x.createImageData(W,H), d=im.data;
       const hsh=(i,j)=>{ const v=Math.sin(i*127.1+j*311.7)*43758.5453; return v-Math.floor(v); };
@@ -45,7 +58,7 @@ if(stage){
         d[k]=Math.round(255*Math.min(1,m*1.02+.06)); d[k+1]=Math.round(255*Math.min(1,m*.9+.05)); d[k+2]=Math.round(255*Math.min(1,m*.86+.07)); d[k+3]=255; }
       x.putImageData(im,0,0); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=4; return t; })();
     const seedMats=[0xf0e2cf,0xe4d8ec,0xdccbb4].map(color=>new THREE.MeshPhysicalMaterial({color,map:seedTex,bumpMap:seedTex,bumpScale:2.2,roughness:.55,metalness:0,clearcoat:.5,clearcoatRoughness:.35,sheen:.6,sheenColor:new THREE.Color(0xe6dcff),envMapIntensity:1.6}));
-    const seam=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:0,transmission:1,thickness:.2,ior:1.5,clearcoat:1,transparent:true,opacity:.5});
+    const seam=new THREE.MeshBasicMaterial({color:0xe6ddf6,transparent:true,opacity:.35});
     const capsuleGeo=new THREE.CapsuleGeometry(.23,.65,12,24), ringGeo=new THREE.TorusGeometry(.231,.009,8,48);
     /* a solid seed: an asymmetric tapered ellipsoid with a shallow crease along it */
     const seedGeo=(()=>{ const g=new THREE.SphereGeometry(1,48,32), p=g.attributes.position;
@@ -62,7 +75,7 @@ if(stage){
     const pointer=new THREE.Vector2(99,99), proj=new THREE.Vector3(), reduced=matchMedia('(prefers-reduced-motion: reduce)');
     addEventListener('pointermove',e=>{ const r=box.getBoundingClientRect(); pointer.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2); },{passive:true});
     document.documentElement.addEventListener('pointerleave',()=>pointer.set(99,99));
-    const size=()=>{ const r=box.getBoundingClientRect(); if(!r.width||!r.height) return; camera.aspect=r.width/r.height; camera.updateProjectionMatrix(); renderer.setSize(r.width,r.height,false); };
+    const size=()=>{ const r=box.getBoundingClientRect(); if(!r.width||!r.height) return; camera.aspect=r.width/r.height; camera.updateProjectionMatrix(); renderer.setSize(r.width,r.height,false); const v=new THREE.Vector2(); renderer.getDrawingBufferSize(v); glassU.uRes.value.copy(v); };
     size(); new ResizeObserver(size).observe(box);
     let t=0, last=performance.now(), on=true, raf=0, intro=0;
     const frame=now=>{ raf=0; if(!on) return; const dt=Math.min(.05,(now-last)/1000); last=now; t+=dt*(reduced.matches?0:SPEED); intro=Math.min(1,intro+dt/1.8);
