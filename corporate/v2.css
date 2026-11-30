@@ -1423,7 +1423,7 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
 .drop .drop-stage{left:calc(50vw - var(--hw) * .458)}
 
 /* ---------- subpages in the homepage's new look: white light blocks, deep violet immersive blocks with white type ---------- */
-.ch{background:#fff!important;box-shadow:0 0 0 100vmax #fff!important}
+.ch{background:#fff!important;box-shadow:0 0 0 100vmax #fff!important;clip-path:inset(0 -100vmax)}
 .ch::before,.hw::before,.tm::before,.co::before{background:#fff!important}
 /* Pharma, cultivation: a deep violet band like the homepage's dark blocks, the photograph beside the text */
 .img-sec{position:relative;isolation:isolate;padding-top:clamp(72px,8vw,128px)!important;padding-bottom:clamp(72px,8vw,128px)!important;margin-top:var(--sec)}
