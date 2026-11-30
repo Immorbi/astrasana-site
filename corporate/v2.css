@@ -1513,5 +1513,13 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
   background:linear-gradient(180deg,rgba(222,146,122,0) 60%,rgba(222,146,122,.72) 73%,rgba(214,138,116,.8) 82%,rgba(222,146,122,.32) 91%,rgba(222,146,122,0) 96%);
   -webkit-mask:url(img/drop-vial-mask.png) center/100% 100% no-repeat;mask:url(img/drop-vial-mask.png) center/100% 100% no-repeat;will-change:transform,opacity}
 .no-motion .drop-refl{opacity:1}
-/* the giant line in a light corporate violet instead of black (white inside the signifier window) */
-.bl > .bl-stage > .bl-line{color:#BDAED5;color:color-mix(in srgb,var(--lav-3) 70%,#9A7BDB)}
+/* the giant line as liquid glass with a lilac undertone: a lilac body lit from above, a bright rim, a soft violet shadow
+   below, and a sheen that runs along the letters with the scroll (--sx is set by corporate/scenes.js); white inside the
+   signifier window */
+.bl > .bl-stage > .bl-line{color:#BDAED5;
+  background-image:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.9) 46%,rgba(255,255,255,0) 54%,rgba(255,255,255,0) 100%),
+    linear-gradient(180deg,rgba(255,255,255,.7) 0%,rgba(255,255,255,0) 18%),
+    linear-gradient(180deg,#E4D8FA 0%,#B99DEB 30%,#9472DA 58%,#B49AE8 80%,#DCCEF7 100%);
+  background-size:28% 100%,100% 100%,100% 100%;background-repeat:no-repeat;background-position:var(--sx,-30%) 0,0 0,0 0;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 .6px rgba(255,255,255,.95)) drop-shadow(0 -1.5px 0 rgba(255,255,255,.85)) drop-shadow(0 2px 1px rgba(110,70,190,.3)) drop-shadow(0 24px 36px rgba(110,70,190,.2))}

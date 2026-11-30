@@ -18,6 +18,8 @@
     function draw(){ var W=st.clientWidth, H=st.clientHeight, L=lines[0].scrollWidth;
       /* the line enters from the right and leaves to the left */
       var x=W-(W+L)*p.x; lines.forEach(function(l){ l.style.transform='translate3d('+x.toFixed(1)+'px,-50%,0)'; });
+      /* the sheen on the glass letters runs the other way, so it sweeps across the words as they pass */
+      lines[0].style.setProperty('--sx',(-20+140*(1-p.x)).toFixed(1)+'%');
       /* the signifier: first it slides in from the left edge, then it grows around the middle until it covers the screen */
       var S0=Math.min(H*.9,W*.62), S1=Math.hypot(W,H)*5.2, S, px, py=H*.5+AY*S0*AR-S0*AR*.5;
       if(p.c<.5){ var a=p.c/.5, e=a*a*(3-2*a); S=S0; px=-S0*(1-AX)+(S0*.62)*e; }
