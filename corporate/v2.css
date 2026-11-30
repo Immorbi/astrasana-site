@@ -1704,3 +1704,10 @@ html:not(.lg) .phx-card::before{-webkit-backdrop-filter:blur(16px) saturate(1.7)
 /* the headline set large on the white above the bottles (between the menu and the dropper caps), clear of them */
 .hero-conv .stage h1{top:calc(64px + (39vh - 64px) / 2 + 6px)!important;font-size:clamp(40px,min(7.4vw,12.5vh),150px)!important;line-height:.98!important}
 @media (max-width:760px){ .hero-conv .stage h1{top:calc(56px + (38svh - 56px) / 2)!important;font-size:clamp(30px,11vw,48px)!important} }
+/* the captions' side of the greenhouse video: a little blur and a deep dark-violet shade, fading out towards the middle */
+.gr .gr-read{z-index:3;background:linear-gradient(90deg,rgba(16,4,38,.78) 0%,rgba(16,4,38,.6) 28%,rgba(16,4,38,.28) 48%,rgba(16,4,38,0) 66%)!important;
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 34%,rgba(0,0,0,.6) 50%,transparent 68%);mask-image:linear-gradient(90deg,#000 0%,#000 34%,rgba(0,0,0,.6) 50%,transparent 68%)}
+.gr .gr-cap{z-index:4!important}
+@media (max-width:760px){ .gr .gr-read{background:linear-gradient(0deg,rgba(16,4,38,.8) 0%,rgba(16,4,38,.55) 30%,rgba(16,4,38,0) 62%)!important;
+  -webkit-mask-image:linear-gradient(0deg,#000 0%,#000 36%,transparent 66%);mask-image:linear-gradient(0deg,#000 0%,#000 36%,transparent 66%)} }

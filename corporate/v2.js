@@ -349,8 +349,8 @@
       .to(gc[1],{autoAlpha:1,y:0,filter:'blur(0px)',duration:.35,ease:'power1.out'},.65)
       /* the video and the bushes come in behind as the climb begins; the dark ground lightens on the way up */
       .fromTo(gv2,{autoAlpha:0},{autoAlpha:1,duration:.4,ease:'sine.inOut'},.9)
-      /* a light shade on the left only while the last caption is up, so the picture stays bright */
-      .fromTo(gr.querySelector('.gr-read'),{autoAlpha:0},{autoAlpha:.45,duration:.4,ease:'sine.inOut'},2.2)
+      /* a blurred deep-violet shade on the left under the captions on the video, so they read over the bright greenhouse */
+      .fromTo(gr.querySelector('.gr-read'),{autoAlpha:0},{autoAlpha:1,duration:.4,ease:'sine.inOut'},.6)
       .fromTo(gb,{autoAlpha:0},{autoAlpha:1,duration:.2,ease:'none'},.9)
       .fromTo(gbe,{e:0},{e:1,duration:.4,ease:'none',immediateRender:false,onUpdate:gbf},.8)
       .fromTo(gvt2,{t:0},{t:1,duration:2.0,ease:'sine.inOut',immediateRender:false,onUpdate:function(){ var d=gv2&&gv2.duration; if(d&&isFinite(d)){ gw2=Math.min(d-.05,gvt2.t*d); gg2(); } }},.95)
