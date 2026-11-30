@@ -45,12 +45,14 @@ if(stage){
         void main(){ vec3 n=normalize(vN), v=normalize(vV); float ndv=clamp(dot(n,v),0.0,1.0), edge=1.0-ndv;
           vec2 uv=gl_FragCoord.xy/uRes; float k=0.035+0.16*pow(edge,2.2); vec2 off=-n.xy*k;
           vec3 col=vec3(bg(uv+off*1.06).r,bg(uv+off).g,bg(uv+off*0.94).b);
-          col=col*mix(vec3(1.0),uTint,0.55)*1.2+uTint*0.07;
-          float fr=pow(edge,2.4); col+=vec3(0.9,0.86,1.0)*fr*0.75;
+          col=mix(col*1.15,uTint,0.18);
+          float fr=pow(edge,2.0); col=mix(col,vec3(0.42,0.26,0.74),fr*0.85);
           vec3 l=normalize(vec3(-0.45,0.65,0.62)); vec3 h=normalize(l+v); col+=vec3(1.0)*pow(max(dot(n,h),0.0),90.0)*0.9+vec3(1.0)*pow(max(dot(n,h),0.0),18.0)*0.12;
-          gl_FragColor=vec4(col,1.0);
+          /* see-through: a light lilac veil in the middle, the mid-violet rim denser */
+          float alpha=clamp(0.16+0.7*fr+0.5*pow(max(dot(n,h),0.0),40.0),0.0,0.92);
+          gl_FragColor=vec4(col,alpha);
           #include <colorspace_fragment>
-          }`,toneMapped:false}));
+          }`,toneMapped:false,transparent:true,depthWrite:false}));
     /* the seeds: a seed coat drawn in code, grey-brown with dark marbling and fine speckles, and the same picture as bumps */
     const seedTex=(()=>{ const W=512, H=256, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'), im=x.createImageData(W,H), d=im.data;
       const hsh=(i,j)=>{ const v=Math.sin(i*127.1+j*311.7)*43758.5453; return v-Math.floor(v); };
@@ -62,7 +64,7 @@ if(stage){
         d[k]=Math.round(255*Math.min(1,m*1.02+.06)); d[k+1]=Math.round(255*Math.min(1,m*.9+.05)); d[k+2]=Math.round(255*Math.min(1,m*.86+.07)); d[k+3]=255; }
       x.putImageData(im,0,0); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=4; return t; })();
     const seedMats=[0xf0e2cf,0xe4d8ec,0xdccbb4].map(color=>new THREE.MeshPhysicalMaterial({color,map:seedTex,bumpMap:seedTex,bumpScale:2.2,roughness:.55,metalness:0,clearcoat:.5,clearcoatRoughness:.35,sheen:.6,sheenColor:new THREE.Color(0xe6dcff),envMapIntensity:1.6}));
-    const seam=new THREE.MeshBasicMaterial({color:0xe6ddf6,transparent:true,opacity:.35});
+    const seam=new THREE.MeshBasicMaterial({color:0x6B45B8,transparent:true,opacity:.45,depthWrite:false});
     const capsuleGeo=new THREE.CapsuleGeometry(.23,.65,12,24), ringGeo=new THREE.TorusGeometry(.231,.009,8,48);
     /* a solid seed: an asymmetric tapered ellipsoid with a shallow crease along it */
     const seedGeo=(()=>{ const g=new THREE.SphereGeometry(1,48,32), p=g.attributes.position;
