@@ -1,0 +1,40 @@
+/* Ways from one block of the first page to the next.
+   1. Into the pharmacies: the pharmacy shows first through a small Astrasana mark on the white, which grows from a point
+      inside its stroke until the picture fills the screen (the "through the logo" way).
+   2. Out of a full-screen picture (the pharmacy, the greenhouse): as it leaves, the picture draws in to a card with round
+      corners, the way the next block takes over.
+   Without GSAP or with reduced motion nothing of this runs. */
+(function(){
+  var M=window.Motion; if(!M||M.reduce||!M.gsap||!M.ScrollTrigger) return;
+  var ST=M.ScrollTrigger;
+  var MASK="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0.3 60.1 53.6'%3E%3Cpath fill='%23000' d='M24.6246547049,2.1654466524v-.0102515271l16.3843455194,50.4340472776c.2497806841.7688711653.9662579015,1.2894485424,1.7746843107,1.2894485424h17.3125688052L43.1202615712,1.6452826763c-.2498490198-.7687601428-.9662715382-1.2892305486-1.7746134769-1.2892305486h-17.3040489905l-.0027007632.0026443825c-6.2525772078.0734692772-13.1423197992,3.2953572995-17.7525169439,8.2942581783C2.9375492265,12.2845581466-.8431285209,18.616584689.1662197467,28.153922023c1.7248194265,16.2948022491,14.9531765135,25.7247689223,36.4587445338,25.7247689223l-4.698554306-14.6432103724c-.2223658052-.6930108824-1.0902448008-.9207560476-1.6142431129-.4156457594-4.6424278077,4.4750870252-15.5774840556,9.5284805268-21.8686933143,3.7097181651-3.6747453012-3.8165580921-5.9181211377-8.7095265246-6.5370570835-14.5601584425-.941004754-8.8863653662,2.5620274691-14.7639075427,5.666531578-18.1306798853,4.4320768621-4.8071118935,11.1297412028-7.7979949109,17.0517066631-7.6732679984Z'/%3E%3C/svg%3E\")";
+  /* ---- 1. the pharmacy through the mark ---- */
+  var phx=document.querySelector('.phx'), ps=phx&&phx.querySelector('.phx-stage');
+  if(ps){ var AR=53.6/60.1, AX=.727, AY=.616;
+    phx.classList.add('phx-rev');
+    var set=function(q){ var W=ps.clientWidth, H=ps.clientHeight;
+      if(q>=1){ ps.style.webkitMaskImage=ps.style.maskImage='none'; phx.classList.remove('phx-rev'); return; }
+      phx.classList.add('phx-rev');
+      var S0=Math.min(H*.42/AR,W*.42), S1=Math.hypot(W,H)*6, e=q*q, S=S0*Math.exp(Math.log(S1/S0)*e*e),
+          m=Math.min(1,q*1.6), mm=m*m*(3-2*m),
+          x=(W-S)/2+((W/2-AX*S)-(W-S)/2)*mm, y=(H-S*AR)/2+((H/2-AY*S*AR)-(H-S*AR)/2)*mm;
+      ps.style.webkitMaskImage=ps.style.maskImage=MASK;
+      ps.style.webkitMaskSize=ps.style.maskSize=S.toFixed(1)+'px '+(S*AR).toFixed(1)+'px';
+      ps.style.webkitMaskPosition=ps.style.maskPosition=x.toFixed(1)+'px '+y.toFixed(1)+'px'; };
+    set(0);
+    ST.create({trigger:phx,start:'top 85%',end:function(){ return '+='+Math.round(innerHeight*1.25); },scrub:true,invalidateOnRefresh:true,
+      onUpdate:function(s){ set(s.progress); }, onRefresh:function(s){ set(s.progress); }});
+  }
+  /* ---- 2. a full-screen picture draws in to a card as it leaves ---- */
+  function card(out,next,bg){ if(!out||!next) return; var sp=out.parentNode&&out.parentNode.classList.contains('pin-spacer')?out.parentNode:null;
+    if(sp&&bg) sp.style.background=bg;
+    ST.create({trigger:next,start:'top bottom',end:'top 15%',scrub:true,invalidateOnRefresh:true,onUpdate:function(s){ var k=s.progress, e=1-Math.pow(1-k,2);
+      out.style.clipPath=k>0?'inset(0 '+(e*4).toFixed(2)+'vw '+(e*10).toFixed(2)+'vh '+(e*4).toFixed(2)+'vw round '+(e*40).toFixed(1)+'px)':'';
+      out.style.filter=k>0?'brightness('+(1-.25*e).toFixed(3)+')':''; }});
+  }
+  /* wait for the page's own pins, so the trigger positions count them */
+  function go(){ card(phx,document.querySelector('.bl'),'#fff');
+    card(document.querySelector('.gr'),document.querySelector('#about'),'#0B0218');
+    ST.refresh(); }
+  if(document.readyState==='complete') setTimeout(go,60); else addEventListener('load',function(){ setTimeout(go,60); });
+})();

@@ -1736,3 +1736,15 @@ html:not(.lg) .phx-card::before{-webkit-backdrop-filter:blur(16px) saturate(1.7)
 .hvial{position:absolute;display:block;will-change:transform;filter:drop-shadow(0 26px 30px rgba(67,18,145,.16))}
 .hvial-w:nth-child(3){filter:blur(1.5px) drop-shadow(0 18px 22px rgba(67,18,145,.12))}
 @media (max-width:760px){ .hvial-w{display:none} }
+/* the pharmacy first shows through the Astrasana mark on the white (corporate/transitions.js) */
+.phx.phx-rev{background:#fff!important}
+.phx.phx-rev .phx-stage{-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+/* the greenhouse leaves into the deep violet of the next block, without a white gap */
+#about.x3d-sec{margin-top:0}
+/* the cursor that names the block (corporate/cursor.js) */
+.ccur{position:fixed;left:0;top:0;z-index:9998;pointer-events:none;width:0;height:0}
+.ccur span{position:absolute;left:0;top:0;display:grid;place-items:center;width:116px;height:116px;margin:-58px 0 0 -58px;border-radius:50%;
+  background:#CBB9EE;color:#2A1650;font:600 15px/1.1 var(--display,inherit);letter-spacing:-.01em;text-align:center;white-space:nowrap;
+  transform:scale(0);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s ease;box-shadow:0 14px 34px -14px rgba(67,18,145,.45)}
+.ccur.on span{transform:scale(1);opacity:1}
+html.ccur-on .hero,html.ccur-on .phx,html.ccur-on .bl,html.ccur-on .gr,html.ccur-on #about,html.ccur-on #partners,html.ccur-on #news{cursor:none}
