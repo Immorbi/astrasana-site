@@ -341,20 +341,20 @@
        are on screen, then the scroll rises along it to the tip while the greenhouse video behind runs from the pots up to
        the tips; at the end the plant and the bushes give way to the video's opening picture of the greenhouse */
     var gsH=function(){ return gs.offsetHeight; };
-    gt.fromTo(gs,{y:function(){ return -gsH(); },autoAlpha:1},{y:function(){ return -(gsH()-innerHeight); },autoAlpha:1,duration:.8,ease:'sine.out'},0)
+    gt.fromTo(gs,{y:function(){ return -gsH(); },autoAlpha:1},{y:function(){ return -(gsH()-innerHeight); },autoAlpha:1,duration:.55,ease:'sine.out'},0)
       .to(gc[0],{autoAlpha:0,y:-14,filter:'blur(8px)',duration:.3,ease:'power1.inOut'},.45)
       .to(gc[1],{autoAlpha:1,y:0,filter:'blur(0px)',duration:.35,ease:'power1.out'},.65)
       /* the video and the bushes come in behind as the climb begins; the dark ground lightens on the way up */
       .fromTo([gv2,gr.querySelector('.gr-read')],{autoAlpha:0},{autoAlpha:1,duration:.4,ease:'sine.inOut'},.9)
       .fromTo(gb,{autoAlpha:0},{autoAlpha:1,duration:.2,ease:'none'},.9)
-      .fromTo(gbe,{e:0},{e:1,duration:.8,ease:'none',immediateRender:false,onUpdate:gbf},.9)
+      .fromTo(gbe,{e:0},{e:1,duration:.45,ease:'none',immediateRender:false,onUpdate:gbf},.85)
       .fromTo(gvt2,{t:0},{t:1,duration:2.0,ease:'sine.inOut',immediateRender:false,onUpdate:function(){ var d=gv2&&gv2.duration; if(d&&isFinite(d)){ gw2=Math.min(d-.05,gvt2.t*d); gg2(); } }},.95)
-      .to(gs,{y:0,duration:1.75,ease:'sine.inOut'},1.0)
-      .fromTo(gbk,{k:1},{k:0,duration:1.8,ease:'sine.inOut',immediateRender:false,onUpdate:gbf},.95)
+      .to(gs,{y:0,duration:1.05,ease:'sine.inOut'},.95)
+      .fromTo(gbk,{k:1},{k:0,duration:1.1,ease:'sine.inOut',immediateRender:false,onUpdate:gbf},.9)
       .to(gc[1],{autoAlpha:0,y:-14,filter:'blur(8px)',duration:.35,ease:'power1.inOut'},1.75)
       .to(gc[2],{autoAlpha:1,y:0,filter:'blur(0px)',duration:.4,ease:'power1.out'},2.25)
       /* the last stretch: the plant and the bushes step aside and leave the greenhouse picture */
-      .to([gs,gb],{autoAlpha:0,duration:.45,ease:'sine.inOut'},2.75)
+      .to([gs,gb],{autoAlpha:0,duration:.45,ease:'sine.inOut'},2.15)
       .to({},{duration:.5});
     /* the root glow follows the timeline's own clock (a tween at the very end was not rendered reliably while scrubbing) */
     gt.eventCallback('onUpdate',function(){ var t=gt.time(); var dk=t<2.95; if(dk!==gr.classList.contains('hd-dark')){ gr.classList.toggle('hd-dark',dk); if(window.__hdTone) window.__hdTone(); } var e=function(x){ x=Math.max(0,Math.min(1,x)); return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2; }; var gfd=gr.querySelector('.gr-fade'); if(gfd) gfd.style.opacity=(e(t/.6)*(1-e((t-1.1)/1.2))).toFixed(3);
