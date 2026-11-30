@@ -183,7 +183,7 @@
   /* the header is dark exactly while a dark band is under it */
   /* the hero video is light: over the hero the header turns dark only once the dark map panel has opened over it */
   var darkEls=$('.ct,.cu,.ph-sec,.img-sec,.x3d-dark,.pa-stage'), hst=document.querySelector('.hero .stage'), hrv=document.querySelector('.hero .reveal');
-  function hdTone(){ var on=darkEls.some(function(e){ /* the pharmacies block is dark only once it became the full-screen map (made further down) */ if(e.classList.contains('ph-sec')&&(!e.classList.contains('ph-zoom')||(e.classList.contains('with-drop')&&!e.classList.contains('win-open')))) return false; var r=e.getBoundingClientRect(); if(!(r.top<=64&&r.bottom>64)) return false; /* the glass ground lightens downwards: dark only over its upper part */ if(e.classList.contains('pa-stage')&&(64-r.top)/r.height>.55) return false;
+  function hdTone(){ var on=darkEls.some(function(e){ /* the pharmacies block is dark only once it became the full-screen map (made further down) */ if(e.classList.contains('ph-sec')&&(!e.classList.contains('ph-zoom')||(e.classList.contains('with-win')&&!e.classList.contains('win-open')))) return false; var r=e.getBoundingClientRect(); if(!(r.top<=64&&r.bottom>64)) return false; /* the glass ground lightens downwards: dark only over its upper part */ if(e.classList.contains('pa-stage')&&(64-r.top)/r.height>.55) return false;
       /* the pinned About Us band counts only while the Pharmacies block has not yet slid over the header */
       if(e.classList.contains('x3d-sec')){ var ps=document.querySelector('.ph-sec'); if(ps&&ps.getBoundingClientRect().top<=72) return false; } return true; });
     if(!on){ var gd=document.querySelector('.gr.hd-dark'); if(gd){ var gq=gd.getBoundingClientRect(); on=gq.top<=64&&gq.bottom>64; } }
@@ -436,10 +436,15 @@
          from Kloten and the partner pharmacies light up, nearest first; then the title rises word by word, the line and the link */
   var phs=document.querySelector('.ph-sec'), phm=phs&&phs.querySelector('.phmap');
   if(phs&&phm&&innerWidth>980){ own(phs); $('.up',phs).forEach(own); phs.classList.add('ph-zoom');
-    /* the vial scene becomes the first layer of this pinned block: the vial comes down into the hand, then the Astrasana
-       signifier rises from below as a window onto the map behind it and grows until the map fills the screen */
-    var drp=document.querySelector('.drop'), win=null;
-    if(drp){ phs.classList.add('with-drop'); phs.insertBefore(drp,phs.firstChild); drp.classList.add('in-ph');
+    /* the block lies over the end of the hero (pulled up by one screen, shown only once it is pinned) and starts with the
+       hero's last frame; then the Astrasana signifier rises from below as a window onto the map behind it and grows until
+       the map fills the screen, as the first screen once did */
+    var hv0=document.querySelector('.hero .stage .hv'), win=null, und=null;
+    if(hv0){ phs.classList.add('with-win');
+      und=document.createElement('div'); und.className='ph-under'; und.setAttribute('aria-hidden','true');
+      var uim=document.createElement('img'); uim.src='corporate/img/hero-vial-2-last.webp'; uim.alt=''; und.appendChild(uim); phs.insertBefore(und,phs.firstChild);
+      var uSync=function(){ var cs=getComputedStyle(hv0); uim.style.objectPosition=cs.objectPosition; uim.style.mixBlendMode=cs.mixBlendMode; };
+      uSync(); addEventListener('resize',uSync);
       win=document.createElement('div'); win.className='ph-win'; var phBox=phm.closest('.ph'); phs.insertBefore(win,phBox); win.appendChild(phBox); }
     /* a soft radial light under the country instead of an outline around it */
     (function(){ var NS='http://www.w3.org/2000/svg', df=phm.querySelector('defs')||phm.insertBefore(document.createElementNS(NS,'defs'),phm.firstChild);
@@ -465,11 +470,9 @@
     phm.setAttribute('preserveAspectRatio','xMidYMid meet'); phView(); phGrow(); ST.addEventListener('refresh',phView);
     var phT=phs.querySelector(':scope > h2'); phT.innerHTML=phT.innerHTML.split(/([ \t\n\r]+)/).map(function(t){ return !t||/^[ \t\n\r]+$/.test(t)?t:'<span class="fw">'+t+'</span>'; }).join(''); /* words joined by a no-break space stay one piece, so a short word never ends a line and no line starts with a space */
     var phw=$('.fw',phT), phL=[phs.querySelector(':scope > .lede'),phs.querySelector(':scope > .tlink')].filter(Boolean), phP=[phq,phm.querySelector('.lbl')].filter(Boolean);
-    var O=win?1.5:0;
-    var pht=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:phs,start:'top top',end:win?'+=440%':'+=260%',pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}});
+    var O=win?.85:0;
+    var pht=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:phs,start:'top top',end:win?'+=340%':'+=260%',pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true,onToggle:function(self){ if(win) phs.classList.toggle('live',self.isActive||self.progress>=1); }}});
     if(win){
-      var vial=drp.querySelector('.drop-vial'), shd=drp.querySelector('.drop-shadow'), dtx=drp.querySelector('.drop-txt'), dst=drp.querySelector('.drop-stage');
-      var vHi=function(){ return -Math.min(innerHeight*.42,Math.max(0,dst.offsetTop+vial.offsetTop-84)); };
       /* the window: size S, and the point (AX,AY) of the signifier placed at screen point P (as the hero once had it) */
       var AR=53.6/60.1, AX=.727, AY=.616, wm={a:0,b:0};
       var wPlace=function(){ var W=phs.clientWidth, H=phs.clientHeight, S0=Math.min(W*.4,H*.56,600), S1=Math.hypot(W,H)*5.2, S, px=W/2, py;
@@ -478,11 +481,8 @@
         win.style.setProperty('--rs',S.toFixed(1)+'px'); win.style.setProperty('--rx',(px-AX*S).toFixed(1)+'px'); win.style.setProperty('--ry',(py-AY*S*AR).toFixed(1)+'px');
         win.classList.toggle('on',wm.a>0||wm.b>0); win.classList.toggle('open',wm.b>=.999); phs.classList.toggle('win-open',wm.b>=.999); if(window.__hdTone) window.__hdTone(); };
       wPlace(); addEventListener('resize',wPlace);
-      if(dtx) pht.fromTo(dtx,{autoAlpha:0,y:30},{autoAlpha:1,y:0,duration:.2,ease:'power2.out'},0);
-      pht.fromTo(vial,{y:vHi},{y:0,duration:.75,ease:'sine.inOut',immediateRender:true},0)
-        .fromTo(shd,{scale:.3,opacity:0},{scale:1,opacity:.9,duration:.75,ease:'sine.in'},0)
-        .to(wm,{a:1,duration:.3,ease:'power2.out',onUpdate:wPlace},.85)
-        .to(wm,{b:1,duration:.35,ease:'power2.in',onUpdate:wPlace},1.15); }
+      pht.to(wm,{a:1,duration:.3,ease:'power2.out',onUpdate:wPlace},.05)
+        .to(wm,{b:1,duration:.4,ease:'power2.in',onUpdate:wPlace},.35); }
     pht.fromTo(phP,{autoAlpha:0,scale:.6,transformOrigin:'50% 100%'},{autoAlpha:1,scale:1,duration:.25,ease:'back.out(2)'},O)
       .to(ph,{t:1,duration:1.4,ease:'sine.inOut',onUpdate:phView},O+.15)
       .to(ph,{d:1,duration:1.4,ease:'sine.in',onUpdate:phGrow},O+.3)
