@@ -182,8 +182,8 @@
   var hd=document.getElementById('hd');
   /* the header is dark exactly while a dark band is under it */
   /* the hero video is light: over the hero the header turns dark only once the dark map panel has opened over it */
-  var darkEls=$('.ct,.cu,.ph-sec.ph-zoom,.img-sec,.x3d-dark'), hst=document.querySelector('.hero .stage'), hrv=document.querySelector('.hero .reveal');
-  function hdTone(){ var on=darkEls.some(function(e){ var r=e.getBoundingClientRect(); if(!(r.top<=64&&r.bottom>64)) return false;
+  var darkEls=$('.ct,.cu,.ph-sec,.img-sec,.x3d-dark'), hst=document.querySelector('.hero .stage'), hrv=document.querySelector('.hero .reveal');
+  function hdTone(){ var on=darkEls.some(function(e){ /* the pharmacies block is dark only once it became the full-screen map (made further down) */ if(e.classList.contains('ph-sec')&&!e.classList.contains('ph-zoom')) return false; var r=e.getBoundingClientRect(); if(!(r.top<=64&&r.bottom>64)) return false;
       /* the pinned About Us band counts only while the Pharmacies block has not yet slid over the header */
       if(e.classList.contains('x3d-sec')){ var ps=document.querySelector('.ph-sec'); if(ps&&ps.getBoundingClientRect().top<=72) return false; } return true; });
     if(!on){ var gd=document.querySelector('.gr.hd-dark'); if(gd){ var gq=gd.getBoundingClientRect(); on=gq.top<=64&&gq.bottom>64; } }
@@ -436,20 +436,30 @@
          from Kloten and the partner pharmacies light up, nearest first; then the title rises word by word, the line and the link */
   var phs=document.querySelector('.ph-sec'), phm=phs&&phs.querySelector('.phmap');
   if(phs&&phm&&innerWidth>980){ own(phs); $('.up',phs).forEach(own); phs.classList.add('ph-zoom');
+    /* a soft radial light under the country instead of an outline around it */
+    (function(){ var NS='http://www.w3.org/2000/svg', df=phm.querySelector('defs')||phm.insertBefore(document.createElementNS(NS,'defs'),phm.firstChild);
+      var rg=document.createElementNS(NS,'radialGradient'); rg.id='ph-glow';
+      [['0','#C9B2F2','.8'],['.5','#9A6FE0','.38'],['1','#6A3CC0','0']].forEach(function(a){ var st=document.createElementNS(NS,'stop'); st.setAttribute('offset',a[0]); st.setAttribute('stop-color',a[1]); st.setAttribute('stop-opacity',a[2]); rg.appendChild(st); });
+      df.appendChild(rg); var el=document.createElementNS(NS,'ellipse'); el.setAttribute('class','ph-glow'); el.setAttribute('cx','357'); el.setAttribute('cy','236'); el.setAttribute('rx','560'); el.setAttribute('ry','400'); el.setAttribute('fill','url(#ph-glow)');
+      phm.insertBefore(el,df.nextSibling); })();
     var phNS='http://www.w3.org/2000/svg', phq=phm.querySelector('.pin.hq'), phh=/translate\(([\d.]+)[ ,]+([\d.]+)/.exec(phq.getAttribute('transform')), KX=+phh[1], KY=+phh[2];
     var phd=$('.d',phm).map(function(c){ var x=+c.getAttribute('cx'), y=+c.getAttribute('cy'); return {el:c,x:x,y:y,r:Math.hypot(x-KX,y-KY)}; }).sort(function(a,b){ return a.r-b.r; });
     var phR=document.createElementNS(phNS,'g'); phR.setAttribute('class','rts'); phm.insertBefore(phR,phd[0].el);
     phd.forEach(function(d){ var l=document.createElementNS(phNS,'path'), mx=(KX+d.x)/2, my=(KY+d.y)/2-d.r*.18;
-      l.setAttribute('d','M'+KX+' '+KY+'Q'+mx.toFixed(1)+' '+my.toFixed(1)+' '+d.x+' '+d.y); phR.appendChild(l); d.l=l; d.L=l.getTotalLength(); l.style.strokeDasharray=d.L; l.style.strokeDashoffset=d.L; });
+      l.setAttribute('d','M'+KX+' '+KY+'Q'+mx.toFixed(1)+' '+my.toFixed(1)+' '+d.x+' '+d.y); phR.appendChild(l); d.l=l; d.L=l.getTotalLength(); l.style.strokeDasharray=d.L; l.style.strokeDashoffset=d.L;
+      /* a lilac ripple around each pharmacy, started once the dot has lit up */
+      var rp=document.createElementNS(phNS,'circle'); rp.setAttribute('class','dr'); rp.setAttribute('cx',d.x); rp.setAttribute('cy',d.y); rp.setAttribute('r',d.el.getAttribute('r')||4);
+      rp.style.animationDelay=(-Math.random()*2.4).toFixed(2)+'s'; d.el.parentNode.insertBefore(rp,d.el); d.rp=rp; });
     var phMax=phd[phd.length-1].r, phV1={x:-8,y:-8,w:731,h:474}, ph={t:0,d:0};
     function phView(){ var W=phs.clientWidth, H=phs.clientHeight, ar=W/H, t=ph.t;
-      /* end: the whole country in the left two thirds, beside the text */
-      var ew=731/0.62, eh=ew/ar; if(eh<474/0.8){ eh=474/0.8; ew=eh*ar; } var ex=-8-ew*.04, ey=-8-(eh-474)/2;
+      /* end: the whole country on the left, ending a clear gap before the title (measured, so it never runs under it) */
+      var tx=phs.querySelector('h2'), av=tx?Math.min(.66,(tx.offsetLeft-48)/W):.66, s0=.03;
+      var ew=731/Math.max(.3,av-s0), eh=ew/ar; if(eh<474/0.8){ eh=474/0.8; ew=eh*ar; } var ex=-8-ew*s0, ey=-8-(eh-474)/2;
       var sw=520, sh=sw/ar, sx=KX-sw/2, sy=KY-sh/2;
       var w=Math.exp(Math.log(sw)+(Math.log(ew)-Math.log(sw))*t), k=(w-sw)/(ew-sw||1);
       phm.setAttribute('viewBox',(sx+(ex-sx)*k).toFixed(2)+' '+(sy+(ey-sy)*k).toFixed(2)+' '+w.toFixed(2)+' '+(w/ar).toFixed(2)); }
     function phGrow(){ var r=ph.d*phMax*1.02; phd.forEach(function(d){ var q=Math.max(0,Math.min(1,(r-d.r)/40)), e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;
-      d.l.style.strokeDashoffset=(d.L*(1-Math.min(1,r/(d.r||1)))).toFixed(1); d.el.style.opacity=e.toFixed(3); d.el.style.transform='scale('+(.4+.6*e).toFixed(3)+')'; }); }
+      d.l.style.strokeDashoffset=(d.L*(1-Math.min(1,r/(d.r||1)))).toFixed(1); d.el.style.opacity=e.toFixed(3); d.el.style.transform='scale('+(.4+.6*e).toFixed(3)+')'; d.rp.classList.toggle('on',e>.95); }); }
     phm.setAttribute('preserveAspectRatio','xMidYMid meet'); phView(); phGrow(); ST.addEventListener('refresh',phView);
     var phT=phs.querySelector('h2'); phT.innerHTML=phT.innerHTML.split(/([ \t\n\r]+)/).map(function(t){ return !t||/^[ \t\n\r]+$/.test(t)?t:'<span class="fw">'+t+'</span>'; }).join(''); /* words joined by a no-break space stay one piece, so a short word never ends a line and no line starts with a space */
     var phw=$('.fw',phT), phL=[phs.querySelector('.lede'),phs.querySelector('.tlink')].filter(Boolean), phP=[phq,phm.querySelector('.lbl')].filter(Boolean);

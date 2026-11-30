@@ -1335,7 +1335,8 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
 /* the aerial photograph inside the Swiss outline of the pharmacies map, with the outline drawn again over it */
 .phmap .ch-aer{pointer-events:none}
 .phmap .cn-o{fill:none!important;stroke:#431291;stroke-opacity:.55;stroke-width:1;vector-effect:non-scaling-stroke}
-.ph-sec.ph-zoom .phmap .cn-o{stroke:#fff;stroke-opacity:.9;stroke-width:1.2}
+.ph-sec.ph-zoom .phmap .cn-o{stroke:none}
+.ph-sec.ph-zoom .phmap .cn{stroke:none!important}
 /* pharmacies page: the text after the map story starts at the top of its own band */
 .ph-more{padding-top:clamp(56px,7vw,112px)}
 .ph-more .body,.ph-more .pat{grid-row:auto}
@@ -1434,5 +1435,24 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
 .ph-more .body p.small{font-size:var(--t-l);line-height:1.5;color:var(--ink)}
 @media (max-width:980px){.ph-more .body{grid-column:1/13!important}}
 
-/* the arm in the hand picture stops at the picture's edge: let it fade out instead of ending in a straight cut */
-.drop-hand{-webkit-mask-image:linear-gradient(90deg,#000 72%,rgba(0,0,0,0) 97%);mask-image:linear-gradient(90deg,#000 72%,rgba(0,0,0,0) 97%)}
+/* the vial scene with its text on the left: the hand sits right of the middle and is wide enough that the arm runs off
+   the right edge of the screen (the picture's own edge is never seen) */
+.drop{--hw:clamp(620px,84vw,2200px);--vh:calc(var(--hw)*.25);--vw:calc(var(--hw)*.25*.362)}
+.drop .drop-stage{bottom:9vh}
+.drop .drop-stage{left:calc(63vw - var(--hw) * .458)}
+.drop .drop-txt{top:calc(80px + 11vh);max-width:min(36rem,calc(50vw - var(--pad)))}
+.drop .drop-txt h2{font-size:clamp(28px,3vw,54px);line-height:1.06}
+@media (max-width:760px){
+  .drop{--hw:150vw;--vh:calc(var(--hw)*.3);--vw:calc(var(--hw)*.3*.362)}
+  .drop .drop-stage{left:calc(50vw - var(--hw) * .458);bottom:12vh}
+  .drop .drop-txt{top:calc(72px + 3vh);max-width:calc(100vw - 2 * var(--pad))}
+}
+
+/* pharmacies on the dark map: bright lilac points with a soft glow, each sending out a slow ripple once it has lit up */
+@media (min-width:981px){
+  .ph-sec.ph-zoom .phmap .d{fill:#D2B0FF!important;stroke:#F4EAFF!important;stroke-width:1!important;filter:drop-shadow(0 0 3px rgba(190,140,255,.95)) drop-shadow(0 0 9px rgba(160,100,255,.6))}
+  .ph-sec.ph-zoom .phmap .dr{fill:none;stroke:#C69BFF;stroke-width:1.4;vector-effect:non-scaling-stroke;opacity:0;transform-box:fill-box;transform-origin:center;pointer-events:none}
+  .ph-sec.ph-zoom .phmap .dr.on{animation:ph-ripple 2.4s cubic-bezier(.2,.6,.3,1) infinite}
+  @keyframes ph-ripple{0%{transform:scale(1);opacity:.9}100%{transform:scale(4.2);opacity:0}}
+}
+@media (prefers-reduced-motion:reduce){ .ph-sec.ph-zoom .phmap .dr.on{animation:none} }
