@@ -1673,3 +1673,10 @@ html:not(.lg) .phx-card::before{-webkit-backdrop-filter:blur(16px) saturate(1.7)
 .phx-r{will-change:opacity,transform}
 @media (max-width:760px){ .phx-t{font-size:clamp(26px,7.4vw,36px)} .phx-card{top:calc(56px + 3vh)} }
 .phx-card{width:min(31rem,calc(100vw - 2 * var(--pad)))}
+/* white on violet: the pane is a frosted deep-violet glass (the brand violet, a little see-through), the text is white */
+.phx-card::before{background:linear-gradient(160deg,rgba(90,34,179,.9) 0%,rgba(67,18,145,.88) 60%,rgba(52,14,116,.9) 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(203,185,238,.28),0 24px 50px -20px rgba(42,12,96,.55)!important}
+.phx-t{color:#fff}
+.phx-pts{color:rgba(255,255,255,.86)} .phx-pts li::before{background:#CBB9EE}
+.phx-more{color:#fff}
+.phx-card::before{bottom:auto!important;height:var(--ph,100%)}

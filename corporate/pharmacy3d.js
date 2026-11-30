@@ -11,8 +11,14 @@
   var KP=[[0,3.3,11.5],[.34,1.62,3.7],[.15,1.6,1.1],[.7,1.6,.5]], KT=[[0,1.2,-.6],[.25,1.42,-3],[-.7,1.5,-3.3],[3.5,1.05,-1.7]], HF=[48.5,78.6,78.6,78.6];
   var p={t:0}, draw=null;
   /* the text comes up with the scroll, one piece after another (each at its own point of the walk), and stays */
-  function showCaps(t){ rv.forEach(function(el){ var a=Math.max(0,Math.min(1,(t-(+el.getAttribute('data-at')||0))/.06)), e=a*a*(3-2*a);
-    el.style.opacity=e.toFixed(3); el.style.transform='translate3d(0,'+((1-e)*18).toFixed(1)+'px,0)'; el.style.filter=e<1?'blur('+((1-e)*6).toFixed(1)+'px)':''; }); }
+  /* the glass pane grows down with the text, so it never stands half empty */
+  var card=box.querySelector('.phx-card');
+  function showCaps(t){ var bottom=0;
+    rv.forEach(function(el){ var a=Math.max(0,Math.min(1,(t-(+el.getAttribute('data-at')||0))/.06)), e=a*a*(3-2*a);
+      el.style.opacity=e.toFixed(3); el.style.transform='translate3d(0,'+((1-e)*18).toFixed(1)+'px,0)'; el.style.filter=e<1?'blur('+((1-e)*6).toFixed(1)+'px)':'';
+      if(e>0&&card){ var r=el.getBoundingClientRect(), c=card.getBoundingClientRect(), prev=bottom; bottom=Math.max(bottom,r.bottom-c.top-(1-e)*18);
+        if(e<1) bottom=prev+(bottom-prev)*e; } });
+    if(card){ var pad=parseFloat(getComputedStyle(card).paddingBottom)||28; card.style.setProperty('--ph',Math.min(card.offsetHeight,bottom+pad).toFixed(1)+'px'); } }
   if(ok){
     showCaps(0);
     /* drawn from the tween itself, so the camera keeps moving while the scrub eases out after the scroll stops */
