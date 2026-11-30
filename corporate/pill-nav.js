@@ -25,7 +25,8 @@
   var page=nav.querySelector('a[aria-current="page"]');
   /* on the home page the dot follows the block on screen: the links to #about, #partners, #news (and Pharmacies) */
   var spy=links.map(function(a){ var h=a.getAttribute('href')||''; var id=h.charAt(0)==='#'?h.slice(1):(/pharmacies\.html$/.test(h)?'pharmacies':''); var s=id&&document.getElementById(id); return s?{a:a,s:s}:null; }).filter(Boolean);
-  function spyUpdate(){ if(page){ place(page); return; } var best=null, y=innerHeight*.45;
+  /* only the current page is marked; on the home page no dot follows the blocks */
+  function spyUpdate(){ if(page){ place(page); return; } place(null); return; var best=null, y=innerHeight*.45;
     spy.forEach(function(o){ var r=o.s.getBoundingClientRect(); if(r.top<=y&&r.bottom>y) best=o.a; });
     if(best!==cur) place(best); }
   addEventListener('scroll',spyUpdate,{passive:true}); addEventListener('resize',function(){ place(cur); spyUpdate(); });
