@@ -1804,3 +1804,9 @@ html.ccur-on .hero,html.ccur-on .phx,html.ccur-on .bl,html.ccur-on .gr,html.ccur
    core over dark blocks */
 .hd .lgx{--lgx-tint:rgba(255,255,255,.66)}
 .hd.dark .lgx,.hd.tint .lgx{--lgx-tint:rgba(26,6,58,.52)}
+/* first screen: the violet drops (gather in a ring, merge, scatter) glow over the waves below the headline; the clip is
+   on black, laid over in "screen" so only the drops show */
+.hero-glow .hgoop{position:absolute;z-index:1;left:50%;bottom:-4vh;width:min(86vw,calc(62vh * 1.6));height:auto;transform:translateX(-50%);
+  mix-blend-mode:screen;pointer-events:none;opacity:.95}
+@media (max-width:760px){ .hero-glow .hgoop{width:140vw;bottom:9vh} }
+@media (prefers-reduced-motion:reduce){ .hero-glow .hgoop{display:none} }
