@@ -9,7 +9,7 @@
   var M=window.Motion, ok=M&&!M.reduce&&M.gsap&&M.ScrollTrigger;
   /* the camera path (glTF axes: y up, the open front of the shop towards +z), the points it looks at, horizontal field of view */
   var KP=[[0,3.3,11.5],[.34,1.62,3.7],[.15,1.6,1.1],[.7,1.6,.5]], KT=[[0,1.2,-.6],[.25,1.42,-3],[-.7,1.5,-3.3],[3.5,1.05,-1.7]], HF=[48.5,78.6,78.6,78.6];
-  var CAP=[[-.1,.27],[.36,.64],[.74,1.1]];
+  var CAP=[[-.1,.34],[.28,.7],[.64,1.1]];
   var p={t:0}, draw=null;
   function showCaps(t){ caps.forEach(function(c,i){ var r=CAP[i]; var a=Math.max(0,Math.min(1,(t-r[0])/.07))*Math.max(0,Math.min(1,(r[1]-t)/.07));
     c.style.opacity=a.toFixed(3); c.style.transform='translate3d(0,'+((1-a)*16).toFixed(1)+'px,0)'; c.style.visibility=a>0?'visible':'hidden'; }); }
