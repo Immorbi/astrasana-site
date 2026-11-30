@@ -1,4 +1,4 @@
-/* Inside a partner pharmacy, in 3D: the client's Blender model with its lighting baked in Blender (Cycles: every surface's colour
+/* Inside a partner pharmacy: either a video played by the scroll (when the block holds .phx-v) or, in 3D, the client's Blender model with its lighting baked in Blender (Cycles: every surface's colour
    with the scene's own lights, shadows and bounced light, stored in one texture), so the browser draws it like the render. The block is pinned and the scroll moves the camera along one path: the whole shop, up to the
    counter, then a turn to the consultation corner; the block's title, its three points and the link come up along the way.
    three.js and the model load only when the block comes near the screen; a frame is drawn only when the camera moves. */
@@ -10,6 +10,12 @@
   /* the camera path (glTF axes: y up, the open front of the shop towards +z), the points it looks at, horizontal field of view */
   var KP=[[0,3.3,11.5],[.34,1.62,3.7],[.15,1.6,1.1],[.7,1.6,.5]], KT=[[0,1.2,-.6],[.25,1.42,-3],[-.7,1.5,-3.3],[3.5,1.05,-1.7]], HF=[48.5,78.6,78.6,78.6];
   var p={t:0}, q={t:0}, draw=null;
+  /* video mode: when the block holds a video (.phx-v), the scroll plays it frame by frame instead of the 3D walk */
+  var VID=box.querySelector('.phx-v');
+  if(VID){ VID.pause(); var vw=0, vbusy=false;
+    var vseek=function(){ var d=VID.duration; if(!d||!isFinite(d)||vbusy) return; var t=Math.min(d-.04,vw*d); if(Math.abs(VID.currentTime-t)<.015) return; vbusy=true; VID.currentTime=t; };
+    VID.addEventListener('seeked',function(){ vbusy=false; vseek(); }); VID.addEventListener('loadedmetadata',vseek);
+    draw=function(){ vw=Math.max(0,Math.min(1,p.t)); vseek(); }; }
   /* the text comes up with the scroll, one piece after another (each at its own point of the walk), and stays */
   /* first the empty glass pane comes up whole with the scroll (fades in, sharpens, settles), then the text comes out of a
      blur, one piece after another, and stays */
@@ -28,6 +34,7 @@
     M.ScrollTrigger.sort(); M.ScrollTrigger.refresh();
   } else { box.classList.add('phx-still'); p.t=q.t=.5; }
 
+  if(VID) return;
   function gl(){ try{ var c=document.createElement('canvas'); return !!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl'))); }catch(e){ return false; } }
   function load(src){ return new Promise(function(res,rej){ var s=document.createElement('script'); s.src=src; s.async=false; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
   if(!gl()||!('IntersectionObserver' in window)) return;

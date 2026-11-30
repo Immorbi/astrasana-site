@@ -1712,3 +1712,13 @@ html:not(.lg) .phx-card::before{-webkit-backdrop-filter:blur(16px) saturate(1.7)
 .gr .gr-cap{z-index:4!important}
 @media (max-width:760px){ .gr .gr-read{background:linear-gradient(0deg,rgba(16,4,38,.8) 0%,rgba(16,4,38,.55) 30%,rgba(16,4,38,0) 62%)!important;
   -webkit-mask-image:linear-gradient(0deg,#000 0%,#000 36%,transparent 66%);mask-image:linear-gradient(0deg,#000 0%,#000 36%,transparent 66%)} }
+/* the captions' shade only under the text itself: a heavily blurred deep-violet patch that fades to clear at its edges
+   (no longer the whole left side of the video) */
+.gr .gr-read{display:none!important}
+.gr .gr-cap{isolation:isolate}
+.gr .gr-cap::before{content:"";position:absolute;z-index:-1;left:-14%;right:-22%;top:-38%;bottom:-38%;pointer-events:none;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(14,3,34,.86) 0%,rgba(14,3,34,.7) 38%,rgba(14,3,34,.34) 68%,rgba(14,3,34,0) 100%);filter:blur(28px)}
+/* the softness is in the gradient itself (a CSS blur on it was dropped by the browser inside the captions' own blur) */
+.gr .gr-cap::before{filter:none!important;left:-22%;right:-30%;top:-55%;bottom:-55%;
+  background:radial-gradient(closest-side,rgba(14,3,34,.88) 0%,rgba(14,3,34,.82) 30%,rgba(14,3,34,.62) 50%,rgba(14,3,34,.36) 68%,rgba(14,3,34,.14) 84%,rgba(14,3,34,0) 100%)}
+.gr .gr-cap::before{background:radial-gradient(closest-side,rgba(16,3,40,.96) 0%,rgba(16,3,40,.92) 35%,rgba(16,3,40,.76) 55%,rgba(16,3,40,.48) 72%,rgba(16,3,40,.2) 87%,rgba(16,3,40,0) 100%)!important}

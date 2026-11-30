@@ -10,7 +10,7 @@
 <!-- the site's existing families (DM Sans, Montserrat); only lighter weights are added for the large figures -->
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="corporate/img/brand/logo-color.svg" type="image/svg+xml">
-<link rel="stylesheet" href="corporate/v2.css?v=cc1">
+<link rel="stylesheet" href="corporate/v2.css?v=sh3">
 <script>/* old links to chapters of the 3D story (/#history-1) open that chapter in About Us */
 (function(){ var m=/^#history-(\d{1,2})$/.exec(location.hash); if(m) location.replace('about-us/?chapter='+m[1]); })();</script>
 <script>document.documentElement.classList.add('js');
@@ -60,6 +60,7 @@
   <!-- inside a partner pharmacy, in 3D: the client's model with its lighting baked in Blender; the scroll walks the camera through it -->
   <section class="phx" id="pharmacies" aria-labelledby="t-ph" data-vendor="land/vendor/" data-model="corporate/pharmacy.glb?v=lm9" data-lightmap="corporate/img/pharmacy-lm.webp?v=lm9" data-lm-scale="1.88" data-exposure=".85">
     <div class="phx-stage">
+      <video class="phx-v" poster="corporate/img/pharmacy-walk-poster.webp?v=pw1" muted playsinline preload="auto" aria-hidden="true"><source src="corporate/video/pharmacy-walk.mp4?v=pw1" type="video/mp4"><source src="corporate/video/pharmacy-walk.webm?v=pw1" type="video/webm"></video>
       <div class="phx-card">
         <h2 id="t-ph" class="phx-t"><span class="phx-r" data-at=".12">18&nbsp;Partner Pharmacies.</span> <span class="phx-r" data-at=".2">5,000&nbsp;Patients.</span> <span class="phx-r" data-at=".28">Nationwide Coverage.</span></h2>
         <ul class="phx-pts"><li class="phx-r" data-at=".42">Specialised pharmacies</li><li class="phx-r" data-at=".5">Expert pharmaceutical guidance</li><li class="phx-r" data-at=".58">Personalised patient care</li></ul>
@@ -234,6 +235,6 @@
 <script src="corporate/v2.js?v=cc1" defer></script>
 <script src="corporate/drop.js?v=17" defer></script>
 <script src="corporate/scenes.js?v=glass6" defer></script>
-<script src="corporate/pharmacy3d.js?v=grade1" defer></script>
+<script src="corporate/pharmacy3d.js?v=pw1" defer></script>
 </body>
 </html>
