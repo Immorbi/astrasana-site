@@ -2,7 +2,7 @@
    One easing for everything ("osmo": quick start, long soft landing), headlines that rise line by line from a mask,
    statements whose words fill with colour as they are read, photographs that settle from a slight zoom,
    rules that draw themselves, the product band that opens to the full width, cards that arrive in turn
-   and a footer that slides out from under the page. Lenis smooth scrolling is on (html[data-lenis]).
+   and a plain footer. Lenis smooth scrolling is on (html[data-lenis]).
    Built on corporate/motion.js. With reduced motion, or if GSAP is missing, nothing here runs and the page
    behaves like V1 (its CSS reveals stay in place). */
 (function(){
@@ -166,9 +166,9 @@
   [['#chain ol','li'],['.pr .list','li'],['.nw ol','li'],['.steps','li']].forEach(function(p){ var box=document.querySelector(p[0]); if(!box) return; if(p[0]==='.pr .list'&&innerWidth>980) return; own(box);
     g.from($(p[1],box).map(function(li){ own(li); return li; }),{autoAlpha:0,y:32,duration:.9,stagger:.08,ease:'expo.out',scrollTrigger:{trigger:box,start:'top 85%',once:true}}); });
 
-  /* 8. the footer slides out from under the page */
+  /* 8. footer: stays in the normal flow */
   var ft=document.querySelector('.ft .grid');
-  if(ft) g.from(ft,{yPercent:-25,ease:'none',scrollTrigger:{trigger:'.ft',start:'top bottom',end:'top 30%',scrub:true}});
+  /* no footer reveal: the footer simply follows the page (the block above must not slide over it) */
 
   /* 9. the value chain: large cards wider than the screen; the section is pinned and the scroll moves the row sideways,
         each card filling with its gradient as it is reached */
@@ -327,7 +327,7 @@
     function gg2(){ if(!gv2) return; var d=gv2.duration; if(!d||!isFinite(d)) return; if(!gsk2&&Math.abs(gv2.currentTime-gw2)>.03){ gsk2=true; gv2.currentTime=gw2; } }
     if(gv2){ gv2.pause(); gv2.addEventListener('seeked',function(){ gsk2=false; gg2(); }); gv2.addEventListener('loadedmetadata',gg2); }
     var gvt={t:0}; g.set(gc.slice(1),{autoAlpha:0,y:18,filter:'blur(8px)'}); var gbe={e:0}, gbk={k:0}, gbi=$('img',gb); function gbf(){ var k=gbk.k, H=innerHeight;
-      gb.style.filter='saturate(.62) hue-rotate(14deg) brightness('+(.9-.5*k).toFixed(3)+') contrast(.96)';
+      gb.style.filter='saturate(.55) sepia(.14) hue-rotate(-6deg) brightness('+(.86-.5*k).toFixed(3)+') contrast(.94)';
       /* each bush has its own depth: nearer ones are softer and travel faster (parallax) */
       gbi.forEach(function(im,i){ var d=+im.dataset.d||.8; im.style.filter='blur('+((4+6*d)+(10+8*d)*k).toFixed(1)+'px)'; var st=(i%7)*.07, q=Math.max(0,Math.min(1,(gbe.e-st)/(1-.42))), en=1-Math.pow(1-q,3); im.style.translate='0 '+(H*1.25*(1-en)-H*1.05*k*d).toFixed(1)+'px'; }); var e=Math.max(0,Math.min(1,k));
       /* the violet veil deepens as the roots come into view */
@@ -347,14 +347,15 @@
       /* the video and the bushes come in behind as the climb begins; the dark ground lightens on the way up */
       .fromTo([gv2,gr.querySelector('.gr-read')],{autoAlpha:0},{autoAlpha:1,duration:.4,ease:'sine.inOut'},.9)
       .fromTo(gb,{autoAlpha:0},{autoAlpha:1,duration:.2,ease:'none'},.9)
-      .fromTo(gbe,{e:0},{e:1,duration:.45,ease:'none',immediateRender:false,onUpdate:gbf},.85)
+      .fromTo(gbe,{e:0},{e:1,duration:.3,ease:'none',immediateRender:false,onUpdate:gbf},.8)
       .fromTo(gvt2,{t:0},{t:1,duration:2.0,ease:'sine.inOut',immediateRender:false,onUpdate:function(){ var d=gv2&&gv2.duration; if(d&&isFinite(d)){ gw2=Math.min(d-.05,gvt2.t*d); gg2(); } }},.95)
-      .to(gs,{y:0,duration:1.05,ease:'sine.inOut'},.95)
-      .fromTo(gbk,{k:1},{k:0,duration:1.1,ease:'sine.inOut',immediateRender:false,onUpdate:gbf},.9)
+      /* past the tip the view keeps rising a little, so the top of the plant settles in the middle of the screen */
+      .to(gs,{y:function(){ return innerHeight*.42; },duration:.95,ease:'power1.inOut'},.85)
+      .fromTo(gbk,{k:1},{k:0,duration:.7,ease:'sine.inOut',immediateRender:false,onUpdate:gbf},.85)
       .to(gc[1],{autoAlpha:0,y:-14,filter:'blur(8px)',duration:.35,ease:'power1.inOut'},1.75)
       .to(gc[2],{autoAlpha:1,y:0,filter:'blur(0px)',duration:.4,ease:'power1.out'},2.25)
       /* the last stretch: the plant and the bushes step aside and leave the greenhouse picture */
-      .to([gs,gb],{autoAlpha:0,duration:.45,ease:'sine.inOut'},2.15)
+      .to([gs,gb],{autoAlpha:0,duration:.4,ease:'sine.inOut'},2.5)
       .to({},{duration:.5});
     /* the root glow follows the timeline's own clock (a tween at the very end was not rendered reliably while scrubbing) */
     gt.eventCallback('onUpdate',function(){ var t=gt.time(); var dk=t<2.95; if(dk!==gr.classList.contains('hd-dark')){ gr.classList.toggle('hd-dark',dk); if(window.__hdTone) window.__hdTone(); } var e=function(x){ x=Math.max(0,Math.min(1,x)); return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2; }; var gfd=gr.querySelector('.gr-fade'); if(gfd) gfd.style.opacity=(e(t/.6)*(1-e((t-1.1)/1.2))).toFixed(3);
