@@ -1420,3 +1420,16 @@ html.lg .hd.dark nav a:not(.contact),html.lg .hd.tint nav a:not(.contact),html.l
 .ph-sec .ph-pts{margin-top:clamp(16px,2vw,28px)}
 /* the vial block has no text of its own now: the hand and the vial sit in the middle of the screen */
 .drop .drop-stage{left:calc(50vw - var(--hw) * .458)}
+
+/* ---------- subpages in the homepage's new look: white light blocks, deep violet immersive blocks with white type ---------- */
+.ch{background:#fff!important;box-shadow:0 0 0 100vmax #fff!important}
+.ch::before,.hw::before,.tm::before,.co::before{background:#fff!important}
+/* Pharma, cultivation: a deep violet band like the homepage's dark blocks, the photograph beside the text */
+.img-sec{position:relative;isolation:isolate;padding-top:clamp(72px,8vw,128px)!important;padding-bottom:clamp(72px,8vw,128px)!important;margin-top:var(--sec)}
+.img-sec::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:#14052E}
+.img-sec .over h2,.img-sec .over p.small{color:#fff!important}
+.img-sec .over p.small{color:rgba(255,255,255,.82)!important}
+/* Pharmacies: the supply line after the map starts on the left, set as a lead paragraph */
+.ph-more .body{grid-column:1/9!important}
+.ph-more .body p.small{font-size:var(--t-l);line-height:1.5;color:var(--ink)}
+@media (max-width:980px){.ph-more .body{grid-column:1/13!important}}

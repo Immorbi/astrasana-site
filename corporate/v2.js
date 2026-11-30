@@ -182,7 +182,7 @@
   var hd=document.getElementById('hd');
   /* the header is dark exactly while a dark band is under it */
   /* the hero video is light: over the hero the header turns dark only once the dark map panel has opened over it */
-  var darkEls=$('.ct,.cu,.ph-sec.ph-zoom'), hst=document.querySelector('.hero .stage'), hrv=document.querySelector('.hero .reveal');
+  var darkEls=$('.ct,.cu,.ph-sec.ph-zoom,.img-sec,.x3d-dark'), hst=document.querySelector('.hero .stage'), hrv=document.querySelector('.hero .reveal');
   function hdTone(){ var on=darkEls.some(function(e){ var r=e.getBoundingClientRect(); if(!(r.top<=64&&r.bottom>64)) return false;
       /* the pinned About Us band counts only while the Pharmacies block has not yet slid over the header */
       if(e.classList.contains('x3d-sec')){ var ps=document.querySelector('.ph-sec'); if(ps&&ps.getBoundingClientRect().top<=72) return false; } return true; });
@@ -258,7 +258,7 @@
         vb(); }
       function vb(){ var t=v.t, w=Math.exp(Math.log(V0.w)+(Math.log(V1.w)-Math.log(V0.w))*t), k=(w-V0.w)/(V1.w-V0.w||1), h=w*(V0.h/V0.w);
         pm.setAttribute('viewBox',(V0.x+(V1.x-V0.x)*k).toFixed(2)+' '+(V0.y+(V1.y-V0.y)*k).toFixed(2)+' '+w.toFixed(2)+' '+h.toFixed(2));
-        var x=Math.max(0,Math.min(1,(t-.6)/.2)); if(chd) chd.style.opacity=1-x; chHl.style.opacity=x;
+        var x=Math.max(0,Math.min(1,(t-.6)/.2)); if(chd) chd.style.opacity=1-x; chHl.style.opacity=chd?x:1; /* a page without the hero map starts from the map's own Switzerland */
         fig.style.setProperty('--zk',Math.max(0,Math.min(1,(t-.55)/.4)).toFixed(3)); }
       ST.addEventListener('refresh',measure);
       var others=['uk','be','cz','jp'], jpBox=[q('.jp .box'),q('.jp .jt')].filter(Boolean);
