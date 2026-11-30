@@ -304,7 +304,9 @@
   /* 28. grow: pinned. The flight over the greenhouse is scrubbed; then the plant's strip slides up over the video (lilac above
          the ground line, deep violet below) and the view travels down the plant to its roots; three captions take turns */
   var gr=document.querySelector('.gr'); if(gr){ var gv=gr.querySelector('.gr-v'), gvl=gr.querySelector('.gr-veil'), gb=gr.querySelector('.gr-bg'), gs=gr.querySelector('.gr-strip'), gc=$('.gr-cap',gr), gw=0, gsk=false;
-    gv.pause(); function gg(){ var d=gv.duration; if(!d||!isFinite(d)) return; if(!gsk&&Math.abs(gv.currentTime-gw)>.04){ gsk=true; gv.currentTime=gw; } }
+    gv.pause(); gw=-1; function gg(){ var d=gv.duration; if(!d||!isFinite(d)) return; if(gw<0) gw=d-.05; if(!gsk&&Math.abs(gv.currentTime-gw)>.04){ gsk=true; gv.currentTime=gw; } }
+    /* the descent starts on the last frame of the plant video (the tips), the same picture as in the window before */
+    gv.addEventListener('loadedmetadata',gg); if(gv.readyState>=1) gg();
     gv.addEventListener('seeked',function(){ gsk=false; gg(); }); var gun=function(){ gv.removeAttribute('poster'); }; if(gv.readyState>=2) gun(); else gv.addEventListener('loadeddata',gun,{once:true});
     /* the roots light up: a violet copy of the roots is revealed from the stem downward and glows, while sparks rise from
        points along the roots (only while the roots are on screen) */
@@ -320,18 +322,22 @@
         gg.addColorStop(0,'rgba(255,255,255,'+(.95*f)+')'); gg.addColorStop(.35,'rgba(203,185,238,'+(.6*f)+')'); gg.addColorStop(1,'rgba(126,82,204,0)');
         sctx.fillStyle=gg; sctx.beginPath(); sctx.arc(o.x,o.y,o.s*4,0,6.283); sctx.fill(); }
       sraf=requestAnimationFrame(spark); }
+    /* the plant video behind the bushes, played from the pots up to the tips: scrubbed by seeking, like the flight */
+    var gv2=gr.querySelector('.gr-v2'), gw2=0, gsk2=false, gvt2={t:0};
+    function gg2(){ if(!gv2) return; var d=gv2.duration; if(!d||!isFinite(d)) return; if(!gsk2&&Math.abs(gv2.currentTime-gw2)>.03){ gsk2=true; gv2.currentTime=gw2; } }
+    if(gv2){ gv2.pause(); gv2.addEventListener('seeked',function(){ gsk2=false; gg2(); }); gv2.addEventListener('loadedmetadata',gg2); }
     var gvt={t:0}; g.set(gc.slice(1),{autoAlpha:0,y:18,filter:'blur(8px)'}); var gbe={e:0}, gbk={k:0}, gbi=$('img',gb); function gbf(){ var k=gbk.k, H=innerHeight;
       gb.style.filter='saturate(.62) hue-rotate(14deg) brightness('+(.9-.5*k).toFixed(3)+') contrast(.96)';
       /* each bush has its own depth: nearer ones are softer and travel faster (parallax) */
       gbi.forEach(function(im,i){ var d=+im.dataset.d||.8; im.style.filter='blur('+((4+6*d)+(10+8*d)*k).toFixed(1)+'px)'; var st=(i%7)*.07, q=Math.max(0,Math.min(1,(gbe.e-st)/(1-.42))), en=1-Math.pow(1-q,3); im.style.translate='0 '+(H*1.25*(1-en)-H*1.05*k*d).toFixed(1)+'px'; }); var e=Math.max(0,Math.min(1,k));
       /* the violet veil deepens as the roots come into view */
-      if(gvl){ var dv=Math.max(0,Math.min(1,(k-.22)/.38)); gvl.style.opacity=(dv*dv*(3-2*dv)).toFixed(3); gvl.style.transform='none'; } if(k>0) gv.style.filter='blur('+(7+15*k).toFixed(1)+'px) brightness('+(1-.6*k).toFixed(3)+')'; } gbf();
+      if(gvl){ var dv=Math.max(0,Math.min(1,(k-.22)/.38)); gvl.style.opacity=(dv*dv*(3-2*dv)).toFixed(3); gvl.style.transform='none'; } if(k>0) gv.style.filter='blur('+(7+15*k).toFixed(1)+'px) brightness('+(1-.6*k).toFixed(3)+')'; if(gv2) gv2.style.filter='blur('+(2+5*k).toFixed(1)+'px) brightness('+(1-.55*k).toFixed(3)+')'; } gbf();
     /* after the giant line, whose window ends on this video's first frame, the block lies over the end of that scene (pulled
        up by one screen) and shows only once pinned, so the picture and the video are never seen twice */
     var overBl=gr.previousElementSibling&&gr.previousElementSibling.classList.contains('bl'); if(overBl) gr.classList.add('over-bl');
-    var gt=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:gr,start:'top top',end:'+=420%',pin:true,scrub:1.2,anticipatePin:1,invalidateOnRefresh:true,
+    var gt=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:gr,start:'top top',end:'+=600%',pin:true,scrub:1.2,anticipatePin:1,invalidateOnRefresh:true,
       onToggle:function(self){ if(overBl) gr.classList.toggle('live',self.isActive||self.progress>=1); }}});
-    gt.to(gvt,{t:1,duration:1.2,onUpdate:function(){ var d=gv.duration; if(d&&isFinite(d)){ gw=Math.min(d-.05,gvt.t*d); gg(); } }},0)
+    gt.to(gvt,{t:1,duration:1.2,onUpdate:function(){ var d=gv.duration; if(d&&isFinite(d)){ gw=Math.max(0,(1-gvt.t)*(d-.05)); gg(); } }},0)
       .to(gc[0],{autoAlpha:0,y:-14,filter:'blur(8px)',duration:.35,ease:'power1.inOut'},.7)
       /* the greenhouse goes soft: only the plant is in focus */
       .fromTo(gv,{filter:'blur(0px)'},{filter:'blur(7px)',duration:.4,ease:'sine.inOut'},.05)
@@ -342,6 +348,9 @@
       /* the view goes underground: the plant comes in at its roots (darker ground behind), and the scroll then rises along it to the tip */
       .fromTo(gs,{y:function(){ return -(gs.offsetHeight-innerHeight); },autoAlpha:0},{y:function(){ return -(gs.offsetHeight-innerHeight); },autoAlpha:1,duration:.6,ease:'sine.out'},.75)
       .fromTo(gbk,{k:0},{k:1,duration:.6,ease:'sine.inOut',immediateRender:false,onUpdate:gbf},.75)
+      /* the new greenhouse video takes over behind the bushes and runs from the pots up to the tips while the view rises */
+      .fromTo([gv2,gr.querySelector('.gr-read')],{autoAlpha:0},{autoAlpha:1,duration:.4,ease:'sine.inOut'},.75)
+      .fromTo(gvt2,{t:0},{t:1,duration:2.0,ease:'sine.inOut',immediateRender:false,onUpdate:function(){ var d=gv2&&gv2.duration; if(d&&isFinite(d)){ gw2=Math.min(d-.05,gvt2.t*d); gg2(); } }},1.6)
       .to(gc[1],{autoAlpha:1,y:0,filter:'blur(0px)',duration:.35,ease:'power1.out'},1.2)
       .to(gs,{y:0,duration:1.7,ease:'sine.inOut'},1.7)
       /* the lower we go, the softer and darker the greenhouse behind */
