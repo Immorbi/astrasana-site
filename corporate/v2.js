@@ -344,7 +344,7 @@
        are on screen, then the scroll rises along it to the tip while the greenhouse video behind runs from the pots up to
        the tips; at the end the plant and the bushes give way to the video's opening picture of the greenhouse */
     var gsH=function(){ return gs.offsetHeight; };
-    gt.fromTo(gs,{y:function(){ return -gsH()+innerHeight*.5; },autoAlpha:1},{y:function(){ return -(gsH()-innerHeight); },autoAlpha:1,duration:.55,ease:'sine.out'},0)
+    gt.fromTo(gs,{y:function(){ return -gsH()+innerHeight*.18; },autoAlpha:1},{y:function(){ return -(gsH()-innerHeight); },autoAlpha:1,duration:.55,ease:'sine.out'},0)
       .to(gc[0],{autoAlpha:0,y:-14,filter:'blur(8px)',duration:.3,ease:'power1.inOut'},.45)
       .to(gc[1],{autoAlpha:1,y:0,filter:'blur(0px)',duration:.35,ease:'power1.out'},.65)
       /* the video and the bushes come in behind as the climb begins; the dark ground lightens on the way up */

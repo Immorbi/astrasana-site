@@ -1800,3 +1800,7 @@ html.ccur-on .hero,html.ccur-on .phx,html.ccur-on .bl,html.ccur-on .gr,html.ccur
 .hd .menu-btn.lgx-on{background:none!important}
 /* the Contact pill keeps clear of the refracting rim of the capsule */
 @media (min-width:981px){ .hd > .grid.lgx-on{padding:8px 8px 8px 24px!important} }
+/* the header glass stays legible over anything: a denser milky core with more blur on light pages, a deeper violet
+   core over dark blocks */
+.hd .lgx{--lgx-tint:rgba(255,255,255,.66)}
+.hd.dark .lgx,.hd.tint .lgx{--lgx-tint:rgba(26,6,58,.52)}
