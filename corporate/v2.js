@@ -183,7 +183,7 @@
   /* the header is dark exactly while a dark band is under it */
   /* the hero video is light: over the hero the header turns dark only once the dark map panel has opened over it */
   var darkEls=$('.ct,.cu,.ph-sec,.img-sec,.x3d-dark'), hst=document.querySelector('.hero .stage'), hrv=document.querySelector('.hero .reveal');
-  function hdTone(){ var on=darkEls.some(function(e){ /* the pharmacies block is dark only once it became the full-screen map (made further down) */ if(e.classList.contains('ph-sec')&&!e.classList.contains('ph-zoom')) return false; var r=e.getBoundingClientRect(); if(!(r.top<=64&&r.bottom>64)) return false;
+  function hdTone(){ var on=darkEls.some(function(e){ /* the pharmacies block is dark only once it became the full-screen map (made further down) */ if(e.classList.contains('ph-sec')&&(!e.classList.contains('ph-zoom')||(e.classList.contains('with-drop')&&!e.classList.contains('win-open')))) return false; var r=e.getBoundingClientRect(); if(!(r.top<=64&&r.bottom>64)) return false;
       /* the pinned About Us band counts only while the Pharmacies block has not yet slid over the header */
       if(e.classList.contains('x3d-sec')){ var ps=document.querySelector('.ph-sec'); if(ps&&ps.getBoundingClientRect().top<=72) return false; } return true; });
     if(!on){ var gd=document.querySelector('.gr.hd-dark'); if(gd){ var gq=gd.getBoundingClientRect(); on=gq.top<=64&&gq.bottom>64; } }
@@ -436,6 +436,11 @@
          from Kloten and the partner pharmacies light up, nearest first; then the title rises word by word, the line and the link */
   var phs=document.querySelector('.ph-sec'), phm=phs&&phs.querySelector('.phmap');
   if(phs&&phm&&innerWidth>980){ own(phs); $('.up',phs).forEach(own); phs.classList.add('ph-zoom');
+    /* the vial scene becomes the first layer of this pinned block: the vial comes down into the hand, then the Astrasana
+       signifier rises from below as a window onto the map behind it and grows until the map fills the screen */
+    var drp=document.querySelector('.drop'), win=null;
+    if(drp){ phs.classList.add('with-drop'); phs.insertBefore(drp,phs.firstChild); drp.classList.add('in-ph');
+      win=document.createElement('div'); win.className='ph-win'; var phBox=phm.closest('.ph'); phs.insertBefore(win,phBox); win.appendChild(phBox); }
     /* a soft radial light under the country instead of an outline around it */
     (function(){ var NS='http://www.w3.org/2000/svg', df=phm.querySelector('defs')||phm.insertBefore(document.createElementNS(NS,'defs'),phm.firstChild);
       var rg=document.createElementNS(NS,'radialGradient'); rg.id='ph-glow';
@@ -446,29 +451,43 @@
     var phd=$('.d',phm).map(function(c){ var x=+c.getAttribute('cx'), y=+c.getAttribute('cy'); return {el:c,x:x,y:y,r:Math.hypot(x-KX,y-KY)}; }).sort(function(a,b){ return a.r-b.r; });
     var phR=document.createElementNS(phNS,'g'); phR.setAttribute('class','rts'); phm.insertBefore(phR,phd[0].el);
     phd.forEach(function(d){ var l=document.createElementNS(phNS,'path'), mx=(KX+d.x)/2, my=(KY+d.y)/2-d.r*.18;
-      l.setAttribute('d','M'+KX+' '+KY+'Q'+mx.toFixed(1)+' '+my.toFixed(1)+' '+d.x+' '+d.y); phR.appendChild(l); d.l=l; d.L=l.getTotalLength(); l.style.strokeDasharray=d.L; l.style.strokeDashoffset=d.L;
-      /* a lilac ripple around each pharmacy, started once the dot has lit up */
-      var rp=document.createElementNS(phNS,'circle'); rp.setAttribute('class','dr'); rp.setAttribute('cx',d.x); rp.setAttribute('cy',d.y); rp.setAttribute('r',d.el.getAttribute('r')||4);
-      rp.style.animationDelay=(-Math.random()*2.4).toFixed(2)+'s'; d.el.parentNode.insertBefore(rp,d.el); d.rp=rp; });
+      l.setAttribute('d','M'+KX+' '+KY+'Q'+mx.toFixed(1)+' '+my.toFixed(1)+' '+d.x+' '+d.y); phR.appendChild(l); d.l=l; d.L=l.getTotalLength(); l.style.strokeDasharray=d.L; l.style.strokeDashoffset=d.L; });
     var phMax=phd[phd.length-1].r, phV1={x:-8,y:-8,w:731,h:474}, ph={t:0,d:0};
     function phView(){ var W=phs.clientWidth, H=phs.clientHeight, ar=W/H, t=ph.t;
       /* end: the whole country on the left, ending a clear gap before the title (measured, so it never runs under it) */
-      var tx=phs.querySelector('h2'), av=tx?Math.min(.66,(tx.offsetLeft-48)/W):.66, s0=.03;
+      var tx=phs.querySelector(':scope > h2'), av=tx?Math.min(.66,(tx.offsetLeft-48)/W):.66, s0=.03;
       var ew=731/Math.max(.3,av-s0), eh=ew/ar; if(eh<474/0.8){ eh=474/0.8; ew=eh*ar; } var ex=-8-ew*s0, ey=-8-(eh-474)/2;
       var sw=520, sh=sw/ar, sx=KX-sw/2, sy=KY-sh/2;
       var w=Math.exp(Math.log(sw)+(Math.log(ew)-Math.log(sw))*t), k=(w-sw)/(ew-sw||1);
       phm.setAttribute('viewBox',(sx+(ex-sx)*k).toFixed(2)+' '+(sy+(ey-sy)*k).toFixed(2)+' '+w.toFixed(2)+' '+(w/ar).toFixed(2)); }
     function phGrow(){ var r=ph.d*phMax*1.02; phd.forEach(function(d){ var q=Math.max(0,Math.min(1,(r-d.r)/40)), e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;
-      d.l.style.strokeDashoffset=(d.L*(1-Math.min(1,r/(d.r||1)))).toFixed(1); d.el.style.opacity=e.toFixed(3); d.el.style.transform='scale('+(.4+.6*e).toFixed(3)+')'; d.rp.classList.toggle('on',e>.95); }); }
+      d.l.style.strokeDashoffset=(d.L*(1-Math.min(1,r/(d.r||1)))).toFixed(1); d.el.style.opacity=e.toFixed(3); d.el.style.transform='scale('+(.4+.6*e).toFixed(3)+')'; }); }
     phm.setAttribute('preserveAspectRatio','xMidYMid meet'); phView(); phGrow(); ST.addEventListener('refresh',phView);
-    var phT=phs.querySelector('h2'); phT.innerHTML=phT.innerHTML.split(/([ \t\n\r]+)/).map(function(t){ return !t||/^[ \t\n\r]+$/.test(t)?t:'<span class="fw">'+t+'</span>'; }).join(''); /* words joined by a no-break space stay one piece, so a short word never ends a line and no line starts with a space */
-    var phw=$('.fw',phT), phL=[phs.querySelector('.lede'),phs.querySelector('.tlink')].filter(Boolean), phP=[phq,phm.querySelector('.lbl')].filter(Boolean);
-    var pht=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:phs,start:'top top',end:'+=260%',pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}});
-    pht.fromTo(phP,{autoAlpha:0,scale:.6,transformOrigin:'50% 100%'},{autoAlpha:1,scale:1,duration:.25,ease:'back.out(2)'},0)
-      .to(ph,{t:1,duration:1.4,ease:'sine.inOut',onUpdate:phView},.15)
-      .to(ph,{d:1,duration:1.4,ease:'sine.in',onUpdate:phGrow},.3)
-      .fromTo(phw,{autoAlpha:0,yPercent:40},{autoAlpha:1,yPercent:0,duration:.25,stagger:.1,ease:'power2.out'},1.5)
-      .fromTo(phL,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:.3,stagger:.15,ease:'power2.out'},2.0)
+    var phT=phs.querySelector(':scope > h2'); phT.innerHTML=phT.innerHTML.split(/([ \t\n\r]+)/).map(function(t){ return !t||/^[ \t\n\r]+$/.test(t)?t:'<span class="fw">'+t+'</span>'; }).join(''); /* words joined by a no-break space stay one piece, so a short word never ends a line and no line starts with a space */
+    var phw=$('.fw',phT), phL=[phs.querySelector(':scope > .lede'),phs.querySelector(':scope > .tlink')].filter(Boolean), phP=[phq,phm.querySelector('.lbl')].filter(Boolean);
+    var O=win?1.5:0;
+    var pht=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:phs,start:'top top',end:win?'+=440%':'+=260%',pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}});
+    if(win){
+      var vial=drp.querySelector('.drop-vial'), shd=drp.querySelector('.drop-shadow'), dtx=drp.querySelector('.drop-txt'), dst=drp.querySelector('.drop-stage');
+      var vHi=function(){ return -Math.min(innerHeight*.42,Math.max(0,dst.offsetTop+vial.offsetTop-84)); };
+      /* the window: size S, and the point (AX,AY) of the signifier placed at screen point P (as the hero once had it) */
+      var AR=53.6/60.1, AX=.727, AY=.616, wm={a:0,b:0};
+      var wPlace=function(){ var W=phs.clientWidth, H=phs.clientHeight, S0=Math.min(W*.4,H*.56,600), S1=Math.hypot(W,H)*5.2, S, px=W/2, py;
+        var yA=H+S0*AY*AR*1.05, yB=H*.58+AY*S0*AR*.5;
+        if(wm.b<=0){ S=S0; py=yA+(yB-yA)*wm.a; } else { S=S0*Math.exp(Math.log(S1/S0)*wm.b); py=yB+(H/2-yB)*Math.min(1,wm.b*1.4); }
+        win.style.setProperty('--rs',S.toFixed(1)+'px'); win.style.setProperty('--rx',(px-AX*S).toFixed(1)+'px'); win.style.setProperty('--ry',(py-AY*S*AR).toFixed(1)+'px');
+        win.classList.toggle('on',wm.a>0||wm.b>0); win.classList.toggle('open',wm.b>=.999); phs.classList.toggle('win-open',wm.b>=.999); if(window.__hdTone) window.__hdTone(); };
+      wPlace(); addEventListener('resize',wPlace);
+      if(dtx) pht.fromTo(dtx,{autoAlpha:0,y:30},{autoAlpha:1,y:0,duration:.2,ease:'power2.out'},0);
+      pht.fromTo(vial,{y:vHi},{y:0,duration:.75,ease:'sine.inOut',immediateRender:true},0)
+        .fromTo(shd,{scale:.3,opacity:0},{scale:1,opacity:.9,duration:.75,ease:'sine.in'},0)
+        .to(wm,{a:1,duration:.3,ease:'power2.out',onUpdate:wPlace},.85)
+        .to(wm,{b:1,duration:.35,ease:'power2.in',onUpdate:wPlace},1.15); }
+    pht.fromTo(phP,{autoAlpha:0,scale:.6,transformOrigin:'50% 100%'},{autoAlpha:1,scale:1,duration:.25,ease:'back.out(2)'},O)
+      .to(ph,{t:1,duration:1.4,ease:'sine.inOut',onUpdate:phView},O+.15)
+      .to(ph,{d:1,duration:1.4,ease:'sine.in',onUpdate:phGrow},O+.3)
+      .fromTo(phw,{autoAlpha:0,yPercent:40},{autoAlpha:1,yPercent:0,duration:.25,stagger:.1,ease:'power2.out'},O+1.5)
+      .fromTo(phL,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:.3,stagger:.15,ease:'power2.out'},O+2.0)
       .to({},{duration:.4}); }
 
   /* the pins were made out of page order (the blocks were reordered): measure them again top to bottom */

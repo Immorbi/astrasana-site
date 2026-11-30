@@ -2,6 +2,8 @@
    its shadow gathers under it. Without GSAP or with reduced motion the vial simply stands in the hand. */
 (function(){
   var sec=document.querySelector('.drop'); if(!sec) return;
+  /* on wide screens the scene is played inside the pinned pharmacies block (corporate/v2.js) */
+  if(sec.classList.contains('in-ph')) return;
   var M=window.Motion; if(!M||M.reduce||!M.gsap||!M.ScrollTrigger) return;
   var g=M.gsap, vial=sec.querySelector('.drop-vial'), hand=sec.querySelector('.drop-hand'), shadow=sec.querySelector('.drop-shadow'), txt=sec.querySelector('.drop-txt');
   var nar=function(){ return innerWidth<760; }, stage=sec.querySelector('.drop-stage');
