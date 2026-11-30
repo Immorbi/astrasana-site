@@ -1,0 +1,16 @@
+/* Globe versions page: the three looks of the "Four Countries" block */
+.gv-tag{display:inline-block;margin-bottom:18px;padding:6px 12px;border-radius:999px;font:600 12px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.14);color:#fff}
+.x3d-sec{margin-top:0!important}
+/* black */
+.x3d-sec.x3d-black{background:#000!important}
+.x3d-sec.x3d-black .gtag{background:rgba(0,0,0,.8)!important;box-shadow:inset 0 0 0 1px rgba(183,156,255,.5)!important}
+.x3d-sec.x3d-black .globe-tags .gplane{filter:drop-shadow(0 0 7px rgba(183,156,255,.9))}
+/* white */
+.x3d-sec.x3d-white{background:#fff!important;color:#1A063A}
+.x3d-sec.x3d-white h2{color:#1A063A!important}
+.x3d-sec.x3d-white .gv-tag{background:#F1EAFD;color:#431291}
+.x3d-sec.x3d-white .globe-tags .gplane svg{fill:#431291}
+.x3d-sec.x3d-white .globe-tags .gplane{filter:drop-shadow(0 0 5px rgba(126,82,204,.45))}
+.x3d-sec.x3d-white .globe-tags .gtag{background:rgba(255,255,255,.92)!important;color:#1A063A!important;box-shadow:inset 0 0 0 1px rgba(67,18,145,.2)!important}
+.x3d-sec.x3d-white .globe-tags .gtag b{color:#1A063A!important}
+.x3d-sec.x3d-white .globe-tags .gtag.hq{background:#431291!important;color:#fff!important} .x3d-sec.x3d-white .globe-tags .gtag.hq b{color:#fff!important}
