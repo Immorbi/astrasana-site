@@ -32,6 +32,11 @@
       out.style.clipPath=k>0?'inset(0 '+(e*4).toFixed(2)+'vw '+(e*10).toFixed(2)+'vh '+(e*4).toFixed(2)+'vw round '+(e*40).toFixed(1)+'px)':'';
       out.style.filter=k>0?'brightness('+(1-.25*e).toFixed(3)+')':''; }});
   }
+  /* ---- 3. the roots come out of the deep violet: a fade over the top edge of the plant scene while it comes up ---- */
+  var gr=document.querySelector('.gr');
+  if(gr){ var tf=document.createElement('i'); tf.className='gr-topfade'; tf.setAttribute('aria-hidden','true'); gr.appendChild(tf);
+    ST.create({trigger:gr,start:'top bottom',end:'top top',scrub:true,invalidateOnRefresh:true,onUpdate:function(s){ var k=Math.max(0,(s.progress-.55)/.45); tf.style.opacity=(1-k*k*(3-2*k)).toFixed(3); },
+      onLeave:function(){ tf.style.opacity=0; },onEnterBack:function(){}}); }
   /* wait for the page's own pins, so the trigger positions count them */
   function go(){ card(phx,document.querySelector('.bl'),'#fff');
     card(document.querySelector('.gr'),document.querySelector('#about'),'#0B0218');

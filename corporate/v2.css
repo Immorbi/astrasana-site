@@ -1748,3 +1748,7 @@ html:not(.lg) .phx-card::before{-webkit-backdrop-filter:blur(16px) saturate(1.7)
   transform:scale(0);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s ease;box-shadow:0 14px 34px -14px rgba(67,18,145,.45)}
 .ccur.on span{transform:scale(1);opacity:1}
 html.ccur-on .hero,html.ccur-on .phx,html.ccur-on .bl,html.ccur-on .gr,html.ccur-on #about,html.ccur-on #partners,html.ccur-on #news{cursor:none}
+/* the roots come out of the deep violet as the plant scene comes up: a soft fade of the gradient's last colour over the
+   top edge of the scene, gone by the time the scene is pinned (corporate/transitions.js) */
+.gr-topfade{position:absolute;left:0;right:0;top:-1px;height:38vh;z-index:3;pointer-events:none;
+  background:linear-gradient(180deg,#0B0218 0%,rgba(11,2,24,.92) 18%,rgba(11,2,24,.6) 45%,rgba(11,2,24,.22) 72%,rgba(11,2,24,0) 100%)}
