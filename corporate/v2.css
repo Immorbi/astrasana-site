@@ -2086,3 +2086,6 @@ a:hover .nr-more svg{transform:translateX(4px)}
 .ar-body blockquote{margin:24px 0;padding-left:20px;border-left:2px solid #CBB9EE;font-style:italic}
 .ar-more{padding-top:clamp(40px,4vw,72px)!important;border-top:1px solid rgba(67,18,145,.1)}
 @media (max-width:980px){ .ar>*,.ar-img,.ar-body{grid-column:1/13} }
+/* the main plant a little brighter and greener */
+.gr .gr-strip>img:first-child{filter:brightness(1.08) saturate(1.3) hue-rotate(6deg)!important}
+.gr.plant-lit .gr-strip>img:first-child{filter:brightness(1.18) saturate(1.36) hue-rotate(6deg)!important}
