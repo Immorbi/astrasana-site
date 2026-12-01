@@ -2264,3 +2264,8 @@ body:has(.hero-drop) .phx.phx-rev{background:#fff!important}
 .pn-chev{position:relative;z-index:1;width:6px;height:6px;margin-left:9px;border-width:0 1.8px 1.8px 0;transform:translateY(-2px) rotate(45deg);transition:transform .4s cubic-bezier(.2,.9,.25,1.2),border-color .3s ease;opacity:1}
 .hd nav#menu a.dd-t:hover .pn-chev,.hd nav#menu a.dd-on .pn-chev{border-color:#fff}
 .hd nav#menu a.dd-on .pn-chev{transform:translateY(2px) rotate(225deg)}
+/* pharmacy film: stronger blur on the left and right, where the render's faults are; the middle stays sharp */
+.phx-edge{-webkit-backdrop-filter:blur(26px) saturate(115%);backdrop-filter:blur(26px) saturate(115%);
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.92) 9%,rgba(0,0,0,.5) 19%,transparent 32%,transparent 68%,rgba(0,0,0,.5) 81%,rgba(0,0,0,.92) 91%,#000 100%),radial-gradient(ellipse 80% 70% at 50% 50%,transparent 60%,rgba(0,0,0,.5) 85%,#000 100%);
+  mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.92) 9%,rgba(0,0,0,.5) 19%,transparent 32%,transparent 68%,rgba(0,0,0,.5) 81%,rgba(0,0,0,.92) 91%,#000 100%),radial-gradient(ellipse 80% 70% at 50% 50%,transparent 60%,rgba(0,0,0,.5) 85%,#000 100%)}
+@media (max-width:760px){ .phx-edge{-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)} }
