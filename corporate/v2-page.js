@@ -82,6 +82,8 @@
     e.preventDefault();
     if(location.hash!=='#'+id) history.pushState(null,'','#'+id);
     var off=parseFloat(getComputedStyle(el).scrollMarginTop)||0;
+    var ly=el._landY&&el._landY();
+    if(ly!=null&&!isNaN(ly)){ if(window.Motion&&Motion.lenis){ Motion.lenis.scrollTo(ly,{duration:1.4}); return; } if(reduce){ scrollTo(0,ly); return; } scrollTo({top:ly,behavior:'smooth'}); return; }
     if(window.Motion&&Motion.scrollTo(el)){ el.setAttribute('tabindex','-1'); el.focus({preventScroll:true}); return; }
     var y0=scrollY, y1=Math.max(0,Math.min(el.getBoundingClientRect().top+scrollY-off,document.documentElement.scrollHeight-innerHeight)), dy=y1-y0;
     var done=function(){ el.setAttribute('tabindex','-1'); el.focus({preventScroll:true}); };

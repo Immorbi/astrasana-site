@@ -17,6 +17,6 @@
     if(!raf) raf=requestAnimationFrame(tick); },{passive:true});
   document.addEventListener('mouseleave',function(){ on=false; el.classList.remove('on'); document.documentElement.classList.remove('ccur-on'); });
   document.addEventListener('click',function(e){ var f=find(e.target); if(!f||f==='skip'||!f[2]) return;
-    if(f[2].charAt(0)==='#'){ var t=document.querySelector(f[2]); if(t){ e.preventDefault(); if(window.Motion&&Motion.lenis) Motion.lenis.scrollTo(t); else t.scrollIntoView({behavior:'smooth'}); } }
+    if(f[2].charAt(0)==='#'){ var t=document.querySelector(f[2]); if(t){ e.preventDefault(); var ly=t._landY&&t._landY(); if(window.Motion&&Motion.lenis) Motion.lenis.scrollTo(ly!=null?ly:t); else t.scrollIntoView({behavior:'smooth'}); } }
     else location.href=f[2]; });
 })();

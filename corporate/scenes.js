@@ -56,6 +56,11 @@
     tl.to(parts[1],{autoAlpha:1,y:0,duration:.18,ease:'power2.out'},.34)
       .to(parts[2],{autoAlpha:1,y:0,duration:.18,ease:'power2.out'},.66)
       .to({},{duration:.25});
+    /* the menu's Partners link lands where every partner is on screen (the end of this pin), not on the empty start */
+    var sec=pa.closest('section')||pa; sec._landY=function(){ var st=tl.scrollTrigger; return st?st.start+(st.end-st.start)*.97:null; };
+    var landHash=function(){ if(location.hash!=='#'+sec.id) return; var y=sec._landY(); if(y==null) return;
+      if(window.Motion&&Motion.lenis) Motion.lenis.scrollTo(y,{immediate:true,force:true}); window.scrollTo(0,y); };
+    if(document.readyState==='complete') setTimeout(landHash,600); else addEventListener('load',function(){ setTimeout(landHash,600); });
   }
 
   if(ok){ var ST=M.ScrollTrigger; ST.sort(function(a,b){ var x=a.pin||a.trigger, y=b.pin||b.trigger; if(!x||!y||x===y) return 0; return x.compareDocumentPosition(y)&4?-1:1; }); ST.refresh(); }
