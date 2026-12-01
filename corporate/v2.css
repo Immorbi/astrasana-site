@@ -2546,3 +2546,6 @@ body:has(main > .lp-hero-img) .nr-all{padding-top:clamp(24px,3vw,48px)!important
 .hero-drop .stage h1 .dc.on,.hero-drop .stage h1 .dc.on *{color:var(--dc-tint,#fff)!important}
 /* the machine film's foot melts into white, so the white block with the mark follows without a hard edge */
 .hero-drop .stage::after{height:26%!important;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 55%,#fff 100%)!important}
+/* homepage: no fade under the film; the white pharmacy block rises over the held last frame, rounded on top */
+.hero-drop .stage::after{display:none!important}
+body:has(.hero-drop) .hero-drop + .phx,body:has(.hero-drop) .phx{position:relative;z-index:3;margin-top:-100vh;border-radius:32px 32px 0 0;box-shadow:0 -40px 80px -40px rgba(26,6,58,.45)}
