@@ -2546,3 +2546,24 @@ body:has(.hero-drop) .pin-spacer:has(> .phx){border-radius:32px 32px 0 0;overflo
 /* the rounded top only while the pharmacy block slides up; once it reaches the top it is square again (Chrome drops the mask of the
    edge blur inside a rounded, clipped box, which blurred the whole film) */
 body:has(.hero-drop) .phx.phx-flat,body:has(.hero-drop) .pin-spacer:has(> .phx.phx-flat){border-radius:0!important;box-shadow:none!important}
+/* ===== header liquid glass, more liquid and the same look in every browser =====
+   The body is clearer (the page shows through), the rim is lit: a bright top edge, a soft inner volume, a thin iridescent
+   border (lilac to ice-blue) and a stronger specular highlight that follows the pointer. Chromium also refracts the page
+   at the rim (liquid-glass.js); Safari and Firefox get the same rim over a frosted body. */
+.hd .lgx{--lgx-tint:rgba(255,255,255,.3);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.45),inset 1px 0 0 rgba(255,255,255,.35),inset -1px 0 0 rgba(255,255,255,.25),
+    inset 0 12px 20px -14px rgba(255,255,255,.75),inset 0 -14px 24px -16px rgba(122,82,204,.28),0 18px 44px -20px rgba(26,6,58,.38),0 2px 6px -2px rgba(26,6,58,.12)!important}
+.hd .lgx.lgx-frost{--lgx-tint:rgba(255,255,255,.42)}
+.hd.dark .lgx,.hd.tint .lgx{--lgx-tint:rgba(26,6,58,.3)!important}
+.hd.dark .lgx.lgx-frost,.hd.tint .lgx.lgx-frost{--lgx-tint:rgba(26,6,58,.42)!important}
+/* the iridescent rim: a 1.2px ring painted with a slowly turning conic gradient, cut to the border by a mask */
+.hd .lgx::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;
+  background:conic-gradient(from var(--lgx-a,200deg),rgba(255,255,255,.95),rgba(203,185,238,.9),rgba(166,214,255,.85),rgba(255,255,255,.95),rgba(203,185,238,.7),rgba(255,255,255,.95));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  opacity:.85;animation:lgx-turn 14s linear infinite}
+@property --lgx-a{syntax:'<angle>';inherits:false;initial-value:200deg}
+@keyframes lgx-turn{to{--lgx-a:560deg}}
+.hd .lgx-r{background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.12) 38%,rgba(255,255,255,0) 58%,rgba(255,255,255,.1) 100%)!important}
+.hd .lgx-s{background:radial-gradient(180px 80px at var(--lgx-mx,18%) var(--lgx-my,-10%),rgba(255,255,255,.85),rgba(255,255,255,0) 70%)!important;mix-blend-mode:overlay}
+.hd.dark .lgx-r,.hd.tint .lgx-r{opacity:.6}
+@media (prefers-reduced-motion:reduce){.hd .lgx::after{animation:none}}

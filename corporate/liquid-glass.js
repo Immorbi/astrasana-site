@@ -41,7 +41,7 @@
       '<feBlend in="r" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b" mode="screen"/>'; }
   function attach(el,o){ if(!el||el.__lg) return; o=o||{}; var id='lgx'+(++n);
     var cs=getComputedStyle(el); if(cs.position==='static') el.style.position='relative'; if(!el.style.isolation) el.style.isolation='isolate';
-    var L=document.createElement('span'); L.className='lgx'; L.setAttribute('aria-hidden','true');
+    var L=document.createElement('span'); L.className='lgx'+(REFRACT?' lgx-refract':' lgx-frost'); L.setAttribute('aria-hidden','true');
     L.innerHTML='<span class="lgx-r"></span><span class="lgx-s"></span>'; el.insertBefore(L,el.firstChild);
     var blur=o.blur!=null?o.blur:2.5, bez=o.bezel||16, depth=o.depth||22, split=o.split!=null?o.split:.35;
     if(o.tint) L.style.setProperty('--lgx-tint',o.tint);
@@ -49,7 +49,7 @@
     function build(){ var r=el.getBoundingClientRect(), w=Math.round(r.width), h=Math.round(r.height); if(!w||!h) return;
       var rad=o.radius!=null?o.radius:Math.min(h/2,parseFloat(getComputedStyle(el).borderTopLeftRadius)||0);
       L.style.borderRadius=rad+'px';
-      if(!REFRACT){ L.style.setProperty('--lgx-bf','blur('+(blur+10)+'px) saturate(1.8) brightness(1.04)'); return; }
+      if(!REFRACT){ L.style.setProperty('--lgx-bf','blur('+(blur+12)+'px) saturate(2) brightness(1.06) contrast(1.04)'); return; } /* Safari, Firefox: no refraction, a clear frosted body; the rim, sheen and highlight come from CSS */
       var key=w+'x'+h+'r'+rad; if(key===last) return; last=key;
       makeFilter(id,w,h,drawMap(w,h,rad,Math.min(bez,h/2)),depth,split);
       L.style.setProperty('--lgx-bf','url(#'+id+') blur('+blur+'px) saturate(1.7) brightness(1.03)'); }
@@ -63,7 +63,7 @@
   window.LiquidGlass={attach:attach,refracts:REFRACT};
   /* on this site: the header capsule on wide screens, the menu button on narrow ones */
   function site(){ var g=document.querySelector('.hd > .grid'), mb=document.querySelector('.hd .menu-btn');
-    if(matchMedia('(min-width:981px)').matches){ if(g) attach(g,{bezel:13,depth:34,split:.55,blur:6}); }
-    else if(mb) attach(mb,{bezel:12,depth:14,blur:2}); }
+    if(matchMedia('(min-width:981px)').matches){ if(g) attach(g,{bezel:22,depth:56,split:.75,blur:2.5}); }
+    else if(mb) attach(mb,{bezel:14,depth:20,split:.6,blur:1.5}); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',site); else site();
 })();
