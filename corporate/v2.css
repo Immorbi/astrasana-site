@@ -2406,3 +2406,38 @@ body.has-tg .tg{padding-bottom:clamp(56px,6vw,96px)}
 /* partner cards: no shadow at rest, a soft one only on hover */
 .lp-card:has(.lp-logo){box-shadow:none}
 .lp-card:has(.lp-logo):hover{box-shadow:0 30px 60px -34px rgba(67,18,145,.4)}
+/* horizontal track (Partners): the cards in one row that travels sideways */
+html.stk .hx{min-height:100vh;align-content:center}
+html.stk .hx .lp-grid{display:flex;flex-wrap:nowrap;width:max-content;margin-top:0}
+html.stk .hx .lp-card{flex:none;width:clamp(300px,27vw,400px)}
+/* News: the button under the first six articles */
+.nr-load{grid-column:1/13;display:flex;justify-content:center;margin-top:clamp(32px,3.4vw,56px)}
+.nr-load[hidden]{display:none}
+.nr-load-b{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 28px;border:0;border-radius:99px;background:#431291;color:#fff;font:500 16px/1 var(--display);cursor:pointer;transition:background-color .3s ease,transform .4s var(--ease)}
+.nr-load-b svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .35s var(--ease)}
+.nr-load-b:hover{background:#5A22B3}
+.nr-load-b:hover svg{transform:translateY(3px)}
+.nr-load-b:focus-visible{outline:2px solid #431291;outline-offset:3px}
+/* Pharmacies without the map: the intro sits on the left, like the other pages */
+.ph-sec:not(.ph-zoom) h2{grid-column:1/9;grid-row:auto;margin-top:0}
+.ph-sec:not(.ph-zoom) .lede{grid-column:1/8;grid-row:auto;margin-top:24px}
+/* Companies figures map: the flat violet version (no satellite ground) */
+.pmap .pm-relief,.pmap .jp-sea{display:none!important}
+.pmap .pm-land path{fill:#55387F!important;stroke:rgba(203,185,238,.38)!important}
+.pmap .hl,.pmap .hl[data-c="jp"],.pmap .chd{fill:#9B7BDB!important;fill-opacity:1!important;stroke:#fff;stroke-width:.8}
+.pmap .jp .box{fill:#2A1650!important}
+
+/* between pages: the new page rises from below over the old one, which steps back and darkens; the header stays put.
+   Cross-document view transitions (Chrome, Edge, Safari 18.2+); other browsers simply change the page */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .hd{view-transition-name:site-hd}
+  ::view-transition{background:#14052E}
+  ::view-transition-group(site-hd){animation:none;z-index:3}
+  ::view-transition-old(site-hd){animation:none;opacity:0}
+  ::view-transition-new(site-hd){animation:none}
+  ::view-transition-old(root){animation:pt-back .95s cubic-bezier(.65,0,.25,1) both;transform-origin:50% 40%}
+  ::view-transition-new(root){animation:pt-up .95s cubic-bezier(.65,0,.25,1) both}
+  @keyframes pt-back{from{clip-path:inset(0 round 0)}25%{clip-path:inset(0 round 32px)}to{transform:scale(.9);filter:brightness(.45);clip-path:inset(0 round 32px)}}
+  @keyframes pt-up{from{transform:translateY(100vh);clip-path:inset(0 round 40px 40px 0 0)}88%{clip-path:inset(0 round 40px 40px 0 0)}to{transform:none;clip-path:inset(0 round 0)}}
+}

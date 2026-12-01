@@ -130,3 +130,12 @@
     im.style.width=W.toFixed(0)+'px'; im.style.height=H.toFixed(0)+'px'; im.style.maxWidth='none'; im.style.maxHeight='none'; }
   document.querySelectorAll('.lp-card .lp-logo img').forEach(function(im){ if(im.complete) fit(im); else im.addEventListener('load',function(){ fit(im); }); });
 })();
+
+/* the slide between pages (@view-transition in v2.css) plays only for a click in the menu (header, its dropdown, the phone menu): not for other links, not on back/forward */
+(function(){
+  var clicked=0;
+  document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('.hd a[href],.pn-dd a[href]')) clicked=Date.now(); },true);
+  addEventListener('pageswap',function(e){ if(!e.viewTransition) return;
+    var trav=e.activation&&e.activation.navigationType==='traverse';
+    if(trav||Date.now()-clicked>1500) e.viewTransition.skipTransition(); });
+})();
