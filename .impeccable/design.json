@@ -1,0 +1,165 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-12-01T17:25:07.400645Z",
+ "title": "Design System: Astrasana Holding AG",
+ "extensions": {
+  "colorMeta": {
+   "holding-violet": {
+    "role": "primary",
+    "displayName": "Holding Violet",
+    "canonical": "#431291",
+    "tonalRamp": [
+     "#14052E",
+     "#1A063A",
+     "#280A58",
+     "#330E6F",
+     "#431291",
+     "#5A22B3",
+     "#7E52CC",
+     "#CBB9EE"
+    ]
+   },
+   "lilac-wash": {
+    "role": "neutral",
+    "displayName": "Lilac Wash",
+    "canonical": "#F3EDFC",
+    "tonalRamp": [
+     "#bdaed5",
+     "#ddd4e9",
+     "#eee9f4",
+     "#F3EDFC",
+     "#f7f6f8",
+     "#ffffff"
+    ]
+   },
+   "near-black": {
+    "role": "neutral",
+    "displayName": "Near-Black Violet",
+    "canonical": "#0B0218"
+   }
+  },
+  "typographyMeta": {
+   "display": {
+    "displayName": "Display",
+    "purpose": "Page titles and the homepage hero."
+   },
+   "headline": {
+    "displayName": "Headline",
+    "purpose": "Section headlines, risen line by line."
+   },
+   "body": {
+    "displayName": "Body",
+    "purpose": "Running text, 65-75ch."
+   }
+  },
+  "shadows": [
+   {
+    "name": "hover-lift",
+    "value": "0 30px 60px -34px rgba(67,18,145,.4)",
+    "purpose": "Partner cards on hover only."
+   },
+   {
+    "name": "portrait-lift",
+    "value": "0 40px 80px -50px rgba(67,18,145,.55)",
+    "purpose": "Quoted person's photograph."
+   }
+  ],
+  "motion": [
+   {
+    "name": "ease-land",
+    "value": "cubic-bezier(.16,1,.3,1)",
+    "purpose": "Every settle: reveals, hovers, dropdown."
+   },
+   {
+    "name": "page-slide",
+    "value": "0.95s cubic-bezier(.65,0,.25,1)",
+    "purpose": "Menu page transition: new page rises over the old one."
+   }
+  ],
+  "breakpoints": [
+   {
+    "name": "phone",
+    "value": "760px"
+   },
+   {
+    "name": "tablet",
+    "value": "980px"
+   },
+   {
+    "name": "desktop",
+    "value": "981px"
+   }
+  ]
+ },
+ "components": [
+  {
+   "name": "Primary Button",
+   "kind": "button",
+   "refersTo": "button-primary",
+   "description": "The one action of a section.",
+   "html": "<a class=\"ds-btn\" href=\"#\">Contact</a>",
+   "css": ".ds-btn{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 26px;border-radius:999px;background:#431291;color:#fff;font:600 15px/1 Montserrat,system-ui,sans-serif;text-decoration:none;transition:background-color .3s ease}.ds-btn::after{content:'\\2192';transition:transform .35s cubic-bezier(.16,1,.3,1)}.ds-btn:hover{background:#5A22B3}.ds-btn:hover::after{transform:translateX(4px)}.ds-btn:focus-visible{outline:2px solid #431291;outline-offset:3px}"
+  },
+  {
+   "name": "Arrow Link",
+   "kind": "custom",
+   "refersTo": "link-arrow",
+   "description": "Secondary action inside cards.",
+   "html": "<a class=\"ds-link\" href=\"#\">Website <span>→</span></a>",
+   "css": ".ds-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:600 14px/1.3 Montserrat,system-ui,sans-serif;color:#431291;text-decoration:none}.ds-link span{transition:transform .35s cubic-bezier(.16,1,.3,1)}.ds-link:hover span{transform:translateX(4px)}"
+  },
+  {
+   "name": "Partner Card",
+   "kind": "card",
+   "refersTo": "partner-card",
+   "description": "White card, violet logo, flat at rest, lifts on hover.",
+   "html": "<div class=\"ds-card\"><div class=\"ds-logo\">LOGO</div><h3>Partner name</h3><p>One factual line about the partner.</p></div>",
+   "css": ".ds-card{display:flex;flex-direction:column;gap:14px;padding:32px;border-radius:24px;background:linear-gradient(180deg,#fff 35%,#F3EDFC 100%);transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s ease}.ds-card:hover{transform:translateY(-4px);box-shadow:0 30px 60px -34px rgba(67,18,145,.4)}.ds-logo{font:700 22px Montserrat,sans-serif;color:#431291}.ds-card h3{font:500 24px/1.12 Montserrat,sans-serif;letter-spacing:-.03em;color:#0B0218}.ds-card p{font:400 15px/1.6 'DM Sans',sans-serif;color:#0B0218}"
+  },
+  {
+   "name": "Nav Pill",
+   "kind": "nav",
+   "refersTo": "nav-pill",
+   "description": "Header items in a floating glass pill.",
+   "html": "<nav class=\"ds-nav\"><a>Companies</a><a class=\"on\">Pharma</a><a>News</a></nav>",
+   "css": ".ds-nav{display:inline-flex;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 12px 32px -14px rgba(0,0,0,.25)}.ds-nav a{display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:999px;font:500 14px 'DM Sans',sans-serif;color:#47423f}.ds-nav a.on{background:#431291;color:#fff}"
+  }
+ ],
+ "narrative": {
+  "northStar": "The Swiss Dispensary",
+  "keyCharacteristics": [
+   "White and near-black dominate; violet is a signature, not a surface.",
+   "Montserrat for display, DM Sans for text; no third family.",
+   "Real photography and real documents as the imagery.",
+   "Motion that is scrubbed by the scroll and always lands softly.",
+   "One clear action per section, pill-shaped."
+  ],
+  "rules": [
+   {
+    "name": "The Seal Rule",
+    "body": "Holding Violet covers at most a tenth of any corporate screen.",
+    "section": "colors"
+   },
+   {
+    "name": "The Own-Colour Rule",
+    "body": "Group companies keep their own colours; partner logos are tinted violet on partner cards by the client's choice, the single exception.",
+    "section": "colors"
+   },
+   {
+    "name": "The No-Kicker Rule",
+    "body": "No small uppercase letter-spaced labels above headings.",
+    "section": "typography"
+   },
+   {
+    "name": "The Two-Family Rule",
+    "body": "Montserrat and DM Sans only.",
+    "section": "typography"
+   },
+   {
+    "name": "The Flat-At-Rest Rule",
+    "body": "Cards have no outline and no shadow at rest.",
+    "section": "elevation"
+   }
+  ]
+ }
+}

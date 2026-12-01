@@ -138,13 +138,21 @@
 
   /* 3. statements: words fill with colour as they are read (scrubbed to the scroll) */
   function highlight(el,muted,active){ own(el);
-    var s=Split.create(keep(el),{type:'words,lines',mask:'lines'}), w=s.words; if(!w.length) return;
+    var s=Split.create(keep(el),{type:'words'}), w=s.words; /* words only: a line mask measured before the fonts settle broke the rag */ if(!w.length) return;
     g.set(w,{color:muted});
     ST.create({trigger:el,start:'top 85%',end:'top 35%',scrub:true,onUpdate:function(self){ var head=self.progress*w.length;
       w.forEach(function(word,i){ g.set(word,{color:g.utils.interpolate(muted,active,g.utils.clamp(0,1,head-i))}); }); }}); }
   if(innerWidth<=980) $('.ph-sec .lede').forEach(function(el){ highlight(el,'rgba(35,31,32,.18)','#231f20'); });
   $('.co .ttl .lede').forEach(function(el){ highlight(el,'rgba(26,6,58,.2)','#1A063A'); });
   $('.x3d-sec .txt').forEach(function(el){ highlight(el,'rgba(243,238,235,.18)','rgba(243,238,235,.86)'); });
+  /* Pharma quote: the mark drops in, the words fill with violet as they are read, the photo opens from below, the name follows */
+  $('.lp-quote').forEach(function(q){ var bq=q.querySelector('blockquote'), mk=q.querySelector('.lp-qmark'), ph=q.querySelector('.lp-qimg'), nm=$('.lp-qname,.lp-qrole',q);
+    own(q.querySelector('.lp-qbody')); if(ph) own(ph);
+    if(bq) highlight(bq,'rgba(67,18,145,.16)','#431291');
+    var tl=g.timeline({scrollTrigger:{trigger:q,start:'top 75%',once:true}});
+    if(ph) tl.fromTo(ph,{clipPath:'inset(100% 0% 0% 0% round 24px)'},{clipPath:'inset(0% 0% 0% 0% round 24px)',duration:1.3,ease:'expo.out'},0).fromTo(ph.querySelector('img'),{scale:1.25},{scale:1,duration:1.6,ease:'expo.out'},0);
+    if(mk) tl.fromTo(mk,{autoAlpha:0,scale:.4,rotate:-14,transformOrigin:'0% 100%'},{autoAlpha:1,scale:1,rotate:0,duration:1,ease:'back.out(1.8)'},.15);
+    if(nm.length) g.fromTo(nm,{autoAlpha:0,x:-20},{autoAlpha:1,x:0,duration:.8,stagger:.08,ease:'expo.out',scrollTrigger:{trigger:nm[0],start:'top 92%',once:true}}); });
 
   /* 4. photographs settle from a slight zoom as they come in */
   $('.co .ph img,.img-sec .ph img,.tg .ph img').forEach(function(img){
