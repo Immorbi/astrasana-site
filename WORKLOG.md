@@ -40,6 +40,7 @@ The site has no React, so each component was rewritten as a small vanilla module
 | PillNav | Hover fill, roll, spring and intro of the menu | `corporate/pill-nav.js` |
 | LiquidEther | Tried as the first-screen ground, replaced by SideRays (kept, not loaded) | `corporate/liquid-ether.js` |
 | GradientWaves | Tried as the first-screen ground, replaced (kept, not loaded) | `corporate/waves.js` |
+| Team 2 (idea only) | Team & Career: one large index of names beside a fixed portrait slot. Written from scratch, because the Pro block needs the license key | `corporate/team-index.js` |
 | WarpText | Tried on the headline, removed on request (kept, not loaded) | `corporate/warp-text.js` |
 
 ## Skills and tools
