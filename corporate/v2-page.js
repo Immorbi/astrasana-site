@@ -4,6 +4,8 @@
   try{ if(/Chrome\//.test(navigator.userAgent)&&!/Edg\/|OPR\//.test('')&&CSS.supports('backdrop-filter','url(#liquid)')) document.documentElement.classList.add('lg'); }catch(e){}
   var hd=document.getElementById('hd'), btn=hd.querySelector('.menu-btn'), menu=document.getElementById('menu');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* the homepage's preloader is for the first page of a visit only: any page seen counts as the visit having started */
+  try{ sessionStorage.setItem('as-pre','1'); }catch(e){}
 
   /* header: a hairline once the page scrolls; the phone menu */
   function onScroll(){ hd.classList.toggle('scrolled',scrollY>8); }
