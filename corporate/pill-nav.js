@@ -49,12 +49,12 @@
      small glass circle (a slanted one for the pages that are still on astrasana.ch). On phones the items are listed in
      the open menu under their heading. */
   var LIVE='https://www.astrasana.ch/en/';
-  var DD={about:[['Companies','companies.html'],['Pharma','pharma.html'],['Partners','partners.html'],['Team & Career','team.html']],
+  var DD={about:[['About Us','./#about','3d'],['Team & Career','team.html']],
           med:[['Patients',LIVE+'medical-cannabis'],['Pharmacies','pharmacies.html'],['Doctors',LIVE+'doctors']]};
   var file=location.pathname.split('/').pop()||'index.html', isNews=/^news(-.*)?\.html$/.test(file);
   var ARR='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>', EXT='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg>';
   function item(it,cls){ var ext=/^https?:/.test(it[1]), here=!ext&&(it[1]===file||(it[1]==='news.html'&&isNews));
-    return '<a class="'+cls+'" href="'+it[1]+'"'+(ext?' target="_blank" rel="noopener"':'')+(here?' aria-current="page"':'')+'><span>'+it[0].replace('&','&amp;')+(ext?'<span class="vh"> (astrasana.ch, opens in a new tab)</span>':'')+'</span></a>'; }
+    return '<a class="'+cls+'" href="'+it[1]+'"'+(ext?' target="_blank" rel="noopener"':'')+(here?' aria-current="page"':'')+'><span>'+it[0].replace('&','&amp;')+(ext?'<span class="vh"> (astrasana.ch, opens in a new tab)</span>':'')+(it[2]?'<span class="pn-3d" aria-hidden="true">3D</span><span class="vh"> (with a 3D story)</span>':'')+'</span></a>'; }
   var panels=[];
   [].slice.call(nav.querySelectorAll('a.dd-t')).forEach(function(t){ var key=t.getAttribute('data-dd'), list=DD[key]; if(!list) return;
     var dd=document.createElement('div'); dd.className='pn-dd'; dd.id='pn-dd-'+key; dd.setAttribute('role','menu');
@@ -65,7 +65,7 @@
     t.setAttribute('aria-haspopup','true'); t.setAttribute('aria-expanded','false'); t.setAttribute('aria-controls',dd.id);
     if(!page&&list.some(function(it){ return it[1]===file||(it[1]==='news.html'&&isNews); })) page=t;
     var shut=0;
-    function pos(){ var r=t.getBoundingClientRect(), hb=nav.getBoundingClientRect(); dd.style.left=Math.round(r.left+r.width/2)+'px'; dd.style.width=t.offsetWidth+'px'; dd.style.top=Math.round(Math.max(r.bottom,hb.bottom)+10)+'px'; }
+    function pos(){ var r=t.getBoundingClientRect(), hb=nav.getBoundingClientRect(); dd.style.left=Math.round(r.left+r.width/2)+'px'; dd.style.minWidth=t.offsetWidth+'px'; dd.style.width='max-content'; dd.style.top=Math.round(Math.max(r.bottom,hb.bottom)+10)+'px'; }
     function hide(){ dd.classList.remove('on'); t.classList.remove('dd-on'); t.setAttribute('aria-expanded','false'); }
     function open(){ if(!wide.matches) return; clearTimeout(shut); panels.forEach(function(o){ if(o.dd!==dd) o.hide(); }); pos(); dd.classList.add('on'); t.classList.add('dd-on'); t.setAttribute('aria-expanded','true'); }
     function close(){ shut=setTimeout(hide,170); }
