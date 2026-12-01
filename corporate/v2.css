@@ -2209,7 +2209,7 @@ main>.lp-hero{margin-top:calc(96px + clamp(12px,2vw,32px))!important}
 /* without the WebGL glass (narrow screens) the giant line is plain lilac: the SVG liquid filter drew outlines and streaks */
 .bl > .bl-stage:not(.bl-gl) > .bl-line{filter:none!important;-webkit-text-fill-color:#9A74E0!important;color:#9A74E0!important}
 /* first screen with the drop falling into the vial (white): the pharmacy opens through the mark on the same white */
-body:has(.hero-drop) .phx.phx-rev{background:#C59BEF!important} /* the lilac at the foot of the machine film's last frame (the hand), so the pharmacy mark opens straight out of it */
+body:has(.hero-drop) .phx.phx-rev{background:#fff!important} /* the pharmacy mark block on white, as before */
 .hero-drop .stage::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;top:auto;height:22%;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,#fff 100%)!important}
 /* About Us dropdown under the glass header: the same milky liquid glass, items fill with violet on hover */
 .pn-dd{position:fixed;z-index:60;top:0;left:0;min-width:240px;padding:8px;border-radius:22px;display:grid;gap:2px;
@@ -2544,3 +2544,5 @@ body:has(main > .lp-hero-img) .nr-all{padding-top:clamp(24px,3vw,48px)!important
 .dc.on .dc-r{visibility:hidden}
 .dc.on .dc-x{display:inline}
 .hero-drop .stage h1 .dc.on,.hero-drop .stage h1 .dc.on *{color:var(--dc-tint,#fff)!important}
+/* the machine film's foot melts into white, so the white block with the mark follows without a hard edge */
+.hero-drop .stage::after{height:26%!important;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 55%,#fff 100%)!important}
