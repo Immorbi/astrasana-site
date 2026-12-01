@@ -10,7 +10,7 @@
 <!-- the site's existing families (DM Sans, Montserrat); only lighter weights are added for the large figures -->
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="corporate/img/brand/logo-color.svg" type="image/svg+xml">
-<link rel="stylesheet" href="corporate/v2.css?v=ar1">
+<link rel="stylesheet" href="corporate/v2.css?v=ar3">
 <script>/* old links to chapters of the 3D story (/#history-1) open that chapter in About Us */
 (function(){ var m=/^#history-(\d{1,2})$/.exec(location.hash); if(m) location.replace('about-us/?chapter='+m[1]); })();</script>
 <script>document.documentElement.classList.add('js');
@@ -40,22 +40,25 @@
 <main id="main">
   <!-- copy and picture from https://www.astrasana.ch/en/newsroom/sanity-group-avaay-partnership -->
   <article class="ar grid sec rv" aria-labelledby="t-ar">
-    <a class="ar-back up" href="news.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg><span>All articles</span></a>
-    <time class="ar-date up">15 June 2026</time>
-    <h1 id="t-ar" class="ar-t up">Partnership with Sanity Group: avaay Medical in Switzerland</h1>
-    <p class="ar-lede up">Bogen Pharma, a subsidiary of Astrasana Holding AG, partners with Berlin-based Sanity Group to bring the avaay Medical product line to Switzerland.</p>
+    <div class="ar-top">
+      <a class="ar-back up" href="news.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg><span>All articles</span></a>
+      <time class="ar-date up">15 June 2026</time>
+      <h1 id="t-ar" class="ar-t up">Partnership with Sanity Group: avaay Medical in Switzerland</h1>
+      <p class="ar-lede up">Bogen Pharma, a subsidiary of Astrasana Holding AG, partners with Berlin-based Sanity Group to bring the avaay Medical product line to Switzerland.</p>
+    </div>
     <figure class="ar-img up"><img src="corporate/img/news/sanity-announcement.webp" alt="Partnership with Sanity Group: avaay Medical in Switzerland" width="1200" height="675"></figure>
+    <nav class="ar-toc up" aria-label="Partnership with Sanity Group: avaay Medical in Switzerland"><ol><li><a href="#s1">A Dynamic Swiss Market</a></li><li><a href="#s2">Voices on the Partnership</a></li><li><a href="#s3">Combined Expertise</a></li><li><a href="#s4">About Sanity Group</a></li></ol></nav>
     <div class="ar-body up">
       <p>Bogen Pharma GmbH, a subsidiary of Astrasana Holding AG, is entering into a partnership with Berlin-based cannabis company Sanity Group. The goal of the collaboration is to sustainably strengthen patient care with cannabinoid-based medicines from Sanity’s avaay Medical brand in Switzerland and to further improve access to innovative therapy options.</p>
-      <h2>A Dynamic Swiss Market</h2>
+      <h2 id="s1">A Dynamic Swiss Market</h2>
       <p>The Swiss medical cannabis market is developing dynamically: around 6,000 patients currently benefit from corresponding medical therapies. Cannabis flowers in particular are becoming increasingly relevant in prescribing practice, while extracts play a complementary role. At the same time, telemedicine is gaining importance for low-threshold, efficient patient care.</p>
       <p>Against this backdrop, Sanity Group sees its strengthened presence in Switzerland as an important strategic step: the partnership with Astrasana underscores the country’s significance for medical care in the European context.</p>
-      <h2>Voices on the Partnership</h2>
+      <h2 id="s2">Voices on the Partnership</h2>
       <p>“Switzerland is a key market for us in Europe, both in terms of medical care and with regard to modern regulatory approaches. We are very pleased about the collaboration with Astrasana and look forward to further improving patient care together,” says Leonhard Friedrich, Managing Director of Sanity Group Switzerland.</p>
       <p>“We had been looking for a high-quality addition to our existing portfolio for some time,” explains Yves Antoniazzi, Managing Director of Astrasana Holding AG. “However, the strong demand following legalisation in Germany led to supply bottlenecks at many manufacturers, which often made long-term collaboration difficult. With Sanity Group and the avaay Medical product line, we have now found the right partner. The combination of high product quality, professional structures and reliable supply capability gives us the confidence that we can continue to offer our patients in Switzerland a first-class range in the future.”</p>
-      <h2>Combined Expertise</h2>
+      <h2 id="s3">Combined Expertise</h2>
       <p>The partnership aims to pool the expertise of both companies in order to address the growing demand in the Swiss market. By combining pharmaceutical competence, digital infrastructure and market experience, the partners intend to set new standards in the supply of medical cannabis.</p>
-      <h2>About Sanity Group</h2>
+      <h2 id="s4">About Sanity Group</h2>
       <p>Sanity Group’s mission is to improve people’s quality of life through the meaningful use of cannabinoids and the endocannabinoid system, with a focus on cannabinoid-based medicines and consumer goods. Founded in Berlin in 2018 by Finn Age Hänsel, Sanity Group includes Vayamed, avaay Medical and ZOIKS (medical cannabis), Endosane Pharmaceuticals (finished medicinal products), vaay (lifestyle) and Grashaus Projects (scientific recreational cannabis pilot study in Baselland, Switzerland).</p>
     </div>
   </article>
@@ -114,7 +117,7 @@
 <script src="land/vendor/motion/lenis.min.js" defer></script>
 <script src="corporate/motion.js?v=sm3" defer></script>
 <script src="corporate/v2.js?v=fs7" defer></script>
-<script src="corporate/news.js?v=nr1" defer></script>
+<script src="corporate/news.js?v=ar2" defer></script>
 <script src="corporate/liquid-glass.js?v=lg4" defer></script>
 <script src="corporate/pill-nav.js?v=pn2" defer></script>
 </body>

@@ -10,7 +10,7 @@
 <!-- the site's existing families (DM Sans, Montserrat); only lighter weights are added for the large figures -->
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="corporate/img/brand/logo-color.svg" type="image/svg+xml">
-<link rel="stylesheet" href="corporate/v2.css?v=ar1">
+<link rel="stylesheet" href="corporate/v2.css?v=ar3">
 <script>/* old links to chapters of the 3D story (/#history-1) open that chapter in About Us */
 (function(){ var m=/^#history-(\d{1,2})$/.exec(location.hash); if(m) location.replace('about-us/?chapter='+m[1]); })();</script>
 <script>document.documentElement.classList.add('js');
@@ -40,23 +40,26 @@
 <main id="main">
   <!-- copy and picture from https://www.astrasana.ch/en/newsroom/graeub-astravet-vertrieb -->
   <article class="ar grid sec rv" aria-labelledby="t-ar">
-    <a class="ar-back up" href="news.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg><span>All articles</span></a>
-    <time class="ar-date up">16 March 2026</time>
-    <h1 id="t-ar" class="ar-t up">GRAEUB Distributes ASTRAVET in Switzerland</h1>
-    <p class="ar-lede up">GRAEUB, part of the LIVISTO Group, takes over exclusive distribution of the ASTRAVET veterinary product line in Switzerland through its established distribution channels.</p>
+    <div class="ar-top">
+      <a class="ar-back up" href="news.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg><span>All articles</span></a>
+      <time class="ar-date up">16 March 2026</time>
+      <h1 id="t-ar" class="ar-t up">GRAEUB Distributes ASTRAVET in Switzerland</h1>
+      <p class="ar-lede up">GRAEUB, part of the LIVISTO Group, takes over exclusive distribution of the ASTRAVET veterinary product line in Switzerland through its established distribution channels.</p>
+    </div>
     <figure class="ar-img up"><img src="corporate/img/news/graeub-announcement.webp" alt="GRAEUB Distributes ASTRAVET in Switzerland" width="1200" height="675"></figure>
+    <nav class="ar-toc up" aria-label="GRAEUB Distributes ASTRAVET in Switzerland"><ol><li><a href="#s1">About GRAEUB</a></li><li><a href="#s2">ASTRAVET – Cannabis-based animal health from Switzerland</a></li><li><a href="#s3">Growing Market for Veterinary Cannabis</a></li><li><a href="#s4">Quality and Innovation</a></li><li><a href="#s5">Press contacts</a></li></ol></nav>
     <div class="ar-body up">
       <p>GRAEUB, part of the international pharmaceutical network of the LIVISTO Group, is taking over the exclusive distribution of the ASTRAVET veterinary product line in Switzerland. The products will be offered through GRAEUB’s established distribution channels.</p>
-      <h2>About GRAEUB</h2>
+      <h2 id="s1">About GRAEUB</h2>
       <p>With its long-standing experience in the development, manufacture and marketing of health products for livestock, pets and horses, GRAEUB is one of the leading providers in the veterinary sector in Switzerland.</p>
-      <h2>ASTRAVET – Cannabis-based animal health from Switzerland</h2>
+      <h2 id="s2">ASTRAVET – Cannabis-based animal health from Switzerland</h2>
       <p>The ASTRAVET product line is developed by Astrasana Animal Health AG, a subsidiary of Astrasana Holding AG, and manufactured in Switzerland. Astrasana Animal Health focuses on cannabis-based health products for animals, developed in collaboration with veterinarians.</p>
-      <h2>Growing Market for Veterinary Cannabis</h2>
+      <h2 id="s3">Growing Market for Veterinary Cannabis</h2>
       <p>The use of cannabis-based products in veterinary medicine is gaining increasing attention across Europe. Veterinarians are deploying cannabinoids particularly for the management of chronic pain, inflammation, and anxiety in companion animals. Switzerland occupies a pioneering role in the regulation of this sector, providing a clear legal framework for the development and distribution of such products.</p>
       <p>Through the partnership with GRAEUB, the ASTRAVET product line gains access to a comprehensive distribution network that covers veterinary practices, animal clinics, and pharmacies throughout Switzerland. This enables efficient and reliable supply to veterinarians and their animal patients.</p>
-      <h2>Quality and Innovation</h2>
+      <h2 id="s4">Quality and Innovation</h2>
       <p>All ASTRAVET products are manufactured under the strictest pharmaceutical conditions in Switzerland and undergo comprehensive quality controls. The formulations are based on current scientific findings and are continuously refined in collaboration with veterinary professionals. The partnership between Astrasana Animal Health and GRAEUB combines innovation in product development with established distribution expertise in the Swiss veterinary market.</p>
-      <h2>Press contacts</h2>
+      <h2 id="s5">Press contacts</h2>
       <p>GRAEUB: Dr. med. vet. Sabina Lutz, Sabina.Lutz@graeub.com</p>
       <p>Astrasana Animal Health: Yves Antoniazzi, antoniazzi@astrasana.com</p>
     </div>
@@ -116,7 +119,7 @@
 <script src="land/vendor/motion/lenis.min.js" defer></script>
 <script src="corporate/motion.js?v=sm3" defer></script>
 <script src="corporate/v2.js?v=fs7" defer></script>
-<script src="corporate/news.js?v=nr1" defer></script>
+<script src="corporate/news.js?v=ar2" defer></script>
 <script src="corporate/liquid-glass.js?v=lg4" defer></script>
 <script src="corporate/pill-nav.js?v=pn2" defer></script>
 </body>

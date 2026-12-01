@@ -21,3 +21,13 @@
       onComplete:function(){ if(ST) ST.refresh(); }});
     else if(ST) ST.refresh(); }); });
 })();
+/* article pages: the section list lights the section being read and scrolls to one when clicked */
+(function(){
+  var toc=document.querySelector('.ar-toc'); if(!toc||!('IntersectionObserver' in window)) return;
+  var links=[].slice.call(toc.querySelectorAll('a')), hs=links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+  function set(i){ links.forEach(function(a,k){ a.classList.toggle('on',k===i); }); }
+  function pick(){ var y=innerHeight*.35, cur=0; hs.forEach(function(h,k){ if(h&&h.getBoundingClientRect().top<y) cur=k; }); set(cur); }
+  addEventListener('scroll',pick,{passive:true}); pick();
+  links.forEach(function(a,k){ a.addEventListener('click',function(e){ var h=hs[k]; if(!h) return; e.preventDefault();
+    var y=h.getBoundingClientRect().top+scrollY-120; if(window.Motion&&Motion.lenis) Motion.lenis.scrollTo(y,{duration:1.1}); else scrollTo({top:y,behavior:'smooth'}); }); });
+})();

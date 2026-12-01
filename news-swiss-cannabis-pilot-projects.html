@@ -10,7 +10,7 @@
 <!-- the site's existing families (DM Sans, Montserrat); only lighter weights are added for the large figures -->
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="corporate/img/brand/logo-color.svg" type="image/svg+xml">
-<link rel="stylesheet" href="corporate/v2.css?v=ar1">
+<link rel="stylesheet" href="corporate/v2.css?v=ar3">
 <script>/* old links to chapters of the 3D story (/#history-1) open that chapter in About Us */
 (function(){ var m=/^#history-(\d{1,2})$/.exec(location.hash); if(m) location.replace('about-us/?chapter='+m[1]); })();</script>
 <script>document.documentElement.classList.add('js');
@@ -40,18 +40,21 @@
 <main id="main">
   <!-- copy and picture from https://www.astrasana.ch/en/newsroom/swiss-cannabis-pilot-projects -->
   <article class="ar grid sec rv" aria-labelledby="t-ar">
-    <a class="ar-back up" href="news.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg><span>All articles</span></a>
-    <time class="ar-date up">28 October 2025</time>
-    <h1 id="t-ar" class="ar-t up">Cannabis Delivery Pilot in Graubünden</h1>
-    <p class="ar-lede up">Zurich-based Astrasana Research AG has submitted an application for a pilot project for regulated cannabis distribution by mail. The canton of Graubünden is considered an ideal location.</p>
+    <div class="ar-top">
+      <a class="ar-back up" href="news.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg><span>All articles</span></a>
+      <time class="ar-date up">28 October 2025</time>
+      <h1 id="t-ar" class="ar-t up">Cannabis Delivery Pilot in Graubünden</h1>
+      <p class="ar-lede up">Zurich-based Astrasana Research AG has submitted an application for a pilot project for regulated cannabis distribution by mail. The canton of Graubünden is considered an ideal location.</p>
+    </div>
     <figure class="ar-img up"><img src="corporate/img/news/pharmacist-consultation.webp" alt="Cannabis Delivery Pilot in Graubünden" width="1200" height="675"></figure>
+    <nav class="ar-toc up" aria-label="Cannabis Delivery Pilot in Graubünden"><ol><li><a href="#s1">Delivery as an access model</a></li><li><a href="#s2">Scientific supervision</a></li><li><a href="#s3">Approval pending</a></li></ol></nav>
     <div class="ar-body up">
       <p>Zurich-based Astrasana Research AG has submitted an application to the Federal Office of Public Health (FOPH) for a pilot project on regulated cannabis distribution by mail. The canton of Graubünden is considered an ideal location — particularly due to its vast geography and limited accessibility of distribution points in rural areas.</p>
-      <h2>Delivery as an access model</h2>
+      <h2 id="s1">Delivery as an access model</h2>
       <p>While existing Swiss pilot projects rely on stationary distribution points in cities such as Zurich, Basel, or Bern, Astrasana Research AG is pursuing a new approach: distribution by mail. This would allow people in remote areas to participate in the project — a model that is particularly relevant for the canton of Graubünden.</p>
-      <h2>Scientific supervision</h2>
+      <h2 id="s2">Scientific supervision</h2>
       <p>The pilot project will be scientifically supervised in collaboration with the Zurich University of Applied Sciences (ZHAW). The focus is on the societal impact of regulated access via postal delivery, as well as questions of product safety and education.</p>
-      <h2>Approval pending</h2>
+      <h2 id="s3">Approval pending</h2>
       <p>The application is under review by the FOPH. Federal approval is a prerequisite for the project to begin. Graubünden would thus become the first canton where cannabis could be delivered by post as part of a pilot project.</p>
     </div>
   </article>
@@ -110,7 +113,7 @@
 <script src="land/vendor/motion/lenis.min.js" defer></script>
 <script src="corporate/motion.js?v=sm3" defer></script>
 <script src="corporate/v2.js?v=fs7" defer></script>
-<script src="corporate/news.js?v=nr1" defer></script>
+<script src="corporate/news.js?v=ar2" defer></script>
 <script src="corporate/liquid-glass.js?v=lg4" defer></script>
 <script src="corporate/pill-nav.js?v=pn2" defer></script>
 </body>

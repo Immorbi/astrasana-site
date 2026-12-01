@@ -10,7 +10,7 @@
 <!-- the site's existing families (DM Sans, Montserrat); only lighter weights are added for the large figures -->
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="corporate/img/brand/logo-color.svg" type="image/svg+xml">
-<link rel="stylesheet" href="corporate/v2.css?v=ar1">
+<link rel="stylesheet" href="corporate/v2.css?v=ar3">
 <script>/* old links to chapters of the 3D story (/#history-1) open that chapter in About Us */
 (function(){ var m=/^#history-(\d{1,2})$/.exec(location.hash); if(m) location.replace('about-us/?chapter='+m[1]); })();</script>
 <script>document.documentElement.classList.add('js');
@@ -40,20 +40,23 @@
 <main id="main">
   <!-- copy and picture from https://www.astrasana.ch/en/newsroom/swissmedic-cultivation-licence -->
   <article class="ar grid sec rv" aria-labelledby="t-ar">
-    <a class="ar-back up" href="news.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg><span>All articles</span></a>
-    <time class="ar-date up">27 May 2025</time>
-    <h1 id="t-ar" class="ar-t up">Swissmedic Cannabis Cultivation Licence</h1>
-    <p class="ar-lede up">Astrasana Pharma AG has been granted a Swissmedic licence for the controlled cultivation of medical cannabis with THC content above 1%.</p>
+    <div class="ar-top">
+      <a class="ar-back up" href="news.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg><span>All articles</span></a>
+      <time class="ar-date up">27 May 2025</time>
+      <h1 id="t-ar" class="ar-t up">Swissmedic Cannabis Cultivation Licence</h1>
+      <p class="ar-lede up">Astrasana Pharma AG has been granted a Swissmedic licence for the controlled cultivation of medical cannabis with THC content above 1%.</p>
+    </div>
     <figure class="ar-img up"><img src="corporate/img/news/cannabis-field-aerial.webp" alt="Swissmedic Cannabis Cultivation Licence" width="1200" height="675"></figure>
+    <nav class="ar-toc up" aria-label="Swissmedic Cannabis Cultivation Licence"><ol><li><a href="#s1">Comprehensive Licensing Portfolio</a></li><li><a href="#s2">Strategic Outlook</a></li><li><a href="#s3">Regulatory Context</a></li></ol></nav>
     <div class="ar-body up">
       <p>The Astrasana Group announces that its subsidiary Astrasana Pharma AG has received a cultivation licence for medical cannabis from Swissmedic. This licence permits the controlled cultivation of cannabis plants with THC content above 1% and represents a significant milestone for the company.</p>
-      <h2>Comprehensive Licensing Portfolio</h2>
+      <h2 id="s1">Comprehensive Licensing Portfolio</h2>
       <p>With the Swissmedic cultivation licence for Astrasana Pharma AG, the pharmaceutical wholesale permits (GDP) and narcotics authorisations held by Bogen Pharma AG in Switzerland, and the fully licensed Astrasana Pharma s.r.o. in the Czech Republic, the group is optimally positioned internationally to actively shape the medical cannabis supply in Europe.</p>
       <p>Cultivation in Switzerland is carried out on behalf of Bogen Pharma AG, which is responsible for processing and distribution to pharmacies and medical institutions.</p>
-      <h2>Strategic Outlook</h2>
+      <h2 id="s2">Strategic Outlook</h2>
       <p>CEO Yves Antoniazzi explains: “With our internationally coordinated structure and regulatory-certified subsidiaries, we are ideally positioned for growth in Switzerland and the Czech Republic.”</p>
       <p>The Astrasana Group pursues a vertically integrated approach spanning cultivation, processing, and distribution — ensuring full control over the value chain and the highest pharmaceutical quality standards.</p>
-      <h2>Regulatory Context</h2>
+      <h2 id="s3">Regulatory Context</h2>
       <p>The granting of a Swissmedic cultivation licence for cannabis with THC content above 1% is subject to stringent requirements. Applicants must demonstrate comprehensive security concepts, qualified personnel, and GMP-compliant infrastructure. The licence is subject to regular Swissmedic inspections and may be revoked in the event of non-compliance.</p>
       <p>For the Astrasana Group, this licence completes the regulatory foundation in Switzerland. Together with the existing production facility in Tagelswangen and the distribution permits held by Bogen Pharma AG, the company is now able to cover the entire value chain from plant to patient within Switzerland. This reduces dependence on international supply chains and strengthens supply security for Swiss patients.</p>
     </div>
@@ -113,7 +116,7 @@
 <script src="land/vendor/motion/lenis.min.js" defer></script>
 <script src="corporate/motion.js?v=sm3" defer></script>
 <script src="corporate/v2.js?v=fs7" defer></script>
-<script src="corporate/news.js?v=nr1" defer></script>
+<script src="corporate/news.js?v=ar2" defer></script>
 <script src="corporate/liquid-glass.js?v=lg4" defer></script>
 <script src="corporate/pill-nav.js?v=pn2" defer></script>
 </body>

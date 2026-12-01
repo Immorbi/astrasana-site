@@ -10,7 +10,7 @@
 <!-- the site's existing families (DM Sans, Montserrat); only lighter weights are added for the large figures -->
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="corporate/img/brand/logo-color.svg" type="image/svg+xml">
-<link rel="stylesheet" href="corporate/v2.css?v=ar1">
+<link rel="stylesheet" href="corporate/v2.css?v=ar3">
 <script>/* old links to chapters of the 3D story (/#history-1) open that chapter in About Us */
 (function(){ var m=/^#history-(\d{1,2})$/.exec(location.hash); if(m) location.replace('about-us/?chapter='+m[1]); })();</script>
 <script>document.documentElement.classList.add('js');
@@ -40,23 +40,26 @@
 <main id="main">
   <!-- copy and picture from https://www.astrasana.ch/en/newsroom/clever-leaves-supply-agreement -->
   <article class="ar grid sec rv" aria-labelledby="t-ar">
-    <a class="ar-back up" href="news.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg><span>All articles</span></a>
-    <time class="ar-date up">31 May 2023</time>
-    <h1 id="t-ar" class="ar-t up">Clever Leaves International Supply Deal</h1>
-    <p class="ar-lede up">Clever Leaves and Astrasana sign a supply agreement for the international distribution of medical cannabis.</p>
+    <div class="ar-top">
+      <a class="ar-back up" href="news.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg><span>All articles</span></a>
+      <time class="ar-date up">31 May 2023</time>
+      <h1 id="t-ar" class="ar-t up">Clever Leaves International Supply Deal</h1>
+      <p class="ar-lede up">Clever Leaves and Astrasana sign a supply agreement for the international distribution of medical cannabis.</p>
+    </div>
     <figure class="ar-img up"><img src="corporate/img/news/botanical-extract-lab.webp" alt="Clever Leaves International Supply Deal" width="1200" height="675"></figure>
+    <nav class="ar-toc up" aria-label="Clever Leaves International Supply Deal"><ol><li><a href="#s1">Agreement Details</a></li><li><a href="#s2">Supply Chain Excellence</a></li><li><a href="#s3">About Clever Leaves</a></li><li><a href="#s4">Significance for European Supply Security</a></li></ol></nav>
     <div class="ar-body up">
       <p>Clever Leaves Holdings Inc., a multinational cannabis company with operations in Colombia and Portugal, has signed an international supply agreement with Astrasana Holding AG.</p>
       <p>The agreement establishes a framework for the supply of EU-GMP certified medical cannabis products from Clever Leaves’ cultivation and processing facilities to Astrasana’s distribution network spanning over 18 countries.</p>
-      <h2>Agreement Details</h2>
+      <h2 id="s1">Agreement Details</h2>
       <p>Under the terms of the agreement, Clever Leaves will supply pharmaceutical-grade cannabis products including:</p>
       <ul><li>Dried cannabis flowers meeting EU-GMP standards</li><li>Standardised cannabis extracts</li><li>API-grade cannabinoid raw materials</li></ul>
       <p>Astrasana will manage the regulatory pathway, importation, and distribution across its established markets in Switzerland, the Czech Republic, and other European territories.</p>
-      <h2>Supply Chain Excellence</h2>
+      <h2 id="s2">Supply Chain Excellence</h2>
       <p>This partnership reinforces Astrasana’s commitment to building a diversified and resilient supply chain for medical cannabis. By partnering with Clever Leaves, Astrasana gains access to large-scale, cost-efficient production while maintaining the highest quality standards required by European pharmaceutical regulators.</p>
-      <h2>About Clever Leaves</h2>
+      <h2 id="s3">About Clever Leaves</h2>
       <p>Clever Leaves Holdings Inc. is a vertically integrated cannabis company with production sites in Colombia and Portugal. The Colombian facilities benefit from optimal climatic conditions for cannabis cultivation, while the Portuguese operation ensures EU-GMP certified processing for the European market. This dual production base enables a reliable and cost-effective supply of pharmaceutical cannabis products.</p>
-      <h2>Significance for European Supply Security</h2>
+      <h2 id="s4">Significance for European Supply Security</h2>
       <p>Diversifying supply sources is an essential component of Astrasana’s business strategy. By collaborating with multiple international cultivation partners, supply security is enhanced and dependence on individual suppliers is reduced. This is particularly important in a regulated market where supply disruptions can have direct consequences for patient care.</p>
     </div>
   </article>
@@ -115,7 +118,7 @@
 <script src="land/vendor/motion/lenis.min.js" defer></script>
 <script src="corporate/motion.js?v=sm3" defer></script>
 <script src="corporate/v2.js?v=fs7" defer></script>
-<script src="corporate/news.js?v=nr1" defer></script>
+<script src="corporate/news.js?v=ar2" defer></script>
 <script src="corporate/liquid-glass.js?v=lg4" defer></script>
 <script src="corporate/pill-nav.js?v=pn2" defer></script>
 </body>
