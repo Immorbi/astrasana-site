@@ -12,7 +12,6 @@
   groups.forEach(function(g,gi){ var h=g.querySelector('h2'), name=h?h.textContent.trim():'Team'; deps.push(name);
     [].slice.call(g.querySelectorAll('.tm-p')).forEach(function(li){
       var c=li.cloneNode(true); c.className='tg-p'; c.dataset.dep=gi; c.removeAttribute('style');
-      var tag=document.createElement('span'); tag.className='tg-d'; tag.textContent=name; c.appendChild(tag);
       c.tabIndex=0; ul.appendChild(c); cards.push(c); }); });
   function pill(label,val,count){ var b=document.createElement('button'); b.type='button'; b.className='tg-b'; b.dataset.v=val;
     b.innerHTML='<i class="tg-fl" aria-hidden="true"></i><span class="tg-l"><span class="tg-a"></span><span class="tg-c" aria-hidden="true"></span></span><em></em>';
