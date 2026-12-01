@@ -10,7 +10,7 @@
   /* header: a hairline once the page scrolls; the phone menu */
   function onScroll(){ hd.classList.toggle('scrolled',scrollY>8); }
   addEventListener('scroll',onScroll,{passive:true}); onScroll();
-  function setMenu(open){ hd.classList.toggle('open',open); btn.setAttribute('aria-expanded',open); btn.setAttribute('aria-label',open?'Close menu':'Open menu'); document.body.style.overflow=open?'hidden':''; }
+  function setMenu(open){ hd.classList.toggle('open',open); btn.setAttribute('aria-expanded',open); btn.setAttribute('aria-label',open?'Close menu':'Open menu'); document.body.style.overflow=open?'hidden':''; var L=window.Motion&&Motion.lenis; if(L){ if(open) L.stop(); else L.start(); } } /* smooth scroll stops under the open menu */
   btn.addEventListener('click',function(){ setMenu(!hd.classList.contains('open')); });
   menu.addEventListener('click',function(e){ if(e.target.closest('a')) setMenu(false); });
   addEventListener('keydown',function(e){ if(e.key==='Escape'&&hd.classList.contains('open')){ setMenu(false); btn.focus(); } });

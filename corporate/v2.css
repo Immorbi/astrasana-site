@@ -2487,3 +2487,52 @@ html.stk .hx .lp-card{flex:none;width:clamp(300px,27vw,400px)}
   .lp-country h3{font-size:clamp(30px,8.5vw,40px);line-height:1;letter-spacing:-.03em}
   .lp-hero-img{padding-top:36px;padding-bottom:36px}
 }
+/* phone menu close cross: the glass layer puts its own span first in the button, so the bars are picked by type, not by child order */
+.hd.open .menu-btn i:first-of-type{transform:translateY(3.75px) rotate(45deg)}
+.hd.open .menu-btn i:last-of-type{transform:translateY(-3.75px) rotate(-45deg)}
+/* phone menu: Contact as the violet pill at the foot of the list (it was white on white) */
+@media (max-width:980px){
+  .hd #menu a.contact{justify-content:center;width:100%;margin-top:24px;min-height:56px;border:0;border-radius:999px;background:#431291!important;color:#fff!important;font:600 18px/1 var(--display);letter-spacing:-.01em}
+  .hd #menu a.contact::after{display:none}
+}
+/* ===== inner pages: image-led heads and an editorial rhythm (text left / image right, then the reverse) ===== */
+.lp-hero.lp-hero-img{background:none!important;border-radius:0!important;color:#0B0218;width:auto;max-width:var(--max);padding:0 var(--pad) clamp(40px,5vw,88px);align-items:end;row-gap:0}
+.lp-hero-img .lp-ht{grid-column:1/7;align-self:end;padding-bottom:clamp(4px,1vw,16px)}
+.lp-hero-img .lp-ht h1{margin-top:0;color:#0B0218;font:500 clamp(40px,5vw,84px)/1.02 var(--display);letter-spacing:-.04em;text-wrap:balance}
+.lp-hero-img .lp-ht .lede{margin-top:clamp(18px,2vw,28px);color:#3A3148;font-size:clamp(17px,1.35vw,21px);line-height:1.55;max-width:34em}
+.lp-hero-img .lp-ht p:not(.lede){color:#4A3F5C!important;font-size:var(--t-s);max-width:40em}
+.lp-hero-img .lp-himg{grid-column:7/13;margin:0;aspect-ratio:5/4;border-radius:24px;box-shadow:none;background:#EFE9F8}
+.lp-hero-img .lp-himg img{object-position:50% 50%}
+/* Pharma: the text block with its photograph on the left, words on the right */
+.lp-split-img{align-items:center}
+.lp-split-img .lp-simg{grid-column:1/6;grid-row:1 / span 2;margin:0;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:#EFE9F8}
+.lp-split-img .lp-simg img{width:100%;height:100%;object-fit:cover;display:block}
+.lp-split-img h2{grid-column:7/13;grid-row:1;align-self:end}
+.lp-split-img p{grid-column:7/13;grid-row:2;align-self:start;margin-top:clamp(20px,2vw,32px)}
+/* News: the list follows the new head */
+body:has(main > .lp-hero-img) .nr-all{padding-top:clamp(24px,3vw,48px)!important}
+@media (max-width:980px){
+  .lp-hero-img .lp-ht,.lp-hero-img .lp-himg,.lp-split-img .lp-simg,.lp-split-img h2,.lp-split-img p{grid-column:1/13;grid-row:auto}
+  .lp-hero-img .lp-himg{margin-top:clamp(24px,4vw,40px);aspect-ratio:4/3}
+  .lp-split-img .lp-simg{aspect-ratio:4/3;margin-bottom:clamp(24px,4vw,40px)}
+}
+/* phones: pictures run to the screen edges, sections breathe less */
+@media (max-width:760px){
+  .lp-hero-img .lp-himg,.lp-split-img .lp-simg{margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad));border-radius:0}
+  .lp-hero.lp-hero-img{padding-bottom:28px}
+  body.sub main > .sec{padding-top:64px}
+}
+/* Pharma rhythm: head (words | picture), text block (picture | words), quote (words | portrait) */
+@media (min-width:981px){
+  .lp-split-img + .lp-quote .lp-qbody{grid-column:1/8;grid-row:1}
+  .lp-split-img + .lp-quote .lp-qimg{grid-column:9/13;grid-row:1}
+}
+@media (max-width:760px){
+  /* phones: the head starts close under the header; long paragraphs wrap plainly (balanced wrapping plus the bound short words left ragged lines) */
+  main>.lp-hero.lp-hero-img{margin-top:calc(64px + 24px)!important}
+  body.sub main p{text-wrap:wrap}
+}
+/* Pharma quote: no rule before the name */
+.lp-qname::before{display:none!important}
+.lp-qname{gap:0}
+.lp-qrole{padding-left:0!important}
