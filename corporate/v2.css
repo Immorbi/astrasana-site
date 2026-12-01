@@ -2431,7 +2431,7 @@ html.stk .hx .lp-card{flex:none;width:clamp(300px,27vw,400px)}
    Cross-document view transitions (Chrome, Edge, Safari 18.2+); other browsers simply change the page */
 @media (prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}
-  .hd{view-transition-name:site-hd}
+  html:active-view-transition .hd{view-transition-name:site-hd} /* only while the slide runs: a named header is its own layer, which breaks the liquid glass at rest */
   ::view-transition{background:#14052E}
   ::view-transition-group(site-hd){animation:none;z-index:3}
   ::view-transition-old(site-hd){animation:none;opacity:0}
