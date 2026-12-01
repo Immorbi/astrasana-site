@@ -7,7 +7,7 @@
 (function(){
   var nav=document.querySelector('.hd nav#menu'); if(!nav) return;
   var wide=matchMedia('(min-width:981px)'), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var links=[].slice.call(nav.querySelectorAll('a'));
+  var links=[].slice.call(nav.querySelectorAll('a')).filter(function(a){ return !a.closest('.hd-lang'); });
   /* each label gets a rolling copy and a fill under it (the Contact pill keeps its own solid look) */
   links.forEach(function(a){ if(a.querySelector('.pn-l')) return;
     var t=null; for(var i=0;i<a.childNodes.length;i++){ var n=a.childNodes[i]; if(n.nodeType===3&&n.nodeValue.trim()){ t=n; break; } }
@@ -23,6 +23,8 @@
     var r=a.getBoundingClientRect(), nr=nav.getBoundingClientRect();
     dot.style.opacity=1; dot.style.transform='translate3d('+(r.left-nr.left+r.width/2-2.5).toFixed(1)+'px,0,0)'; }
   var page=nav.querySelector('a[aria-current="page"]');
+  (function(){ var f=location.pathname.split('/').pop()||'index.html', key=/^news(-.*)?\.html$/.test(f)?'news.html':f;
+    links.forEach(function(a){ if(!page&&a.getAttribute('href')===key&&key!=='index.html'){ a.setAttribute('aria-current','page'); page=a; } }); })();
   /* on the home page the dot follows the block on screen: the links to #about, #partners, #news (and Pharmacies) */
   var spy=links.map(function(a){ var h=a.getAttribute('href')||''; var id=h.charAt(0)==='#'?h.slice(1):(/pharmacies\.html$/.test(h)?'pharmacies':''); var s=id&&document.getElementById(id); return s?{a:a,s:s}:null; }).filter(Boolean);
   /* only the current page is marked; on the home page no dot follows the blocks */
@@ -48,11 +50,11 @@
      the open menu under their heading. */
   var LIVE='https://www.astrasana.ch/en/';
   var DD={about:[['Companies','companies.html'],['Pharma','pharma.html'],['Partners','partners.html'],['Team & Career','team.html']],
-          med:[['Patients',LIVE+'medical-cannabis'],['Pharmacies','pharmacies.html'],['Doctors',LIVE+'doctors'],['Cultivation','cultivation.html'],['Research',LIVE+'research'],['Newsroom','news.html']]};
+          med:[['Patients',LIVE+'medical-cannabis'],['Pharmacies','pharmacies.html'],['Doctors',LIVE+'doctors']]};
   var file=location.pathname.split('/').pop()||'index.html', isNews=/^news(-.*)?\.html$/.test(file);
   var ARR='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>', EXT='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg>';
   function item(it,cls){ var ext=/^https?:/.test(it[1]), here=!ext&&(it[1]===file||(it[1]==='news.html'&&isNews));
-    return '<a class="'+cls+'" href="'+it[1]+'"'+(ext?' target="_blank" rel="noopener"':'')+(here?' aria-current="page"':'')+'><span>'+it[0].replace('&','&amp;')+(ext?'<span class="vh"> (astrasana.ch, opens in a new tab)</span>':'')+'</span><i class="pn-ar">'+(ext?EXT:ARR)+'</i></a>'; }
+    return '<a class="'+cls+'" href="'+it[1]+'"'+(ext?' target="_blank" rel="noopener"':'')+(here?' aria-current="page"':'')+'><span>'+it[0].replace('&','&amp;')+(ext?'<span class="vh"> (astrasana.ch, opens in a new tab)</span>':'')+'</span></a>'; }
   var panels=[];
   [].slice.call(nav.querySelectorAll('a.dd-t')).forEach(function(t){ var key=t.getAttribute('data-dd'), list=DD[key]; if(!list) return;
     var dd=document.createElement('div'); dd.className='pn-dd'; dd.id='pn-dd-'+key; dd.setAttribute('role','menu');
