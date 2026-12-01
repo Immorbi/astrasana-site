@@ -65,7 +65,7 @@
     t.setAttribute('aria-haspopup','true'); t.setAttribute('aria-expanded','false'); t.setAttribute('aria-controls',dd.id);
     if(!page&&list.some(function(it){ return it[1]===file||(it[1]==='news.html'&&isNews); })) page=t;
     var shut=0;
-    function pos(){ var r=t.getBoundingClientRect(), hb=nav.getBoundingClientRect(); dd.style.left=Math.round(r.left+r.width/2)+'px'; dd.style.top=Math.round(Math.max(r.bottom,hb.bottom)+10)+'px'; }
+    function pos(){ var r=t.getBoundingClientRect(), hb=nav.getBoundingClientRect(); dd.style.left=Math.round(r.left+r.width/2)+'px'; dd.style.width=t.offsetWidth+'px'; dd.style.top=Math.round(Math.max(r.bottom,hb.bottom)+10)+'px'; }
     function hide(){ dd.classList.remove('on'); t.classList.remove('dd-on'); t.setAttribute('aria-expanded','false'); }
     function open(){ if(!wide.matches) return; clearTimeout(shut); panels.forEach(function(o){ if(o.dd!==dd) o.hide(); }); pos(); dd.classList.add('on'); t.classList.add('dd-on'); t.setAttribute('aria-expanded','true'); }
     function close(){ shut=setTimeout(hide,170); }
