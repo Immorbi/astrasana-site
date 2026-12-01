@@ -127,7 +127,7 @@
     if(hv.readyState>=1) prime1(); else hv.addEventListener('loadedmetadata',prime1,{once:true});
     hv.addEventListener('seeked',function(){ seek1=false; if(Math.abs(hv.currentTime-want1)>.02){ seek1=true; hv.currentTime=want1; } });
     var words1=$('.hero .stage h1');
-    g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:stage,start:'top top',end:'+=140%',pin:true,scrub:true,anticipatePin:0,invalidateOnRefresh:true}})
+    g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:stage,start:'top top',end:'+=220%',pin:true,scrub:true,anticipatePin:0,invalidateOnRefresh:true}}) /* 10 s machine film: a longer scroll so it does not rush */
       .to(vt1,{t:1,duration:.85,onUpdate:seekV},0)
       .to(words1,{autoAlpha:0,yPercent:-8,duration:.15,ease:'power1.in'},.85); }
 

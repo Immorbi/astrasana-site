@@ -2459,3 +2459,5 @@ html.stk .hx .lp-card{flex:none;width:clamp(300px,27vw,400px)}
 .lp-hero:not(.lp-hero-img){background:none!important;border-radius:0!important;color:#0B0218;width:auto;max-width:var(--max);padding-left:var(--pad);padding-right:var(--pad);padding-bottom:clamp(24px,3vw,48px)}
 .lp-hero:not(.lp-hero-img) h1{color:#0B0218}
 .lp-hero:not(.lp-hero-img) .lede{color:#4A3F5C}
+/* homepage hero on the machine film: the film's ground is violet, so the headline is white */
+.hero-drop .stage h1,.hero-drop .stage h1 *{color:#fff!important}
