@@ -12,14 +12,19 @@ function initGlobe(box){
   function gl(){ try{ var c=document.createElement('canvas'); return !!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl'))); }catch(e){ return false; } }
   if(!gl()||!('IntersectionObserver' in window)) return;
   function load(src){ return new Promise(function(ok,no){ var s=document.createElement('script'); s.src=src; s.async=false; /* fetched in parallel, run in order */ s.onload=ok; s.onerror=no; document.head.appendChild(s); }); }
-  var io=new IntersectionObserver(function(es){ if(!es[0].isIntersecting) return; io.disconnect();
+  /* the globe is built ahead of time, while the browser is idle after the page has loaded, instead of on the way to it:
+     building it (and compiling its shaders) during the scroll cost a long frame, a visible jerk before the partners block */
+  var begun=false; function go(){ if(begun) return; begun=true; io.disconnect();
     (window.THREE?Promise.resolve():load(BASE+'three.min.js')).then(function(){ return window.LANDMASK?null:load(BASE+'landmask.js'); })
       .then(function(){ /* the story's glow: three.js post-processing, loaded in order; without it the globe simply has no glow */
         var FX=BASE+'fx/', list=['CopyShader.js','LuminosityHighPassShader.js','EffectComposer.js','RenderPass.js','ShaderPass.js','UnrealBloomPass.js']; /* three.js r128 examples, MIT */
         if(window.THREE.UnrealBloomPass) return null;
         return Promise.all(list.map(function(f){ return load(FX+f); })).catch(function(){}); })
-      .then(start).catch(function(){}); },{rootMargin:'1400px 0px'});
+      .then(start).catch(function(){}); }
+  var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting) go(); },{rootMargin:'1400px 0px'});
   io.observe(box);
+  var idle=window.requestIdleCallback||function(f){ return setTimeout(f,600); };
+  function later(){ idle(go,{timeout:5000}); } if(document.readyState==='complete') later(); else addEventListener('load',later,{once:true});
 
   function start(){
     var T=window.THREE, GR=70;
@@ -118,6 +123,8 @@ function initGlobe(box){
     new IntersectionObserver(function(es){ run(es[0].isIntersecting); }).observe(box);
     document.addEventListener('visibilitychange',function(){ run(!document.hidden); });
     box.classList.add('live');
+    /* one render now, off screen, so the shaders are compiled before the globe first comes into view */
+    try{ if(ren.compile) ren.compile(scene,cam); if(composer) composer.render(); else ren.render(scene,cam); }catch(e){}
   }
 }
 })();

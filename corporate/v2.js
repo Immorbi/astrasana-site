@@ -333,6 +333,10 @@
     if(gv2){ gv2.pause(); gv2.addEventListener('seeked',function(){ gsk2=false; gg2(); }); gv2.addEventListener('loadedmetadata',gg2); }
     /* the greenhouse film follows the scroll softly, frame by frame (every frame of the file is a keyframe) */
     var gwant=0, gcur=0, graf=0; function gstep(){ graf=0; var d=gv2&&gv2.duration, dd=gwant-gcur; gcur=Math.abs(dd)<.0003?gwant:gcur+dd*.14; if(d&&isFinite(d)){ gw2=Math.min(d-.05,gcur*d); gg2(); } if(gcur!==gwant) graf=requestAnimationFrame(gstep); }
+    /* the plant and the bushes are big pictures: fetch and decode them while the browser is idle after load, so the first
+       time they come into view does not cost a long frame (a jerk in the middle of the scene) */
+    (function(){ var imgs=[].slice.call(gr.querySelectorAll('.gr-strip img,.gr-bg img')); function warm(){ imgs.forEach(function(im){ im.loading='eager'; if(im.decode) im.decode().catch(function(){}); }); }
+      var idle=window.requestIdleCallback||function(f){ return setTimeout(f,800); }; function later(){ idle(warm,{timeout:4000}); } if(document.readyState==='complete') later(); else addEventListener('load',later,{once:true}); })();
     var gvt={t:0}; g.set(gc.slice(1),{autoAlpha:0,y:18,filter:'blur(8px)'}); var gbe={e:0}, gbk={k:0}, gbi=$('img',gb); function gbf(){ var k=gbk.k, H=innerHeight;
       gb.style.filter='brightness('+(1.05-.6*k).toFixed(3)+') contrast(.96)'; /* colour graded in the pictures themselves */
       /* each bush has its own depth: nearer ones are softer and travel faster (parallax) */
@@ -361,8 +365,8 @@
       .to(gs,{y:function(){ return innerHeight*1.1; },duration:2.1,ease:'none'},.85)
       .fromTo(gbk,{k:1},{k:0,duration:1.0,ease:'sine.inOut',immediateRender:false,onUpdate:gbf},.85)
       /* the last stretch: the plant and the bushes step aside and leave the greenhouse picture */
-      /* the bushes keep travelling down with the plant until the video ends */
-      .fromTo(gb,{y:0},{y:function(){ return innerHeight*1.1; },duration:1.25,ease:'none',immediateRender:false},1.7)
+      /* the blurred bushes are not on the opening greenhouse picture: they come in softly a little way into the scroll and then stay */
+      .to(gb,{autoAlpha:0,duration:.4,ease:'sine.inOut'},2.85)
       .to({},{duration:.5});
     /* top to bottom: the scroll plays the timeline from its end to its start, with the same soft follow as a 1.2 s scrub */
     gt.progress(1);
@@ -374,7 +378,7 @@
     gt.eventCallback('onUpdate',function(){ var t=gt.time(); /* the captions follow the scene's clock directly (so they read right in both directions): the labs line by the
       greenhouse picture, GACP halfway, Swiss Precision by the roots */ (function(){ var sm=function(x){ x=Math.max(0,Math.min(1,x)); return x*x*(3-2*x); };
       var A=[1-sm((t-.45)/.3), sm((t-.65)/.35)*(1-sm((t-1.75)/.35)), sm((t-2.25)/.4)];
-      gc.forEach(function(c,i){ var a=A[i]; c.style.opacity=a.toFixed(3); c.style.visibility=a>.005?'visible':'hidden'; c.style.transform='translate3d(0,'+((1-a)*14).toFixed(1)+'px,0)'; c.style.filter=a<.999?'blur('+((1-a)*8).toFixed(1)+'px)':''; }); })(); /* from the climb past the buds on, the plant softens a little into the blurred greenhouse, so it does not stand out hard against it */ var sk=Math.max(0,Math.min(1,(t-1.6)/.6)); sk=sk*sk*(3-2*sk); var bk=Math.max(0,Math.min(1,(t-2.5)/.4)); bk=bk*bk*(3-2*bk); /* soft only on the greenhouse picture; the blur clears quickly once the way down starts */ gs.style.filter=sk>0?'blur('+(.6*sk+7*bk).toFixed(2)+'px) brightness('+(1-.14*sk).toFixed(3)+') contrast('+(1-.12*sk).toFixed(3)+') saturate('+(1-.15*sk).toFixed(3)+')':''; var dk=t<2.95; if(dk!==gr.classList.contains('hd-dark')){ gr.classList.toggle('hd-dark',dk); if(window.__hdTone) window.__hdTone(); } var e=function(x){ x=Math.max(0,Math.min(1,x)); return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2; }; var gfd=gr.querySelector('.gr-fade'); if(gfd) gfd.style.opacity=(e(t/.6)*(1-e((t-1.1)/1.2))).toFixed(3);
+      gc.forEach(function(c,i){ var a=A[i]; c.style.opacity=a.toFixed(3); c.style.visibility=a>.005?'visible':'hidden'; c.style.transform='translate3d(0,'+((1-a)*14).toFixed(1)+'px,0)'; c.style.filter=a<.999?'blur('+((1-a)*8).toFixed(1)+'px)':''; }); })(); /* from the climb past the buds on, the plant softens a little into the blurred greenhouse, so it does not stand out hard against it */ var sk=Math.max(0,Math.min(1,(t-1.6)/.6)); sk=sk*sk*(3-2*sk); var bk=Math.max(0,Math.min(1,(t-2.5)/.4)); bk=bk*bk*(3-2*bk); /* soft only on the greenhouse picture; the blur clears quickly once the way down starts */ gs.style.filter=sk>0?'blur('+(.6*sk+7*bk).toFixed(2)+'px) brightness('+(1-.14*sk).toFixed(3)+') contrast('+(1-.12*sk).toFixed(3)+') saturate('+(1-.15*sk).toFixed(3)+')':'blur(0px)'; /* the filter layer is kept, so switching the blur on does not cost a long frame */ var dk=t<2.95; if(dk!==gr.classList.contains('hd-dark')){ gr.classList.toggle('hd-dark',dk); if(window.__hdTone) window.__hdTone(); } var e=function(x){ x=Math.max(0,Math.min(1,x)); return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2; }; var gfd=gr.querySelector('.gr-fade'); if(gfd) gfd.style.opacity=(e(t/.6)*(1-e((t-1.1)/1.2))).toFixed(3);
       /* first the sparks and a soft light at the root, then the violet fills the roots */
       /* no root glow: the scene now rises from the roots to the tip */ if(glo.v||glo.s){ glo.v=0; glo.s=0; glow(); } }); }
 
