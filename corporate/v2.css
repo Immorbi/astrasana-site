@@ -2393,3 +2393,16 @@ body.has-tg .tg{padding-bottom:clamp(56px,6vw,96px)}
 .lp-card:has(.lp-logo) p{color:#0B0218}
 
 .lp-card:has(.lp-logo):has(p){min-height:clamp(340px,28vw,440px)}
+/* inner pages: text and cards come in out of a light blur as they rise (headlines keep their line-by-line rise) */
+@media (prefers-reduced-motion:no-preference){
+  body.sub .up:not(h1):not(h2){filter:blur(8px);transition:opacity .7s var(--ease),transform .7s var(--ease),filter .8s var(--ease),box-shadow .5s ease}
+  body.sub .in .up:not(h1):not(h2),body.sub .up.in:not(h1):not(h2){filter:none}
+}
+/* partner cards: no outline, only the soft shadow */
+.lp-card:has(.lp-logo){box-shadow:0 24px 50px -36px rgba(67,18,145,.32)}
+.lp-card:has(.lp-logo):hover{box-shadow:0 34px 64px -34px rgba(67,18,145,.45)}
+/* partner cards: white at the top, the faintest light violet at the bottom */
+.lp-card:has(.lp-logo){background:linear-gradient(180deg,#fff 35%,#F3EDFC 100%)}
+/* partner cards: no shadow at rest, a soft one only on hover */
+.lp-card:has(.lp-logo){box-shadow:none}
+.lp-card:has(.lp-logo):hover{box-shadow:0 30px 60px -34px rgba(67,18,145,.4)}

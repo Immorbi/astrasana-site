@@ -123,3 +123,10 @@
     img.setAttribute('preserveAspectRatio','none'); img.setAttribute('clip-path','url(#'+id+')'); img.setAttribute('href','corporate/img/ch-aerial.webp?v=nat'); img.setAttributeNS(XL,'xlink:href','corporate/img/ch-aerial.webp?v=nat');
     var ol=cn.cloneNode(false); ol.setAttribute('class','cn-o'); ol.removeAttribute('id');
     cn.parentNode.insertBefore(img,cn.nextSibling); img.parentNode.insertBefore(ol,img.nextSibling); }); })();
+
+/* partner logos: one visual size for all, by area rather than height, so wide and tall marks look equally weighty */
+(function(){
+  function fit(im){ var w=im.naturalWidth, h=im.naturalHeight; if(!w||!h) return; var a=w/h, k=/medical-village/.test(im.src)?1.3:1, H=Math.max(28,Math.min(80,k*Math.sqrt(7400/a))), W=Math.min(200,H*a); H=W/a; /* Medical Village's file has wide empty margins */
+    im.style.width=W.toFixed(0)+'px'; im.style.height=H.toFixed(0)+'px'; im.style.maxWidth='none'; im.style.maxHeight='none'; }
+  document.querySelectorAll('.lp-card .lp-logo img').forEach(function(im){ if(im.complete) fit(im); else im.addEventListener('load',function(){ fit(im); }); });
+})();
