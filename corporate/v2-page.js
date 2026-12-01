@@ -137,5 +137,6 @@
   document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('.hd a[href],.pn-dd a[href]')) clicked=Date.now(); },true);
   addEventListener('pageswap',function(e){ if(!e.viewTransition) return;
     var trav=e.activation&&e.activation.navigationType==='traverse';
-    if(trav||Date.now()-clicked>1500) e.viewTransition.skipTransition(); });
+    if(trav||Date.now()-clicked>1500){ e.viewTransition.skipTransition(); return; }
+    try{ sessionStorage.setItem('pt-nav','1'); }catch(x){} }); /* the next page keeps its header still (no menu intro) */
 })();

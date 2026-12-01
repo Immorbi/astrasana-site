@@ -39,7 +39,8 @@
       if(g){ /* the spring runs on CSS variables read by the separate 'scale' property, so it never fights the intro's slide (which uses transform) and no item is left faded or shifted */ var sp=a.__sp||(a.__sp={x:1,y:1}); g.killTweensOf(sp); g.fromTo(sp,{x:1.12,y:.92},{x:1,y:1,duration:.9,ease:'elastic.out(1.3,0.32)',onUpdate:function(){ a.style.setProperty('--pnx',sp.x.toFixed(4)); a.style.setProperty('--pny',sp.y.toFixed(4)); }}); } });
   });
   /* intro: the logo, then the items from left to right */
-  function intro(){ if(reduce||!wide.matches||!g) return; var logo=document.querySelector('.hd .logo');
+  function intro(){ var pt=false; try{ pt=sessionStorage.getItem('pt-nav')==='1'; sessionStorage.removeItem('pt-nav'); }catch(x){}
+    if(pt||reduce||!wide.matches||!g) return; /* arriving by the menu's page slide: the header is already on screen, so no intro */ var logo=document.querySelector('.hd .logo');
     var tl=g.timeline({defaults:{ease:'power3.out'}});
     if(logo) tl.from(logo,{scale:.6,autoAlpha:0,duration:.6},0);
     tl.from(links,{x:-18,autoAlpha:0,duration:.55,stagger:.05,clearProps:'transform,opacity,visibility'},.15)

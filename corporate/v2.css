@@ -2441,3 +2441,17 @@ html.stk .hx .lp-card{flex:none;width:clamp(300px,27vw,400px)}
   @keyframes pt-back{from{clip-path:inset(0 round 0)}25%{clip-path:inset(0 round 32px)}to{transform:scale(.9);filter:brightness(.45);clip-path:inset(0 round 32px)}}
   @keyframes pt-up{from{transform:translateY(100vh);clip-path:inset(0 round 40px 40px 0 0)}88%{clip-path:inset(0 round 40px 40px 0 0)}to{transform:none;clip-path:inset(0 round 0)}}
 }
+/* Team on phones: the portraits in one row that is swiped sideways, each card snapping into place */
+@media (max-width:760px){
+  .tg-ps{display:flex;grid-template-columns:none;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad));padding:0 var(--pad) 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tg-ps::-webkit-scrollbar{display:none}
+  .tg-p{flex:none;width:68vw;max-width:300px;scroll-snap-align:start}
+  .tg-p[hidden]{display:none}
+}
+/* Companies directory (wide screens): the country large on the left, staying in place, while its companies scroll by on the right */
+@media (min-width:981px){
+  .lp-country{align-items:start;margin-top:clamp(56px,6vw,104px);padding-top:28px}
+  .lp-country h3{grid-column:1/7;position:sticky;top:calc(96px + 3vh);align-self:start;font:500 clamp(52px,6.4vw,112px)/.95 var(--display);letter-spacing:-.045em;color:#431291}
+  .lp-country .lp-grid{grid-column:7/13;grid-template-columns:1fr;gap:16px}
+  .lp-country .lp-card{min-height:0}
+}
