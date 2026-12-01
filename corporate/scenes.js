@@ -31,7 +31,7 @@
     /* the glass word by the vial ("Pharmaceutical-grade"), drawn the same way; its sheen follows --sx from corporate/drop.js */
     var dg=document.querySelector('.drop .dg');
     if(dg) glassLine(null,dg,{inline:true,observe:dg.closest('.drop'),sh:function(){ return (parseFloat(dg.style.getPropertyValue('--sx'))||0)/100; }});
-    g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:bl,start:'top top',end:'+=260%',pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}})
+    g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:bl,start:'top top',end:'+=260%',pin:true,scrub:1,anticipatePin:0,invalidateOnRefresh:true}})
       .to(p,{x:1,duration:1,ease:'none',onUpdate:draw},0)
       .to(p,{c:.5,duration:.35,ease:'power1.out',onUpdate:draw},.1)
       .to(p,{c:1,duration:.4,ease:'power2.in',onUpdate:draw},.68)
@@ -47,7 +47,7 @@
     var far=function(li){ return Math.abs(li.offsetLeft+li.offsetWidth/2-wall.clientWidth/2)/(wall.clientWidth/2); };
     /* the first phrase is already there as the block comes up, so the screen is never empty */
     g.set(parts.slice(1),{autoAlpha:0,y:24});
-    var tl=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:pa,start:'top top',end:'+=220%',pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}});
+    var tl=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:pa,start:'top top',end:'+=220%',pin:true,scrub:1,anticipatePin:0,invalidateOnRefresh:true}});
     if(lc.length) tl.fromTo(lc,{x:function(i,li){ return side(li)*innerWidth*(.3+.25*far(li)); },y:function(i,li){ return side(li)?0:innerHeight*.35; },
         rotation:function(i,li){ return side(li)*8; },autoAlpha:0},
       {x:0,y:0,rotation:0,autoAlpha:1,duration:.6,ease:'power3.out',stagger:{each:.01,from:'center'}},0);

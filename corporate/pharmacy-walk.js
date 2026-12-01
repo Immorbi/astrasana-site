@@ -18,7 +18,7 @@
   v.addEventListener('seeked',function(){ busy=false; seek(); });
   v.addEventListener('loadedmetadata',seek);
   showCaps(0);
-  M.gsap.timeline({scrollTrigger:{trigger:box,start:'top top',end:'+=380%',pin:true,scrub:true,anticipatePin:1,invalidateOnRefresh:true,
+  M.gsap.timeline({scrollTrigger:{trigger:box,start:'top top',end:'+=380%',pin:true,scrub:true,anticipatePin:0,invalidateOnRefresh:true,
     onUpdate:function(self){ want=self.progress; seek(); showCaps(self.progress); }}});
   /* this pin is made after the page script's pins further down: put them back in page order */
   M.ScrollTrigger.sort(); M.ScrollTrigger.refresh();

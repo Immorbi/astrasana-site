@@ -97,7 +97,7 @@
     var words=$('.hero .stage h1,.hero .stage .meta,.hero .stage .intro');
     var mlk={k:0}; if(window.__mapLabels) window.__mapLabels(0);
     var mtx=document.querySelector('.hero .mapt'); if(mtx) g.set(mtx,{autoAlpha:0,y:24});
-    var tl=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:stage,start:'top top',end:'+=200%',pin:true,scrub:true,anticipatePin:1,invalidateOnRefresh:true}});
+    var tl=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:stage,start:'top top',end:'+=200%',pin:true,scrub:true,anticipatePin:0,invalidateOnRefresh:true}});
     tl.to(vt,{t:1,duration:.56,onUpdate:seek},0)
       .to(m,{a:1,duration:.2,ease:'power2.out',onUpdate:place},.5)
       .to(words,{autoAlpha:0,yPercent:-8,duration:.12,ease:'power1.in'},.7)
@@ -127,7 +127,7 @@
     if(hv.readyState>=1) prime1(); else hv.addEventListener('loadedmetadata',prime1,{once:true});
     hv.addEventListener('seeked',function(){ seek1=false; if(Math.abs(hv.currentTime-want1)>.02){ seek1=true; hv.currentTime=want1; } });
     var words1=$('.hero .stage h1');
-    g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:stage,start:'top top',end:'+=140%',pin:true,scrub:true,anticipatePin:1,invalidateOnRefresh:true}})
+    g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:stage,start:'top top',end:'+=140%',pin:true,scrub:true,anticipatePin:0,invalidateOnRefresh:true}})
       .to(vt1,{t:1,duration:.85,onUpdate:seekV},0)
       .to(words1,{autoAlpha:0,yPercent:-8,duration:.15,ease:'power1.in'},.85); }
 
@@ -271,7 +271,7 @@
       var h2=fig.querySelector('h2'); h2.innerHTML=h2.innerHTML.split(/([ \t\n\r]+)/).map(function(t){ return !t||/^[ \t\n\r]+$/.test(t)?t:'<span class="fw">'+t+'</span>'; }).join(''); /* words joined by a no-break space stay one piece, so a short word never ends a line and no line starts with a space */
       var hw=$('.fw',h2), rows=$('dl>div',fig);
       g.set(land,{opacity:0}); g.set(prl,{opacity:0}); measure();
-      var zt=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:fig,start:'top top',end:'+=300%',pin:true,scrub:.6,anticipatePin:1,invalidateOnRefresh:true,
+      var zt=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:fig,start:'top top',end:'+=300%',pin:true,scrub:.6,anticipatePin:0,invalidateOnRefresh:true,
         onEnter:function(){ fig.classList.add('on'); match(); }, onLeaveBack:function(){ fig.classList.remove('on'); }}});
       /* 0 to 1: the camera pulls back from Switzerland to Europe */
       zt.to(v,{t:1,duration:1,ease:'power2.inOut',onUpdate:vb},0)
@@ -299,7 +299,7 @@
   var sg=document.querySelector('.sg'); if(sg){ var mk=sg.querySelector('.sg-mark'), big=sg.querySelector('.sg-big'), lede=sg.querySelector('.sg-lede');
     var ws=[]; lede.innerHTML=lede.innerHTML.split(/(\s+)/).map(function(t){ return /^\s+$/.test(t)||!t?t:'<span class="w">'+t+'</span>'; }).join(''); ws=$('.w',lede);
     g.set(mk,{xPercent:-50,yPercent:-50,transformOrigin:'50% 50%'});
-    var st=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:sg,start:'top top',end:'+=220%',pin:true,scrub:.6,anticipatePin:1}});
+    var st=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:sg,start:'top top',end:'+=220%',pin:true,scrub:.6,anticipatePin:0}});
     st.fromTo(mk,{scale:.22,x:0},{scale:4.4,x:function(){ return -innerWidth*.52; },ease:'power2.inOut',duration:1},0)
       .fromTo(lede,{autoAlpha:0},{autoAlpha:1,duration:.05},.85)
       .fromTo(big,{autoAlpha:0,y:60},{autoAlpha:1,y:0,ease:'power3.out',duration:.3},.72)
@@ -365,12 +365,16 @@
       .to(gs,{y:function(){ return innerHeight*1.1; },duration:2.1,ease:'none'},.85)
       .fromTo(gbk,{k:1},{k:0,duration:1.0,ease:'sine.inOut',immediateRender:false,onUpdate:gbf},.85)
       /* the last stretch: the plant and the bushes step aside and leave the greenhouse picture */
-      /* the blurred bushes are not on the opening greenhouse picture: they come in softly a little way into the scroll and then stay */
-      .to(gb,{autoAlpha:0,duration:.4,ease:'sine.inOut'},2.85)
+      /* the blurred bushes are not on the opening greenhouse picture: they rise in from below only once the top of the plant
+         reaches the middle of the screen (read backwards: they sink out of view before it) */
+      /* and they travel with the way down like the plant, a little slower (they are further away): explicit from/to values,
+         so re-measuring the scene never freezes them */
+      .fromTo(gb,{y:function(){ return innerHeight*.95-.6*(innerHeight*.1+gsH())*(1.6/2.1); }},{y:function(){ return innerHeight*.95; },duration:1.6,ease:'none',immediateRender:false},.85)
+      .fromTo(gb,{autoAlpha:1},{autoAlpha:0,duration:.05,ease:'none',immediateRender:false},2.45)
       .to({},{duration:.5});
     /* top to bottom: the scroll plays the timeline from its end to its start, with the same soft follow as a 1.2 s scrub */
     gt.progress(1);
-    ST.create({trigger:gr,start:'top top',end:'+=600%',pin:true,anticipatePin:1,invalidateOnRefresh:true,
+    ST.create({trigger:gr,start:'top top',end:'+=600%',pin:true,anticipatePin:0,invalidateOnRefresh:true,
       onToggle:function(self){ if(overBl) gr.classList.toggle('live',self.isActive||self.progress>=1); },
       onUpdate:function(self){ g.to(gt,{progress:1-self.progress,duration:1.2,ease:'power3.out',overwrite:true}); },
       onRefresh:function(self){ gt.invalidate(); gt.progress(1-self.progress); }});
@@ -405,7 +409,7 @@
     ov.addEventListener('seeked',function(){ os=false; og(); }); var oun=function(){ ov.removeAttribute('poster'); }; if(ov.readyState>=2) oun(); else ov.addEventListener('loadeddata',oun,{once:true});
     function ostep(i){ if(i===ocur) return; ocur=i; osteps.forEach(function(li,k){ li.classList.toggle('on',k===i); li.classList.toggle('past',k<i); }); odots.forEach(function(d,k){ d.classList.toggle('on',k===i); }); }
     var ofr=ob.querySelector('.ob-fig');
-    ST.create({trigger:ob,start:'top top',end:'+='+(osteps.length*70)+'%',pin:true,scrub:true,anticipatePin:1,
+    ST.create({trigger:ob,start:'top top',end:'+='+(osteps.length*70)+'%',pin:true,scrub:true,anticipatePin:0,
       onUpdate:function(self){ var p=self.progress, d=ov.duration; if(d&&isFinite(d)){ ow=Math.min(d-.05,p*d); og(); }
         ofr.style.setProperty('--rot',(p*90-45).toFixed(1)+'deg'); ostep(Math.min(osteps.length-1,Math.floor(p*osteps.length))); }}); }
 
@@ -417,7 +421,7 @@
     function go(){ var d=cv.duration; if(!d||!isFinite(d)) return; if(!cs&&Math.abs(cv.currentTime-cw)>.03){ cs=true; cv.currentTime=cw; } }
     cv.addEventListener('seeked',function(){ cs=false; go(); });
     var cun=function(){ cv.removeAttribute('poster'); }; if(cv.readyState>=2) cun(); else cv.addEventListener('loadeddata',cun,{once:true});
-    var ct=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:cu,start:'top top',end:'+=320%',pin:true,scrub:.5,anticipatePin:1,
+    var ct=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:cu,start:'top top',end:'+=320%',pin:true,scrub:.5,anticipatePin:0,
       onUpdate:function(self){ var p=self.progress, d=cv.duration; if(d&&isFinite(d)){ cw=Math.min(d-.05,p*d); go(); }
         cv.style.objectPosition='50% '+(14+72*p).toFixed(2)+'%'; cu.style.setProperty('--side',p.toFixed(3)); }}});
     ct.fromTo(ca,{yPercent:60,autoAlpha:0},{yPercent:0,autoAlpha:1,duration:.18},0)
@@ -504,7 +508,7 @@
     var phT=phs.querySelector(':scope > h2'); phT.innerHTML=phT.innerHTML.split(/([ \t\n\r]+)/).map(function(t){ return !t||/^[ \t\n\r]+$/.test(t)?t:'<span class="fw">'+t+'</span>'; }).join(''); /* words joined by a no-break space stay one piece, so a short word never ends a line and no line starts with a space */
     var phw=$('.fw',phT), phL=[phs.querySelector(':scope > .lede'),phs.querySelector(':scope > .tlink')].filter(Boolean), phP=[phq,phm.querySelector('.lbl')].filter(Boolean);
     var O=win?.85:0;
-    var pht=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:phs,start:'top top',end:win?'+=340%':'+=260%',pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true,onToggle:function(self){ if(win) phs.classList.toggle('live',self.isActive||self.progress>=1); }}});
+    var pht=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:phs,start:'top top',end:win?'+=340%':'+=260%',pin:true,scrub:1,anticipatePin:0,invalidateOnRefresh:true,onToggle:function(self){ if(win) phs.classList.toggle('live',self.isActive||self.progress>=1); }}});
     if(win){
       /* the window: size S, and the point (AX,AY) of the signifier placed at screen point P (as the hero once had it) */
       var AR=53.6/60.1, AX=.727, AY=.616, wm={a:0,b:0};
@@ -533,7 +537,7 @@
     cards.forEach(function(li,i){ own(li); li.style.zIndex=i+1; });
     g.set(cards.slice(1),{y:function(){ return innerHeight; }});
     var prs=pl.closest('.pr'); prs.classList.add('stacked');
-    var pt=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:prs,start:'top top',end:'+='+(n-1)*55+'%',pin:true,scrub:.5,anticipatePin:1}});
+    var pt=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:prs,start:'top top',end:'+='+(n-1)*55+'%',pin:true,scrub:.5,anticipatePin:0}});
     cards.forEach(function(li,i){ if(!i) return; var at=i-1;
       pt.to(li,{y:0,duration:1,ease:'power2.out'},at);
       for(var j=0;j<i;j++) pt.to(cards[j],{scale:1-.05*(i-j),yPercent:-3.2*(i-j),duration:1,ease:'power2.out'},at); }); }

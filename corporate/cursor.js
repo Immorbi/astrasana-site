@@ -4,10 +4,10 @@
 (function(){
   if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var MAP=[['.phx','Pharmacies','pharmacies.html'],['.bl','Cultivation','cultivation.html'],
-    ['.gr','Cultivation','cultivation.html'],['#about','About us','about-us/'],['#partners','Partners',''],['#news','News','https://www.astrasana.ch/en/newsroom']];
+    ['.gr','Cultivation','cultivation.html'],['#about','About us','about-us/'],['#partners','Partners',''],['#news','News','news.html']];
   var el=document.createElement('div'); el.className='ccur'; el.setAttribute('aria-hidden','true'); el.innerHTML='<span></span>'; document.body.appendChild(el);
   var lab=el.firstChild, x=-200, y=-200, cx=x, cy=y, on=false, cur=null, raf=0;
-  function find(t){ if(!t||!t.closest) return null; if(t.closest('a,button,input,select,textarea,label,.nav,header,nav,[data-nocur]')) return 'skip';
+  function find(t){ if(!t||!t.closest) return null; if(t.closest('a,button,input,select,textarea,label,.nav,header,nav,[data-nocur],.globe')) return 'skip'; /* the globe is dragged, not clicked through */
     for(var i=0;i<MAP.length;i++){ var s=t.closest(MAP[i][0]); if(s) return MAP[i]; } return null; }
   function tick(){ raf=0; cx+=(x-cx)*.2; cy+=(y-cy)*.2; el.style.transform='translate3d('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px,0)';
     if(Math.abs(x-cx)>.3||Math.abs(y-cy)>.3) raf=requestAnimationFrame(tick); }

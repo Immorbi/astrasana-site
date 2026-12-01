@@ -14,7 +14,7 @@
   };
   var hi=function(){ return -Math.min(innerHeight*.42,room()); };
   g.set(vial,{y:hi}); g.set(shadow,{scale:.3,opacity:0});
-  var tl=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:sec,start:'top top',end:'+=230%',pin:true,scrub:.8,anticipatePin:1,invalidateOnRefresh:true}});
+  var tl=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:sec,start:'top top',end:'+=230%',pin:true,scrub:.8,anticipatePin:0,invalidateOnRefresh:true}});
   if(txt) tl.fromTo(txt,{autoAlpha:0,y:30},{autoAlpha:1,y:0,duration:.2,ease:'power2.out'},0);
   /* the title: the glass word gets its sheen across while the vial falls; the other words come up from pale lilac to ink */
   var dg=sec.querySelector('.dg'), dw=[].slice.call(sec.querySelectorAll('.dw')), lede=sec.querySelector('.drop-l');

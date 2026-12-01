@@ -69,9 +69,7 @@
     apply(0);
     ST.create({trigger:el,start:'top bottom',end:function(){ return '+='+Math.round(innerHeight*(o.distance||.9)); },invalidateOnRefresh:true,
       onUpdate:function(s){ tgt=s.progress; if(!raf) raf=requestAnimationFrame(tick); },onRefresh:function(s){ tgt=cur=s.progress; apply(cur); }}); }
-  /* the globe opens About Us on a click (a drag still turns it: only a click with almost no movement counts) */
-  var gl0=document.querySelector('#about .globe'); if(gl0){ var dx0=0,dy0=0; gl0.addEventListener('pointerdown',function(e){ dx0=e.clientX; dy0=e.clientY; },true);
-    gl0.addEventListener('click',function(e){ if(Math.hypot(e.clientX-dx0,e.clientY-dy0)<6){ var a=document.querySelector('#about a.btn3d'); location.href=a?a.getAttribute('href'):'about-us/'; } }); }
+  /* the globe is for turning with the pointer: a click on it no longer opens About Us (the About us button does) */
   /* wait for the page's own pins, so the trigger positions count them */
   function go(){ card(phx,document.querySelector('.bl'),'#fff');
     card(document.querySelector('.gr'),document.querySelector('#about'),'#100423');
