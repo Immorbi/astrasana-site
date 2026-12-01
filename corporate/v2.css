@@ -2314,3 +2314,12 @@ body:has(.hero-drop) .phx.phx-rev{background:#fff!important}
   .ti-n.on .ti-rl{max-width:100%;white-space:normal;transition:opacity .4s ease .05s,transform .5s cubic-bezier(.22,1,.36,1) .05s,max-width 0s}
   .ti-n button{column-gap:0} .ti-n.on .ti-rl{margin-left:18px}
 }
+/* Team portraits change softly: the old face fades out first, the new one comes in a beat later out of a light blur and a
+   slight zoom, so two faces never sit over each other */
+@media (min-width:981px){
+  .ti-l{clip-path:none!important;opacity:0;filter:blur(10px);transition:opacity .6s ease .16s,filter .7s ease .16s!important}
+  .ti-l.in{opacity:1;filter:blur(0)}
+  .ti-l.out{opacity:0;filter:blur(6px);transition:opacity .28s ease,filter .28s ease!important}
+  .ti-l img{transform:scale(1.06);transition:transform 1.1s cubic-bezier(.22,1,.36,1) .16s!important}
+  .ti-l.in img{transform:scale(1)} .ti-l.out img{transform:scale(1)}
+}
