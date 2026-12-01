@@ -20,10 +20,8 @@
       if(w!==W||h!==H){ W=c.width=w; H=c.height=h; return true; } return false; }
     function near(i){ if(ok[i]) return i; for(var k=1;k<N;k++){ if(i-k>=0&&ok[i-k]) return i-k; if(i+k<N&&ok[i+k]) return i+k; } return -1; }
     function draw(im,a){ var iw=im.naturalWidth, ih=im.naturalHeight, s=Math.max(W/iw,H/ih), dw=iw*s, dh=ih*s; ctx.globalAlpha=a; ctx.drawImage(im,(W-dw)/2,(H-dh)/2,dw,dh); ctx.globalAlpha=1; }
-    /* between two frames the next one is laid over the last at the share of the way between them, so a slow scroll moves
-       the picture on continuously instead of in steps of one frame */
-    function paint(f){ var i=Math.floor(f), fr=f-i, j=near(i); if(j<0) return; size(); draw(imgs[j],1); c.__shown=j;
-      if(j===i&&fr>.02&&i+1<N&&ok[i+1]) draw(imgs[i+1],fr); }
+    /* one whole frame at a time: laying the next frame over the last doubled the picture where the camera moves fast */
+    function paint(f){ var j=near(Math.round(f)); if(j<0) return; size(); draw(imgs[j],1); c.__shown=j; }
     function frame(){ raf=0; cur=want; shownT=setT; paint(cur); ev('seeked'); }
     function load(i){ if(imgs[i]) return; var im=new Image(); im.decoding='async'; imgs[i]=im;
       im.onload=function(){ (im.decode?im.decode():Promise.resolve()).catch(function(){}).then(function(){ ok[i]=true; nOk++;
