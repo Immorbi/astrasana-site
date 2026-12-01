@@ -2567,3 +2567,7 @@ body:has(.hero-drop) .phx.phx-flat,body:has(.hero-drop) .pin-spacer:has(> .phx.p
 .hd .lgx-s{background:radial-gradient(180px 80px at var(--lgx-mx,18%) var(--lgx-my,-10%),rgba(255,255,255,.85),rgba(255,255,255,0) 70%)!important;mix-blend-mode:overlay}
 .hd.dark .lgx-r,.hd.tint .lgx-r{opacity:.6}
 @media (prefers-reduced-motion:reduce){.hd .lgx::after{animation:none}}
+/* homepage: the greenhouse rises over the end of the giant line out of the same deep violet */
+html.gs body:has(.hero-drop) section.gr{margin-top:-45vh;z-index:2}
+.gr-in{position:absolute;left:0;right:0;top:0;height:85%;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,#1A063A 0%,#1A063A 22%,rgba(26,6,58,.82) 40%,rgba(26,6,58,.45) 60%,rgba(26,6,58,.15) 80%,rgba(26,6,58,0) 100%)}

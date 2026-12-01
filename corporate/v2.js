@@ -393,7 +393,11 @@
       .to({},{duration:.5});
     /* top to bottom: the scroll plays the timeline from its end to its start, with the same soft follow as a 1.2 s scrub */
     gt.progress(1);
-    ST.create({trigger:gr,start:'top top',end:'+=600%',pin:true,anticipatePin:0,invalidateOnRefresh:true,
+    /* coming in: the greenhouse overlaps the end of the giant line and opens out of the same deep violet, a tall gradient
+       that thins away as the block reaches the top (no hard edge, no empty violet screen) */
+    var grIn=document.createElement('div'); grIn.className='gr-in'; grIn.setAttribute('aria-hidden','true'); gr.appendChild(grIn);
+    g.fromTo(grIn,{opacity:1},{opacity:0,ease:'none',scrollTrigger:{trigger:gr,start:'top 85%',end:'top top',scrub:true,invalidateOnRefresh:true}});
+    ST.create({trigger:gr,start:'top top',end:'+=420%',pin:true,anticipatePin:0,invalidateOnRefresh:true,
       onToggle:function(self){ if(overBl) gr.classList.toggle('live',self.isActive||self.progress>=1); },
       onUpdate:function(self){ g.to(gt,{progress:1-self.progress,duration:1.2,ease:'power3.out',overwrite:true}); },
       onRefresh:function(self){ gt.invalidate(); gt.progress(1-self.progress); }});

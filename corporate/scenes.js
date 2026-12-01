@@ -34,7 +34,7 @@
     /* a short pass: the line crosses the screen while the brand violet gradient rises from below and closes over it,
        ending on the deep violet the greenhouse opens on (in place of the long white-to-violet run that followed) */
     var rise=st.querySelector('.bl-rise');
-    g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:bl,start:'top top',end:'+=120%',pin:true,scrub:.8,anticipatePin:0,invalidateOnRefresh:true,
+    g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:bl,start:'top top',end:'+=85%',pin:true,scrub:.8,anticipatePin:0,invalidateOnRefresh:true,
         onUpdate:function(s){ var d=s.progress>.72; if(d!==bl.classList.contains('hd-dark')){ bl.classList.toggle('hd-dark',d); if(window.__hdTone) window.__hdTone(); } }}})
       .to(p,{x:1,duration:.8,ease:'none',onUpdate:draw},0)
       .fromTo(rise,{yPercent:0},{yPercent:-100,duration:.55,ease:'power1.inOut'},.45);
