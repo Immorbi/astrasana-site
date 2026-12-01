@@ -19,21 +19,24 @@
     function size(){ var r=c.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2), w=Math.max(1,Math.round(r.width*d)), h=Math.max(1,Math.round(r.height*d));
       if(w!==W||h!==H){ W=c.width=w; H=c.height=h; return true; } return false; }
     function near(i){ if(ok[i]) return i; for(var k=1;k<N;k++){ if(i-k>=0&&ok[i-k]) return i-k; if(i+k<N&&ok[i+k]) return i+k; } return -1; }
-    function paint(i){ var j=near(i); if(j<0) return; var im=imgs[j]; size(); var iw=im.naturalWidth, ih=im.naturalHeight, s=Math.max(W/iw,H/ih), dw=iw*s, dh=ih*s;
-      ctx.drawImage(im,(W-dw)/2,(H-dh)/2,dw,dh); c.__shown=j; }
+    function draw(im,a){ var iw=im.naturalWidth, ih=im.naturalHeight, s=Math.max(W/iw,H/ih), dw=iw*s, dh=ih*s; ctx.globalAlpha=a; ctx.drawImage(im,(W-dw)/2,(H-dh)/2,dw,dh); ctx.globalAlpha=1; }
+    /* between two frames the next one is laid over the last at the share of the way between them, so a slow scroll moves
+       the picture on continuously instead of in steps of one frame */
+    function paint(f){ var i=Math.floor(f), fr=f-i, j=near(i); if(j<0) return; size(); draw(imgs[j],1); c.__shown=j;
+      if(j===i&&fr>.02&&i+1<N&&ok[i+1]) draw(imgs[i+1],fr); }
     function frame(){ raf=0; cur=want; shownT=setT; paint(cur); ev('seeked'); }
     function load(i){ if(imgs[i]) return; var im=new Image(); im.decoding='async'; imgs[i]=im;
       im.onload=function(){ (im.decode?im.decode():Promise.resolve()).catch(function(){}).then(function(){ ok[i]=true; nOk++;
         if(!meta){ meta=true; ev('loadedmetadata'); ev('loadeddata'); }
         /* a frame nearer to the one wanted than the one on screen: show it */
-        if(c.__shown===undefined||Math.abs(i-want)<Math.abs(c.__shown-want)) paint(want); }); };
+        if(c.__shown===undefined||Math.abs(i-want)<=Math.abs(c.__shown-want)+1) paint(want); }); };
       im.src=base+set+pad(i+1)+'.webp'; }
     /* coarse to fine: 0, 16, 32 …, then 8, 24 …, then every gap; the first frame first */
     var order=[], seen={}; [16,8,4,2,1].forEach(function(st){ for(var i=0;i<N;i+=st) if(!seen[i]){ seen[i]=1; order.push(i); } }); if(!seen[N-1]) order.push(N-1);
     var qi=0, live=0; function pump(){ while(live<6&&qi<order.length){ (function(i){ live++; load(i); var im=imgs[i], done=function(){ live--; pump(); };
       im.addEventListener('load',done,{once:true}); im.addEventListener('error',done,{once:true}); })(order[qi++]); } }
     Object.defineProperties(c,{
-      currentTime:{get:function(){ return shownT; },set:function(t){ setT=+t||0; want=Math.max(0,Math.min(N-1,Math.round((+t||0)*fps))); if(!raf) raf=requestAnimationFrame(frame); }},
+      currentTime:{get:function(){ return shownT; },set:function(t){ setT=+t||0; want=Math.max(0,Math.min(N-1,(+t||0)*fps)); if(!raf) raf=requestAnimationFrame(frame); }},
       duration:{get:function(){ return N/fps; }},
       readyState:{get:function(){ return nOk>=N?4:(nOk>0?2:0); }},
       buffered:{get:function(){ var f=nOk/N; return {length:1,start:function(){ return 0; },end:function(){ return f*N/fps; }}; }},
