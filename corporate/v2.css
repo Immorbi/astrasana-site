@@ -2536,3 +2536,11 @@ body:has(main > .lp-hero-img) .nr-all{padding-top:clamp(24px,3vw,48px)!important
 .lp-qname::before{display:none!important}
 .lp-qname{gap:0}
 .lp-qrole{padding-left:0!important}
+/* decrypted text (corporate/decrypt.js): each letter keeps its own width; while scrambled a stand-in glyph sits over it */
+.dc-word{white-space:nowrap}
+.dc{position:relative;display:inline-block;transition:color .7s cubic-bezier(.22,1,.36,1)}
+.dc-x{position:absolute;top:0;left:50%;display:none;transform:translateX(-50%)}
+.dc.on{color:var(--dc-tint,currentColor)}
+.dc.on .dc-r{visibility:hidden}
+.dc.on .dc-x{display:inline}
+.hero-drop .stage h1 .dc.on,.hero-drop .stage h1 .dc.on *{color:var(--dc-tint,#fff)!important}

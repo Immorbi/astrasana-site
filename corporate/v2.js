@@ -40,7 +40,10 @@
   /* 1. hero: the title rises line by line, the panel opens from the left; after the preloader if there is one */
   var h1=document.getElementById('t-hero');
   if(h1){ own(h1);
-    Split.create(keep(h1),{type:'lines',mask:'lines',autoSplit:true,onSplit:function(s){ var tw=g.from(s.lines,{yPercent:110,stagger:.15,duration:1.25,ease:'expo.out',paused:true}); intro.add(tw.play(),.15); return tw; }}); }
+    Split.create(keep(h1),{type:'lines',mask:'lines',autoSplit:true,onSplit:function(s){ var tw=g.from(s.lines,{yPercent:110,stagger:.15,duration:1.25,ease:'expo.out',paused:true}); intro.add(tw.play(),.15);
+      /* the letters arrive scrambled in lilac and decode one by one, left to right, while the lines rise (corporate/decrypt.js) */
+      if(!h1.__dc&&window.Decrypt){ h1.__dc=1; var dc=Decrypt(h1,{speed:38,revealDirection:'start',scrambleColor:'#CBB9EE'}); intro.add(function(){ dc.start(); },.35); }
+      return tw; }}); }
   /* the panel spans the screen width; on load it opens to the grid width, then the scroll takes it to the edges */
   var panel=document.querySelector('.hero > .chm:not(.revealed)'); /* moved into the hero stage below (1c) */
   var bl=function(){ return panel?Math.max(0,(innerWidth-panel.parentNode.getBoundingClientRect().width)/2):0; };
