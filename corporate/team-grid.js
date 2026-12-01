@@ -15,12 +15,17 @@
       var tag=document.createElement('span'); tag.className='tg-d'; tag.textContent=name; c.appendChild(tag);
       c.tabIndex=0; ul.appendChild(c); cards.push(c); }); });
   function pill(label,val,count){ var b=document.createElement('button'); b.type='button'; b.className='tg-b'; b.dataset.v=val;
-    b.innerHTML='<span></span><em></em>'; b.firstChild.textContent=label; b.lastChild.textContent=count; b.setAttribute('aria-pressed','false'); bar.appendChild(b); return b; }
+    b.innerHTML='<i class="tg-fl" aria-hidden="true"></i><span class="tg-l"><span class="tg-a"></span><span class="tg-c" aria-hidden="true"></span></span><em></em>';
+    b.querySelector('.tg-a').textContent=label; b.querySelector('.tg-c').textContent=label; b.lastChild.textContent=count; b.setAttribute('aria-pressed','false'); bar.appendChild(b); return b; }
   var pills=[pill('All','all',cards.length)];
   deps.forEach(function(d,i){ pills.push(pill(d,String(i),cards.filter(function(c){ return c.dataset.dep===String(i); }).length)); });
   var live=document.createElement('p'); live.className='vh'; live.setAttribute('aria-live','polite');
   sec.appendChild(bar); sec.appendChild(ul); sec.appendChild(live);
   groups[0].parentNode.insertBefore(sec,groups[0]); document.body.classList.add('has-tg');
+  /* the filter row is a liquid-glass capsule like the header, with the menu's pills inside */
+  var wrap=document.createElement('div'); wrap.className='tg-fw'; bar.parentNode.insertBefore(wrap,bar); wrap.appendChild(bar);
+  function glass(){ if(window.LiquidGlass) LiquidGlass.attach(bar,{bezel:13,depth:34,split:.55,blur:6,tint:'rgba(255,255,255,.66)'}); }
+  if(window.LiquidGlass) glass(); else addEventListener('load',glass);
   var cur='all';
   function apply(v){ if(v===cur&&v!=='init') return; if(v==='init') v='all';
     var first=new Map(); cards.forEach(function(c){ if(!c.hidden) first.set(c,c.getBoundingClientRect()); });
