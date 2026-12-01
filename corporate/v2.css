@@ -2575,3 +2575,40 @@ html.gs body:has(.hero-drop) section.gr{margin-top:-45vh;z-index:2}
 .hd .lgx{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.22),
   inset 0 8px 14px -12px rgba(255,255,255,.55),0 8px 22px -16px rgba(26,6,58,.22)!important}
 .hd.dark .lgx,.hd.tint .lgx{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.16),0 8px 22px -16px rgba(0,0,0,.3)!important}
+/* inner page heads: the title and the photograph start on the same line; the photograph runs the height of the text column (never less than a calm minimum) */
+@media (min-width:981px){
+  .lp-hero.lp-hero-img{align-items:stretch}
+  .lp-hero-img .lp-ht{align-self:start;padding-bottom:0}
+  .lp-hero-img .lp-himg{align-self:stretch;aspect-ratio:auto;height:auto;min-height:clamp(340px,30vw,520px)}
+  .lp-hero-img .lp-himg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .lp-hero-img .lp-himg{position:relative}
+  .lp-hero-img .lp-ht h1{margin-top:-.08em} /* optical: cap height sits on the photograph's top edge */
+}
+/* ===== inner pages: one type scale and one rhythm (typeset + polish pass) =====
+   h1 page title / h2 section / h3 card title / lede / body / small / caption, each role one size everywhere */
+body.sub{--ty-h1:clamp(40px,4.6vw,76px);--ty-h2:clamp(28px,3.4vw,52px);--ty-h3:clamp(20px,1.6vw,24px);--ty-lede:clamp(18px,1.4vw,21px);--ty-gap-first:clamp(56px,6vw,96px)}
+/* page title */
+body.sub .lp-hero-img .lp-ht h1{font-size:var(--ty-h1)!important;line-height:1.03!important;letter-spacing:-.04em!important;max-width:12em}
+/* section headings: Pharma, Pharmacies, Partners, Team, News, Contact, Cultivation */
+body.sub main .lp-split h2,body.sub main .lp-cards h2,body.sub main .lp-cta h2,body.sub main .nr-bar h2,body.sub main .ph-sec h2,body.sub main .ct h2,body.sub main .img-sec .over h2,body.sub main .cv-cta h2,body.sub main .tm-g h2{
+  font-size:var(--ty-h2)!important;font-weight:500!important;line-height:1.06!important;letter-spacing:-.03em!important;text-wrap:balance;max-width:18em}
+body.sub main .nr-bar h2{color:#1A063A}
+/* card titles */
+body.sub main .lp-card h3,body.sub main .lp-card h4,body.sub main .nr-c h3,body.sub main .pat h3,body.sub main .ct form h3{font-size:var(--ty-h3)!important;font-weight:500;line-height:1.2!important;letter-spacing:-.02em!important}
+/* ledes: one size, one measure */
+body.sub main .lede,body.sub main .lp-sub,body.sub main .ar-lede{font-size:var(--ty-lede)!important;line-height:1.5!important;max-width:34em}
+body.sub main h2 + .lede,body.sub main h1 + .lede{margin-top:clamp(16px,1.6vw,22px)!important}
+/* body and small text */
+body.sub main .ph-sec .body p.small,body.sub main .img-sec .over p.small{font-size:17px!important;line-height:1.65!important;max-width:62ch}
+body.sub main .lp-card p{font-size:15px;line-height:1.55}
+body.sub main .nr-c .nr-d{font-size:15px}
+body.sub main .nr-c .cap{letter-spacing:0}
+body.sub .tg-d{font-size:13px!important;color:#5A22B3!important}
+body.sub .tg-p h4{font-size:18px!important}
+/* article */
+body.sub .ar-body p{font-size:19px!important;line-height:1.7!important}
+body.sub .ar-body h2{font-size:clamp(22px,1.9vw,30px)!important;line-height:1.2!important;letter-spacing:-.02em!important;margin-bottom:12px!important}
+/* rhythm: the block right after a page head starts at the same distance on every page */
+body.sub main > .lp-hero + section,body.sub main > .lp-hero + .pin-spacer > section{padding-top:var(--ty-gap-first)!important;margin-top:0!important}
+/* Pharmacies on phones: the intro used the full width (a wide-screen column rule leaked) */
+@media (max-width:980px){ body.sub .ph-sec:not(.ph-zoom) h2,body.sub .ph-sec:not(.ph-zoom) .lede{grid-column:1/13!important} }
