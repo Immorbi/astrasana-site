@@ -211,6 +211,8 @@
     if(!on){ var gd=document.querySelector('.gr.hd-dark'); if(gd){ var gq=gd.getBoundingClientRect(); on=gq.top<=64&&gq.bottom>64; } }
     if(!on){ var fz=document.querySelector('.fig.zoom.on.hd-dark'); if(fz){ var zr=fz.getBoundingClientRect(); on=zr.top<=64&&zr.bottom>64; } }
     if(!on&&hst&&hrv&&hrv.classList.contains('cover')){ var r=hst.getBoundingClientRect(); on=r.top<=64&&r.bottom>64; }
+    /* homepage: the violet machine film is dark ground, until the white pharmacy block has slid up under the header */
+    if(!on){ var hds=document.querySelector('.hero-drop .stage'), hpx=document.querySelector('.hero-drop ~ .phx, .phx'); if(hds){ var hq=hds.getBoundingClientRect(); on=hq.top<=64&&hq.bottom>64&&!(hpx&&hpx.getBoundingClientRect().top<=64); } }
     /* the white-to-violet run after the giant line: dark once the header is over its deeper part */
     if(!on){ var bg=document.querySelector('.bl-gr'); if(bg){ var br=bg.getBoundingClientRect(); on=br.top+br.height*.55<=64&&br.bottom>64; } }
     hd.classList.toggle('dark',on); }
