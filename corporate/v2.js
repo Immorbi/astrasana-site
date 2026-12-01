@@ -42,7 +42,14 @@
   if(h1){ own(h1);
     Split.create(keep(h1),{type:'lines',mask:'lines',autoSplit:true,onSplit:function(s){ var tw=g.from(s.lines,{yPercent:110,stagger:.15,duration:1.25,ease:'expo.out',paused:true}); intro.add(tw.play(),.15);
       /* the letters arrive scrambled in lilac and decode one by one, left to right, while the lines rise (corporate/decrypt.js) */
-      if(!h1.__dc&&window.Decrypt){ h1.__dc=1; var dc=Decrypt(h1,{speed:38,revealDirection:'start',scrambleColor:'#CBB9EE'}); intro.add(function(){ dc.start(); },.35); }
+      /* the letters arrive scrambled in lilac and decode one by one (corporate/decrypt.js). SplitText re-splits from the
+         original HTML once the fonts load, which drops the letter wrappers, so they are put back after every split until the run starts */
+      if(window.Decrypt){ var DC=h1.__dcs||(h1.__dcs={o:{speed:55,lead:8,revealDirection:'start',scrambleColor:'#CBB9EE'},dc:null,started:false});
+        if(!DC.started) DC.dc=Decrypt(h1,DC.o);
+        if(!DC.armed){ DC.armed=true;
+          (function go(){ if(root.classList.contains('pre')) return setTimeout(go,120); var w0=performance.now(); (function wait(){ if(performance.now()-w0<650) return requestAnimationFrame(wait); DC.started=true; if(DC.dc) DC.dc.start(); })(); })();
+          /* desktop: pointing at the headline decodes it again */
+          if(matchMedia('(hover:hover)').matches) h1.addEventListener('pointerenter',function(){ if(!DC.started||(DC.dc&&DC.dc.running())) return; DC.dc=Decrypt(h1,DC.o); DC.dc.start(); }); } }
       return tw; }}); }
   /* the panel spans the screen width; on load it opens to the grid width, then the scroll takes it to the edges */
   var panel=document.querySelector('.hero > .chm:not(.revealed)'); /* moved into the hero stage below (1c) */

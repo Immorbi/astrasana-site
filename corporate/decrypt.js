@@ -12,7 +12,7 @@
 
   window.Decrypt=function(el,o){
     o=o||{}; var speed=Math.max(16,o.speed||40), pool=Array.from(o.characters||'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'),
-        tint=o.scrambleColor||'', dir=o.revealDirection||'start';
+        tint=o.scrambleColor||'', dir=o.revealDirection||'start', lead=o.lead||0; /* lead: steps of all-scramble before the first letter settles */
     if(REDUCE||!el) return {start:function(){}};
     var cs=getComputedStyle(el), font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
 
@@ -48,13 +48,17 @@
     else if(dir==='center'){ var mid=(cells.length-1)/2; order.sort(function(a,b){ return Math.abs(a-mid)-Math.abs(b-mid); }); }
     else if(dir==='random') for(var i=order.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=order[i]; order[i]=order[j]; order[j]=t; }
 
-    var timer=null, done=false;
-    function finish(){ clearInterval(timer); done=true;
+    /* time-based: the number of settled letters follows the clock (speed ms per letter after a lead of all-scramble),
+       so a busy page drops frames but still finishes on time; the stand-in glyphs change every speed ms */
+    var raf=0, t0=0, last=0, settled=0, done=false, restored=false;
+    function finish(){ cancelAnimationFrame(raf); done=true;
       setTimeout(function(){ /* after the last colour has settled, the plain text comes back */
-        restore.forEach(function(r){ if(r.holder.parentNode) r.holder.parentNode.replaceChild(r.node,r.holder); }); if(sr.parentNode) sr.remove(); },800); }
-    function tick(){ var k=order.shift(); if(k!==undefined) cells[k].el.classList.remove('on');
-      cells.forEach(function(c){ if(c.el.classList.contains('on')) glyph(c); });
-      if(!order.length) finish(); }
-    return {start:function(){ if(timer||done) return; timer=setInterval(tick,speed); }};
+        restore.forEach(function(r){ if(r.holder.parentNode) r.holder.parentNode.replaceChild(r.node,r.holder); }); if(sr.parentNode) sr.remove(); restored=true; },800); }
+    function frame(now){ if(!t0) t0=now;
+      var want=Math.min(order.length,Math.max(0,Math.floor((now-t0-lead*speed)/speed)));
+      while(settled<want){ cells[order[settled]].el.classList.remove('on'); settled++; }
+      if(now-last>=speed){ last=now; cells.forEach(function(c){ if(c.el.classList.contains('on')) glyph(c); }); }
+      if(settled>=order.length) finish(); else raf=requestAnimationFrame(frame); }
+    return {start:function(){ if(raf||done) return; raf=requestAnimationFrame(frame); }, running:function(){ return !restored; }};
   };
 })();
