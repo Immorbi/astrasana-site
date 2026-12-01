@@ -2269,3 +2269,12 @@ body:has(.hero-drop) .phx.phx-rev{background:#fff!important}
   -webkit-mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.92) 9%,rgba(0,0,0,.5) 19%,transparent 32%,transparent 68%,rgba(0,0,0,.5) 81%,rgba(0,0,0,.92) 91%,#000 100%),radial-gradient(ellipse 80% 70% at 50% 50%,transparent 60%,rgba(0,0,0,.5) 85%,#000 100%);
   mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.92) 9%,rgba(0,0,0,.5) 19%,transparent 32%,transparent 68%,rgba(0,0,0,.5) 81%,rgba(0,0,0,.92) 91%,#000 100%),radial-gradient(ellipse 80% 70% at 50% 50%,transparent 60%,rgba(0,0,0,.5) 85%,#000 100%)}
 @media (max-width:760px){ .phx-edge{-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)} }
+/* while its list is open, About Us keeps the hover look (fill up, label rolled), so moving the pointer down into the list
+   does not make the pill blink back; the arrow takes the label's colour */
+@media (min-width:981px){
+  .hd nav#menu a.pn.dd-on .pn-f{transform:translateY(-32%)}
+  .hd nav#menu a.pn.dd-on .pn-a{transform:translateY(-115%)}
+  .hd nav#menu a.pn.dd-on .pn-b{transform:none}
+  .hd nav#menu a.pn.dd-on{background:none!important}
+  .hd.dark nav#menu a.dd-t:hover .pn-chev,.hd.dark nav#menu a.dd-on .pn-chev,.hd.tint nav#menu a.dd-t:hover .pn-chev,.hd.tint nav#menu a.dd-on .pn-chev{border-color:#1A063A}
+}
