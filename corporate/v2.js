@@ -189,6 +189,7 @@
   function hdTone(){ var on=darkEls.some(function(e){ /* the pharmacies block is dark only once it became the full-screen map (made further down) */ if(e.classList.contains('ph-sec')&&(!e.classList.contains('ph-zoom')||(e.classList.contains('with-win')&&!e.classList.contains('win-open')))) return false; var r=e.getBoundingClientRect(); if(!(r.top<=64&&r.bottom>64)) return false; /* the glass ground lightens downwards: dark only over its upper part */ if(e.classList.contains('pa-stage')&&(64-r.top)/r.height>.55) return false;
       /* the pinned About Us band counts only while the Pharmacies block has not yet slid over the header */
       if(e.classList.contains('x3d-sec')){ var ps=document.querySelector('.ph-sec'); if(ps&&ps.getBoundingClientRect().top<=72) return false; } return true; });
+    if(!on){ var bd=document.querySelector('.bl.hd-dark'); if(bd){ var bq=bd.getBoundingClientRect(); on=bq.top<=64&&bq.bottom>64; } }
     if(!on){ var gd=document.querySelector('.gr.hd-dark'); if(gd){ var gq=gd.getBoundingClientRect(); on=gq.top<=64&&gq.bottom>64; } }
     if(!on){ var fz=document.querySelector('.fig.zoom.on.hd-dark'); if(fz){ var zr=fz.getBoundingClientRect(); on=zr.top<=64&&zr.bottom>64; } }
     if(!on&&hst&&hrv&&hrv.classList.contains('cover')){ var r=hst.getBoundingClientRect(); on=r.top<=64&&r.bottom>64; }

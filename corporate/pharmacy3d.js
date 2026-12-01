@@ -34,7 +34,7 @@
     showCaps(0);
     /* drawn from the tween itself, so the camera keeps moving while the scrub eases out after the scroll stops */
     M.gsap.to(p,{t:1,ease:'none',onUpdate:function(){ showCaps(p.t); if(draw) draw(); },
-      scrollTrigger:{trigger:box,start:'top top',end:'+=380%',pin:true,scrub:1,anticipatePin:0,invalidateOnRefresh:true}});
+      scrollTrigger:{trigger:box,start:'top top',end:'+=260%',pin:true,scrub:1,anticipatePin:0,invalidateOnRefresh:true}});
     /* this pin is made after the page script's pins further down: put them back in page order */
     M.ScrollTrigger.sort(); M.ScrollTrigger.refresh();
   } else { box.classList.add('phx-still'); p.t=q.t=.5; }

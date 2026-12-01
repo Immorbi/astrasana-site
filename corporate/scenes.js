@@ -31,11 +31,13 @@
     /* the glass word by the vial ("Pharmaceutical-grade"), drawn the same way; its sheen follows --sx from corporate/drop.js */
     var dg=document.querySelector('.drop .dg');
     if(dg) glassLine(null,dg,{inline:true,observe:dg.closest('.drop'),sh:function(){ return (parseFloat(dg.style.getPropertyValue('--sx'))||0)/100; }});
-    g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:bl,start:'top top',end:'+=260%',pin:true,scrub:1,anticipatePin:0,invalidateOnRefresh:true}})
-      .to(p,{x:1,duration:1,ease:'none',onUpdate:draw},0)
-      .to(p,{c:.5,duration:.35,ease:'power1.out',onUpdate:draw},.1)
-      .to(p,{c:1,duration:.4,ease:'power2.in',onUpdate:draw},.68)
-      .to({},{duration:.06});
+    /* a short pass: the line crosses the screen while the brand violet gradient rises from below and closes over it,
+       ending on the deep violet the greenhouse opens on (in place of the long white-to-violet run that followed) */
+    var rise=st.querySelector('.bl-rise');
+    g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:bl,start:'top top',end:'+=120%',pin:true,scrub:.8,anticipatePin:0,invalidateOnRefresh:true,
+        onUpdate:function(s){ var d=s.progress>.72; if(d!==bl.classList.contains('hd-dark')){ bl.classList.toggle('hd-dark',d); if(window.__hdTone) window.__hdTone(); } }}})
+      .to(p,{x:1,duration:.8,ease:'none',onUpdate:draw},0)
+      .fromTo(rise,{yPercent:0},{yPercent:-100,duration:.55,ease:'power1.inOut'},.45);
   }
 
   /* ---------- 2. partners: the partner table comes together from both sides while the title appears phrase by phrase ---------- */

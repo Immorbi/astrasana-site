@@ -99,6 +99,14 @@
   var cform=document.getElementById('cform'); if(cform) cform.addEventListener('submit',function(e){ e.preventDefault(); var f=e.target;
     var body=f.msg.value+'\n\n'+f.name.value+(f.who.value?' ('+f.who.value+')':'')+'\n'+f.email.value;
     location.href='mailto:info@astrasana.com?subject='+encodeURIComponent('Enquiry from '+f.name.value)+'&body='+encodeURIComponent(body); });
+  /* the application form (Team & Career page): an email draft as well */
+  var jform=document.getElementById('jform'); if(jform) jform.addEventListener('submit',function(e){ e.preventDefault(); var f=e.target;
+    var body=f.message.value+'\n\n'+f.firstname.value+' '+f.lastname.value+'\n'+f.email.value+(f.phone.value?'\n'+f.phone.value:'');
+    location.href='mailto:info@astrasana.com?subject='+encodeURIComponent('Application: '+f.firstname.value+' '+f.lastname.value)+'&body='+encodeURIComponent(body); });
+  /* the pharmacy registration (Partner pharmacies page): for now an email draft too */
+  var rform=document.getElementById('rform'); if(rform) rform.addEventListener('submit',function(e){ e.preventDefault(); var f=e.target;
+    var body=f.message.value+'\n\n'+f.firstname.value+' '+f.lastname.value+'\n'+f.pharmacy.value+(f.canton.value?', '+f.canton.value:'')+'\n'+f.email.value+(f.phone.value?'\n'+f.phone.value:'');
+    location.href='mailto:info@astrasana.com?subject='+encodeURIComponent('Pharmacy registration: '+f.pharmacy.value)+'&body='+encodeURIComponent(body); });
 })();
 
 /* the partner pharmacies map: a real aerial photograph of Switzerland (©swisstopo, SWISSIMAGE, open data) inside the country's

@@ -10,7 +10,7 @@
 <!-- the site's existing families (DM Sans, Montserrat); only lighter weights are added for the large figures -->
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="corporate/img/brand/logo-color.svg" type="image/svg+xml">
-<link rel="stylesheet" href="corporate/v2.css?v=nohead2">
+<link rel="stylesheet" href="corporate/v2.css?v=dr2">
 <script>/* old links to chapters of the 3D story (/#history-1) open that chapter in About Us */
 (function(){ var m=/^#history-(\d{1,2})$/.exec(location.hash); if(m) location.replace('about-us/?chapter='+m[1]); })();</script>
 <script>document.documentElement.classList.add('js');
@@ -29,7 +29,7 @@
       <a class="nav3d" href="./#about">About Us<span class="b3d" aria-hidden="true">3D</span><span class="vh"> (with&nbsp;a&nbsp;3D story)</span></a>
       <a href="pharmacies.html">Pharmacies</a>
       <a href="pharma.html">Products</a>
-      <a href="./#partners">Partners</a>
+      <a href="partners.html">Partners</a>
       <a href="news.html">News</a>
       <a class="contact" href="contact.html">Contact</a>
     </nav>
@@ -38,48 +38,36 @@
 </header>
 
 <main id="main">
-  <section class="pg-head grid" aria-labelledby="t-pg"><h1 id="t-pg">From Cultivation to&nbsp;Pharmacy</h1></section>
-  <section class="ch sec rv" id="chain" aria-labelledby="t-ch">
-    <div class="grid head">
-      <h2 id="t-ch" class="up">Vertically integrated, globally distributed</h2>
-    </div>
-    <div class="grid">
-      <ol aria-label="From cultivation to pharmacy">
-        <span class="track" aria-hidden="true"><i></i><b></b></span>
-        <li><span class="num" aria-hidden="true">01</span><b>Cultivation</b><p>Around 1,000&nbsp;m² in&nbsp;Switzerland under a&nbsp;Swissmedic licence, following GACP.</p></li>
-        <li><span class="num" aria-hidden="true">02</span><b>Production</b><p>From cultivation through drying to&nbsp;packaging, all process steps take place under one roof.</p></li>
-        <li><span class="num" aria-hidden="true">03</span><b>Distribution</b><p>Import and&nbsp;distribution of&nbsp;medical cannabis to&nbsp;pharmacies and&nbsp;clinics in&nbsp;Switzerland and&nbsp;the&nbsp;Czech Republic.</p></li>
-        <li><span class="num" aria-hidden="true">04</span><b>Pharmacies</b><p>THC flowers, standardised extracts and&nbsp;dronabinol for&nbsp;compounding, with&nbsp;expert advice.</p></li>
-        <li><span class="num" aria-hidden="true">05</span><b>International</b><p>Products distributed in&nbsp;over 18&nbsp;countries, with&nbsp;companies in&nbsp;the&nbsp;Czech Republic, Japan, the&nbsp;UK and&nbsp;Belgium.</p></li>
-      </ol>
+  <!-- texts from astrasana.ch (same wording and order); plain text in the markup, ready for the client's final edits -->
+  <section class="lp-hero grid sec rv" aria-labelledby="t-pg">
+    <p class="lp-k up">Pharma</p>
+    <h1 id="t-pg" class="up">Pharmaceutical distribution for&nbsp;medical cannabis</h1>
+    <p class="lede up">As&nbsp;a&nbsp;pharmaceutical distribution specialist, Bogen Pharma is&nbsp;one of&nbsp;the&nbsp;first companies to&nbsp;import medical cannabis and&nbsp;supply pharmacies and&nbsp;clinics.</p>
+  </section>
+  <section class="lp-split grid sec rv" aria-labelledby="t-ex">
+    <h2 id="t-ex" class="up">Pharmaceutical excellence in&nbsp;cannabis medicine</h2>
+    <p class="up">In&nbsp;our pharmaceutical business unit, we&nbsp;specialise in&nbsp;the&nbsp;launch and&nbsp;distribution of&nbsp;cannabis-based medicines. Working with carefully selected international partner companies, we&nbsp;ensure that the&nbsp;quality and&nbsp;consistency of&nbsp;our products are guaranteed. Our distribution network includes exclusive partner pharmacies, clinics and&nbsp;healthcare institutions, both online and&nbsp;offline. In&nbsp;addition, we&nbsp;have a&nbsp;broad network of&nbsp;physicians and&nbsp;pharmaceutical specialists.</p>
+  </section>
+  <section class="lp-quote grid sec rv" aria-label="Dr. med. Plebani">
+    <figure class="lp-qimg up"><img src="corporate/img/partners/team-giuseppe-plebani-alt.webp" alt="Dr. med. Plebani" width="683" height="1024" loading="lazy"></figure>
+    <div class="lp-qbody up">
+      <blockquote>“At&nbsp;Astrasana, we&nbsp;don't just sell products. We&nbsp;build long-term partnerships and&nbsp;offer comprehensive consulting services. Our goal is&nbsp;to&nbsp;support you on&nbsp;your journey and&nbsp;provide holistic advice to&nbsp;help you succeed in&nbsp;your practice and&nbsp;provide the&nbsp;best patient care possible.”</blockquote>
+      <p class="lp-qname">Dr. med. Plebani</p>
+      <p class="lp-qrole">Board of&nbsp;Directors, Astrasana Pharma AG</p>
     </div>
   </section>
-  <section class="hw grid sec rv" id="how" aria-labelledby="t-hw">
-    <div class="hw-l">
-      <h2 id="t-hw">From Cultivation to&nbsp;Pharmacy</h2>
-      <a class="pill solid hw-cta" href="contact.html">Work with&nbsp;us</a>
-    </div>
-    <ol class="hw-r">
-        <li class="hw-step"><h3><span class="hw-n" aria-hidden="true">1</span>Cultivation</h3><ol class="hw-sub"><li><span class="sn">1.1</span><span>Around 1,000&nbsp;m² in&nbsp;Switzerland</span></li><li><span class="sn">1.2</span><span>Operating under a&nbsp;Swissmedic licence</span></li><li><span class="sn">1.3</span><span>Grown following GACP</span></li><li><span class="sn">1.4</span><span>Every batch traceable from&nbsp;seed to&nbsp;harvest</span></li><li><span class="sn">1.5</span><span>Accredited laboratories test cannabinoids, terpenes and&nbsp;contaminants</span></li></ol></li>
-        <li class="hw-step"><h3><span class="hw-n" aria-hidden="true">2</span>Production</h3><ol class="hw-sub"><li><span class="sn">2.1</span><span>Pharmaceutical processing and&nbsp;packaging</span></li><li><span class="sn">2.2</span><span>Under one roof in&nbsp;Tagelswangen, Canton Zurich</span></li></ol></li>
-        <li class="hw-step"><h3><span class="hw-n" aria-hidden="true">3</span>Distribution</h3><ol class="hw-sub"><li><span class="sn">3.1</span><span>Import and&nbsp;distribution through Bogen Pharma&nbsp;AG</span></li><li><span class="sn">3.2</span><span>Supply to&nbsp;pharmacies and&nbsp;clinics in&nbsp;Switzerland and&nbsp;the&nbsp;Czech Republic</span></li><li><span class="sn">3.3</span><span>THC flowers, standardised extracts and&nbsp;dronabinol for&nbsp;compounding</span></li><li><span class="sn">3.4</span><span>Expert advice for&nbsp;partner pharmacies</span></li></ol></li>
-        <li class="hw-step"><h3><span class="hw-n" aria-hidden="true">4</span>International</h3><ol class="hw-sub"><li><span class="sn">4.1</span><span>Companies in&nbsp;the&nbsp;Czech Republic, Japan, the&nbsp;United Kingdom and&nbsp;Belgium</span></li><li><span class="sn">4.2</span><span>Products distributed in&nbsp;over 18&nbsp;countries</span></li><li><span class="sn">4.3</span><span>Exclusive partnership with&nbsp;GSI Creos for&nbsp;CBD products</span></li></ol></li>
-    </ol>
+  <section class="lp-cards grid sec rv" aria-labelledby="t-pp">
+    <h2 id="t-pp" class="up">Our pharmaceutical partners</h2>
+    <ul class="lp-grid lp-3">
+        <li class="lp-card up"><span class="lp-logo"><img src="corporate/img/partners/partner-evidena-care.svg" alt="Evidena Care" loading="lazy"></span><h3>Evidena Care</h3><p>Digital health platform for patients and doctors — connecting pharmacies, clinics and patients in Switzerland for seamless medical cannabis care.</p><a class="lp-link" href="https://evidena.care" target="_blank" rel="noopener">Website<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span class="vh"> (opens in&nbsp;a&nbsp;new tab)</span></a></li>
+        <li class="lp-card up"><span class="lp-logo"><img src="corporate/img/partners/partner-medical-village.svg" alt="Medical Village" loading="lazy"></span><h3>Medical Village</h3><p>Medical Village in Ticino is an interdisciplinary healthcare network ensuring comprehensive, local medical care across a broad spectrum of specialities. A particular focus lies on integrating modern therapeutic approaches, including support for medical cannabis treatments.</p><a class="lp-link" href="https://medicalvillage.ch" target="_blank" rel="noopener">Website<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span class="vh"> (opens in&nbsp;a&nbsp;new tab)</span></a></li>
+        <li class="lp-card up"><span class="lp-logo"><img src="corporate/img/partners/partner-canexis.svg" alt="Canexis Pharma AG" loading="lazy"></span><h3>Canexis Pharma AG</h3><p>Canexis Pharma AG is a GMP-certified Swiss company based in Schlattingen, specialising in the high-quality manufacturing and refinement of medical cannabis. As a full-service provider, the company covers the entire value chain.</p><a class="lp-link" href="https://canexis.ch" target="_blank" rel="noopener">Website<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span class="vh"> (opens in&nbsp;a&nbsp;new tab)</span></a></li>
+    </ul>
   </section>
-  <section class="img-sec grid sec rv" id="cultivation" aria-labelledby="t-cu">
-    <figure class="ph"><img src="corporate/img/seedlings.webp" srcset="corporate/img/seedlings-900.webp 900w, corporate/img/seedlings.webp 1800w" sizes="(min-width:1100px) 50vw, 100vw" alt="A cannabis seedling breaking through the soil" width="1800" height="2609" loading="lazy"></figure>
-      <div class="over">
-        <h2 id="t-cu">Swiss cannabis cultivation</h2>
-        <p class="small">Astrasana Pharma AG cultivates high-quality medical cannabis on&nbsp;approximately 1,000&nbsp;m² in&nbsp;Switzerland, operating under a&nbsp;Swissmedic licence. Production follows GACP, every batch is&nbsp;traceable from&nbsp;seed to&nbsp;harvest, and&nbsp;accredited laboratories test cannabinoids, terpenes and&nbsp;contaminants.</p>
-      </div>
-  </section>
-  <section class="tg grid sec rv" aria-labelledby="t-tg">
-    <figure class="ph cool p1"><img src="land/site/production-2.webp" alt="Specialist in protective clothing checking plants in the cultivation room" width="1600" height="1067" loading="lazy" style="object-position:62% 50%"></figure>
-    <figure class="ph p2"><img src="corporate/img/facility-corridor.webp" alt="Corridor of the Astrasana facility with the Astrasana Holding AG sign" width="1536" height="1024" loading="lazy" style="object-position:93% 40%"></figure>
-    <div class="ttl">
-      <h2 id="t-tg" class="up">Production facility in&nbsp;Tagelswangen complete</h2>
-      <p class="lede up">Astrasana successfully completes the&nbsp;setup of&nbsp;its&nbsp;pharmaceutical production facility in&nbsp;Tagelswangen, Canton Zurich.</p>
-    </div>
+  <section class="lp-cta grid sec rv" aria-labelledby="t-gt">
+    <h2 id="t-gt" class="up">Get in&nbsp;touch</h2>
+    <p class="lede up">Arrange a&nbsp;non-binding consultation with&nbsp;our&nbsp;team.</p>
+    <a class="pill solid up" href="contact.html">Contact</a>
   </section>
 </main>
 
@@ -87,7 +75,7 @@
   <div class="grid">
     <a class="logo" href="./" aria-label="Astrasana Holding AG, home"><img src="corporate/img/brand/logo-color.svg" alt="" width="168" height="32"></a>
     <p class="about">A&nbsp;vertically integrated Swiss pharmaceutical and&nbsp;cannabis company. From&nbsp;cultivation to&nbsp;pharmacy.</p>
-    <div class="col"><h2 class="fh">Company</h2><ul><li><a href="./#about">About Us</a></li><li><a href="companies.html">Companies</a></li><li><a href="./#partners">Partners</a></li><li><a href="news.html">News</a></li></ul></div>
+    <div class="col"><h2 class="fh">Company</h2><ul><li><a href="./#about">About Us</a></li><li><a href="companies.html">Companies</a></li><li><a href="partners.html">Partners</a></li><li><a href="team.html">Team &amp; Career</a></li><li><a href="news.html">News</a></li></ul></div>
     <div class="col"><h2 class="fh">Business</h2><ul><li><a href="pharma.html">Pharma</a></li><li><a href="pharmacies.html">Pharmacies</a></li><li><a href="pharma.html">Products</a></li></ul></div>
     <div class="col wide"><h2 class="fh">Contact</h2><ul><li><span>Gerbegasse 2, 8302&nbsp;Kloten</span></li><li><a href="tel:+41445452850">+41 44&nbsp;545&nbsp;28&nbsp;50</a></li><li><a href="mailto:info@astrasana.com">info@astrasana.com</a></li></ul></div>
     <div class="base">
@@ -98,7 +86,7 @@
 </footer>
 <div class="veil" aria-hidden="true"></div>
 
-<script src="corporate/v2-page.js?v=nat1"></script>
+<script src="corporate/v2-page.js?v=lp1"></script>
 <script src="corporate/globe.js" defer></script>
 <!-- motion environment (see corporate/motion.js): GSAP 3.15.0 + plugins, Lenis 1.3.27 -->
 <link rel="stylesheet" href="land/vendor/motion/lenis.css">

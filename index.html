@@ -10,7 +10,7 @@
 <!-- the site's existing families (DM Sans, Montserrat); only lighter weights are added for the large figures -->
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="corporate/img/brand/logo-color.svg" type="image/svg+xml">
-<link rel="stylesheet" href="corporate/v2.css?v=gr9">
+<link rel="stylesheet" href="corporate/v2.css?v=dr2">
 <script>/* old links to chapters of the 3D story (/#history-1) open that chapter in About Us */
 (function(){ var m=/^#history-(\d{1,2})$/.exec(location.hash); if(m) location.replace('about-us/?chapter='+m[1]); })();</script>
 <script>document.documentElement.classList.add('js');
@@ -34,7 +34,7 @@
   var iv=setInterval(function(){
     var im=[].slice.call(document.images).filter(function(i){ return i.loading!=='lazy'; }), io=im.length?im.filter(function(i){ return i.complete; }).length/im.length:1;
     var vs=vids(), vf=vs.length?vs.reduce(function(a,v){ return a+vfrac(v); },0)/vs.length:1;
-    var st=document.querySelector('.hero-glow .stage'), fx=st?((st.classList.contains('has-rays')?.5:0)+(st.classList.contains('has-caps')?.5:0)):1;
+    var fx=1; /* the first screen's droppers draw from one picture, counted with the images */
     var all=.15*io+.6*vf+.1*(fontsOk?1:0)+.1*fx+.05*(loaded?1:0); set(Math.min(.99,all));
     if((io>=1&&vf>=.999&&fontsOk&&fx>=1&&loaded)||Date.now()-t0>45000) end(); },150);
   var done=false; function end(){ if(done) return; done=true; clearInterval(iv); set(1);
@@ -59,7 +59,7 @@
       <a class="nav3d" href="#about">About Us<span class="b3d" aria-hidden="true">3D</span><span class="vh"> (with&nbsp;a&nbsp;3D story)</span></a>
       <a href="pharmacies.html">Pharmacies</a>
       <a href="pharma.html">Products</a>
-      <a href="#partners">Partners</a>
+      <a href="partners.html">Partners</a>
       <a href="news.html">News</a>
       <a class="contact" href="contact.html">Contact</a>
     </nav>
@@ -69,9 +69,9 @@
 
 <main id="main">
   <!-- hero -->
-  <section class="hero hero-conv hero-glow grid rv" aria-labelledby="t-hero">
+  <section class="hero hero-drop grid rv" aria-labelledby="t-hero">
     <div class="stage">
-      <video class="hv" poster="corporate/img/hero-glow-poster.webp?v=hg3" muted playsinline autoplay loop preload="auto" aria-hidden="true"><source src="corporate/video/hero-glow.webm?v=hg3" type="video/webm"><source src="corporate/video/hero-glow.mp4?v=hg3" type="video/mp4"></video>
+      <video class="hv" poster="corporate/img/hero-vial-2-poster.webp?v=cut12" muted playsinline preload="auto" aria-hidden="true"><source src="corporate/video/hero-vial-2.mp4?v=cut12" type="video/mp4"><source src="corporate/video/hero-vial-2.webm?v=cut12" type="video/webm"></video>
     <h1 id="t-hero" class="rise">Swiss medical cannabis.<br> From&nbsp;seed to&nbsp;patient.</h1>
       <svg class="sweep" viewBox="0 0.3 60.1 53.6" aria-hidden="true"><defs><linearGradient id="sw-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6DDF6"/><stop offset=".55" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs><path class="sw-fill" d="M24.6246547049,2.1654466524v-.0102515271l16.3843455194,50.4340472776c.2497806841.7688711653.9662579015,1.2894485424,1.7746843107,1.2894485424h17.3125688052L43.1202615712,1.6452826763c-.2498490198-.7687601428-.9662715382-1.2892305486-1.7746134769-1.2892305486h-17.3040489905l-.0027007632.0026443825c-6.2525772078.0734692772-13.1423197992,3.2953572995-17.7525169439,8.2942581783C2.9375492265,12.2845581466-.8431285209,18.616584689.1662197467,28.153922023c1.7248194265,16.2948022491,14.9531765135,25.7247689223,36.4587445338,25.7247689223l-4.698554306-14.6432103724c-.2223658052-.6930108824-1.0902448008-.9207560476-1.6142431129-.4156457594-4.6424278077,4.4750870252-15.5774840556,9.5284805268-21.8686933143,3.7097181651-3.6747453012-3.8165580921-5.9181211377-8.7095265246-6.5370570835-14.5601584425-.941004754-8.8863653662,2.5620274691-14.7639075427,5.666531578-18.1306798853,4.4320768621-4.8071118935,11.1297412028-7.7979949109,17.0517066631-7.6732679984Z"/><path class="sw-edge" d="M24.6246547049,2.1654466524v-.0102515271l16.3843455194,50.4340472776c.2497806841.7688711653.9662579015,1.2894485424,1.7746843107,1.2894485424h17.3125688052L43.1202615712,1.6452826763c-.2498490198-.7687601428-.9662715382-1.2892305486-1.7746134769-1.2892305486h-17.3040489905l-.0027007632.0026443825c-6.2525772078.0734692772-13.1423197992,3.2953572995-17.7525169439,8.2942581783C2.9375492265,12.2845581466-.8431285209,18.616584689.1662197467,28.153922023c1.7248194265,16.2948022491,14.9531765135,25.7247689223,36.4587445338,25.7247689223l-4.698554306-14.6432103724c-.2223658052-.6930108824-1.0902448008-.9207560476-1.6142431129-.4156457594-4.6424278077,4.4750870252-15.5774840556,9.5284805268-21.8686933143,3.7097181651-3.6747453012-3.8165580921-5.9181211377-8.7095265246-6.5370570835-14.5601584425-.941004754-8.8863653662,2.5620274691-14.7639075427,5.666531578-18.1306798853,4.4320768621-4.8071118935,11.1297412028-7.7979949109,17.0517066631-7.6732679984Z"/></svg>
     </div>
@@ -100,6 +100,7 @@
     <div class="bl-stage">
       <h2 id="t-gr" class="bl-line">Cultivated to&nbsp;the&nbsp;Highest Standards.</h2>
       <div class="bl-disc" aria-hidden="true"><img src="corporate/img/plant-top.webp" alt="" width="1280" height="720" loading="lazy"><p class="bl-line">Cultivated to&nbsp;the&nbsp;Highest Standards.</p></div>
+      <i class="bl-rise" aria-hidden="true"></i>
     </div>
   </section>
 
@@ -183,7 +184,7 @@
   <div class="grid">
     <a class="logo" href="./" aria-label="Astrasana Holding AG, home"><img src="corporate/img/brand/logo-color.svg" alt="" width="168" height="32"></a>
     <p class="about">A&nbsp;vertically integrated Swiss pharmaceutical and&nbsp;cannabis company. From&nbsp;cultivation to&nbsp;pharmacy.</p>
-    <div class="col"><h2 class="fh">Company</h2><ul><li><a href="#about">About Us</a></li><li><a href="companies.html">Companies</a></li><li><a href="#partners">Partners</a></li><li><a href="news.html">News</a></li></ul></div>
+    <div class="col"><h2 class="fh">Company</h2><ul><li><a href="#about">About Us</a></li><li><a href="companies.html">Companies</a></li><li><a href="partners.html">Partners</a></li><li><a href="team.html">Team &amp; Career</a></li><li><a href="news.html">News</a></li></ul></div>
     <div class="col"><h2 class="fh">Business</h2><ul><li><a href="pharma.html">Pharma</a></li><li><a href="pharmacies.html">Pharmacies</a></li><li><a href="pharma.html">Products</a></li></ul></div>
     <div class="col wide"><h2 class="fh">Contact</h2><ul><li><span>Gerbegasse 2, 8302&nbsp;Kloten</span></li><li><a href="tel:+41445452850">+41 44&nbsp;545&nbsp;28&nbsp;50</a></li><li><a href="mailto:info@astrasana.com">info@astrasana.com</a></li></ul></div>
     <div class="base">
@@ -194,7 +195,7 @@
 </footer>
 <div class="veil" aria-hidden="true"></div>
 
-<script src="corporate/v2-page.js?v=nat1"></script>
+<script src="corporate/v2-page.js?v=lp1"></script>
 <script>
 /* V2 hero stage: the purple reaches the middle of the map panel; the header is purple while the stage is under it */
 (function(){ var hero=document.querySelector('.hero'), chm=document.querySelector('.hero .chm'), hd=document.getElementById('hd'); if(!hero||!chm) return;
@@ -232,7 +233,7 @@
   window.__mapProgress=function(p){ prog=p; apply(); }; window.__mapLabels=function(k){ lk=k; apply(); };
   var go=function(){ requestAnimationFrame(draw); }; if(document.fonts&&document.fonts.ready) document.fonts.ready.then(go); addEventListener('load',go); addEventListener('resize',go); go(); })();
 </script>
-<script src="corporate/globe.js?v=idle1" defer></script>
+<script src="corporate/globe.js?v=eu1" defer></script>
 <!-- motion environment (see corporate/motion.js): GSAP 3.15.0 + plugins, Lenis 1.3.27 -->
 <link rel="stylesheet" href="land/vendor/motion/lenis.css">
 <script src="land/vendor/motion/gsap.min.js" defer></script>
@@ -243,15 +244,13 @@
 <script src="land/vendor/motion/lenis.min.js" defer></script>
 <script src="corporate/motion.js?v=sm3" defer></script>
 <script src="corporate/frame-seq.js?v=fs3" defer></script>
-<script src="corporate/v2.js?v=fs7" defer></script>
-<script src="corporate/scenes.js?v=mb1p" defer></script>
+<script src="corporate/v2.js?v=bl2" defer></script>
+<script src="corporate/scenes.js?v=bl2" defer></script>
 <script src="corporate/count-up.js?v=cu1" defer></script>
-<script src="corporate/pharmacy3d.js?v=fs1p" defer></script>
-<script src="corporate/transitions.js?v=tr21" defer></script>
-<script src="corporate/cursor.js?v=cu3" defer></script>
+<script src="corporate/pharmacy3d.js?v=bl2" defer></script>
+<script src="corporate/transitions.js?v=tr22" defer></script>
+<script src="corporate/cursor.js?v=cu4" defer></script>
 <script src="corporate/liquid-glass.js?v=lg4" defer></script>
 <script src="corporate/pill-nav.js?v=pn2" defer></script>
-<script src="corporate/side-rays.js?v=sr2" defer></script>
-<script type="module" src="corporate/hero-capsules.js?v=hc11"></script>
 </body>
 </html>

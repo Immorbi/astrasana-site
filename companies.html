@@ -10,7 +10,7 @@
 <!-- the site's existing families (DM Sans, Montserrat); only lighter weights are added for the large figures -->
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="corporate/img/brand/logo-color.svg" type="image/svg+xml">
-<link rel="stylesheet" href="corporate/v2.css?v=nohead2">
+<link rel="stylesheet" href="corporate/v2.css?v=dr2">
 <script>/* old links to chapters of the 3D story (/#history-1) open that chapter in About Us */
 (function(){ var m=/^#history-(\d{1,2})$/.exec(location.hash); if(m) location.replace('about-us/?chapter='+m[1]); })();</script>
 <script>document.documentElement.classList.add('js');
@@ -29,7 +29,7 @@
       <a class="nav3d" href="./#about">About Us<span class="b3d" aria-hidden="true">3D</span><span class="vh"> (with&nbsp;a&nbsp;3D story)</span></a>
       <a href="pharmacies.html">Pharmacies</a>
       <a href="pharma.html">Products</a>
-      <a href="./#partners">Partners</a>
+      <a href="partners.html">Partners</a>
       <a href="news.html">News</a>
       <a class="contact" href="contact.html">Contact</a>
     </nav>
@@ -38,28 +38,25 @@
 </header>
 
 <main id="main">
-  <section class="pg-head grid" aria-labelledby="t-pg"><h1 id="t-pg">Companies</h1></section>
-  <section class="co grid sec rv" id="companies" aria-labelledby="t-co">
-    <div class="ttl"><span class="brk" aria-hidden="true"></span>
-      <h2 id="t-co" class="up">Vertically integrated, globally distributed</h2>
+  <!-- texts from astrasana.ch (same wording and order); plain text in the markup, ready for the client's final edits -->
+  <section class="lp-hero lp-hero-img grid sec rv" aria-labelledby="t-pg">
+    <div class="lp-ht">
+      <p class="lp-k up">About Our Group</p>
+      <h1 id="t-pg" class="up">Astrasana Holding AG</h1>
+      <p class="lede up">The&nbsp;Astrasana Group is&nbsp;globally active and&nbsp;currently has eight international subsidiaries.</p>
+      <p class="up">In&nbsp;each country in&nbsp;which we&nbsp;are present, we&nbsp;have established both a&nbsp;specialized company for&nbsp;the&nbsp;distribution of&nbsp;pharmaceutical products and&nbsp;a&nbsp;separate company for&nbsp;the&nbsp;trade in&nbsp;raw materials for&nbsp;the&nbsp;food and&nbsp;cosmetics industry.</p>
+      <p class="up">In&nbsp;addition, with Astrasana Animal Health AG, we&nbsp;are the&nbsp;first European company to&nbsp;distribute approved CBD veterinary products.</p>
     </div>
-    <div class="text cols2 small up">
-      <p>As&nbsp;a&nbsp;pharmaceutical distribution specialist, Astrasana imports and&nbsp;distributes medical cannabis, supplying pharmacies and&nbsp;clinics in&nbsp;Switzerland and&nbsp;the&nbsp;Czech Republic. The&nbsp;company also cultivates cannabis for&nbsp;medical purposes in&nbsp;Switzerland.</p>
-      <p>As&nbsp;the&nbsp;first Swiss company, Astrasana maintains an&nbsp;exclusive partnership with&nbsp;the&nbsp;publicly listed GSI Creos corporation and&nbsp;distributes CBD products for&nbsp;both human and&nbsp;veterinary use.</p>
-    </div>
-    <p class="lab small up">With&nbsp;locations in&nbsp;Europe and&nbsp;Japan, Astrasana Holding remains competitive, agile and&nbsp;flexible. Our&nbsp;international network serves all market segments of&nbsp;the&nbsp;industry.</p>
-    <div class="tbl up">
-      <table>
-        <caption>Group companies</caption>
-        <tbody>
-          <tr><th scope="row">Switzerland</th><td>Astrasana Holding AG, Bogen Pharma AG, Astrasana Pharma AG, Astrasana Research AG, Astrasana Animal Health AG</td></tr>
-          <tr><th scope="row">Czech Republic</th><td>Astrasana Czech s.r.o., Astrasana Pharma s.r.o., Releaf s.r.o.</td></tr>
-          <tr><th scope="row">Japan</th><td>Astrasana Japan</td></tr>
-          <tr><th scope="row">United Kingdom</th><td>Astrasana UK Ltd.</td></tr>
-          <tr><th scope="row">Belgium</th><td>NexGen DLH</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <figure class="lp-himg up"><img src="corporate/img/partners/homepage-ueber-uns-2.webp" alt="AstraSana" loading="lazy"></figure>
+  </section>
+  <section class="lp-dir grid sec rv" aria-label="Group companies">
+    <p class="lede up">With&nbsp;locations in&nbsp;Europe and&nbsp;Japan, Astrasana Holding remains competitive, agile and&nbsp;flexible. Our&nbsp;international network serves all market segments of&nbsp;the&nbsp;industry.</p>
+    <p class="up lp-sub">Our group brings together experts and&nbsp;innovators to&nbsp;research and&nbsp;implement breakthrough solutions for&nbsp;the&nbsp;future.</p>
+      <div class="lp-country up"><h3>Switzerland</h3><ul class="lp-grid lp-co"><li class="lp-card"><h4>Astrasana Holding AG</h4><p>Parent holding company and&nbsp;strategic management of&nbsp;all subsidiaries across five jurisdictions.</p></li><li class="lp-card"><h4>Bogen Pharma AG</h4><p>Swissmedic-licensed pharmaceutical company for&nbsp;the&nbsp;import and&nbsp;distribution of&nbsp;medical cannabis products in&nbsp;Switzerland.</p><a class="lp-link" href="corporate/pdf/bogen-pharma-ag-swissmedic-controlled-substances.pdf" target="_blank" rel="noopener">Swissmedic — Controlled Substances<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span class="vh"> (PDF, opens in&nbsp;a&nbsp;new tab)</span></a></li><li class="lp-card"><h4>Astrasana Pharma AG</h4><p>Swissmedic-licensed company for&nbsp;the&nbsp;cultivation of&nbsp;THC-containing medical cannabis flowers in&nbsp;Switzerland.</p><a class="lp-link" href="corporate/pdf/astrasana-pharma-ag-swissmedic-cannabis-cultivation.pdf" target="_blank" rel="noopener">Swissmedic — Cannabis Cultivation<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span class="vh"> (PDF, opens in&nbsp;a&nbsp;new tab)</span></a></li><li class="lp-card"><h4>Astrasana Research AG</h4><p>Conducts a&nbsp;pilot project with ZHAW University for&nbsp;the&nbsp;regulated dispensing of&nbsp;recreational cannabis in&nbsp;Graubünden.</p></li><li class="lp-card"><h4>Astrasana Animal Health AG</h4><p>Develops and&nbsp;distributes one of&nbsp;the&nbsp;first approved veterinary cannabis products in&nbsp;Europe.</p></li></ul></div>
+      <div class="lp-country up"><h3>Czech Republic</h3><ul class="lp-grid lp-co"><li class="lp-card"><h4>Astrasana Czech s.r.o.</h4><p>B2B trade and&nbsp;distribution of&nbsp;THC-free cannabis products to&nbsp;over 18&nbsp;European countries.</p></li><li class="lp-card"><h4>Astrasana Pharma s.r.o.</h4><p>SUKL-licensed pharmaceutical company for&nbsp;the&nbsp;import and&nbsp;distribution of&nbsp;medical cannabis products in&nbsp;the&nbsp;Czech Republic.</p><a class="lp-link" href="corporate/pdf/astrasana-pharma-sro-sukl-wholesale-distribution.pdf" target="_blank" rel="noopener">SUKL — Wholesale Distribution MoH — Addictive Substances<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span class="vh"> (PDF, opens in&nbsp;a&nbsp;new tab)</span></a></li><li class="lp-card"><h4>Releaf s.r.o.</h4><p>Specialized pet nutrition brand developing CBD-based health products for&nbsp;cats and&nbsp;dogs.</p></li></ul></div>
+      <div class="lp-country up"><h3>Japan</h3><ul class="lp-grid lp-co"><li class="lp-card"><h4>Astrasana Japan</h4><p>Exclusive distribution of&nbsp;THC-free cannabis products in&nbsp;partnership with GSI CREOS Corp. in&nbsp;Japan.</p></li></ul></div>
+      <div class="lp-country up"><h3>United Kingdom</h3><ul class="lp-grid lp-co"><li class="lp-card"><h4>Astrasana UK Ltd.</h4><p>B2B trade and&nbsp;distribution of&nbsp;THC-free cannabis products in&nbsp;the&nbsp;United Kingdom.</p></li></ul></div>
+      <div class="lp-country up"><h3>Belgium</h3><ul class="lp-grid lp-co"><li class="lp-card"><h4>NexGen DLH</h4><p>Strategic equity participation with purchase agreement covering 70% market share in&nbsp;the&nbsp;Benelux region.</p></li></ul></div>
   </section>
   <!-- the management team: hidden until real portraits, names and roles are confirmed -->
   <section class="tm grid sec rv" id="team" aria-labelledby="t-tm" hidden>
@@ -93,7 +90,7 @@
   <div class="grid">
     <a class="logo" href="./" aria-label="Astrasana Holding AG, home"><img src="corporate/img/brand/logo-color.svg" alt="" width="168" height="32"></a>
     <p class="about">A&nbsp;vertically integrated Swiss pharmaceutical and&nbsp;cannabis company. From&nbsp;cultivation to&nbsp;pharmacy.</p>
-    <div class="col"><h2 class="fh">Company</h2><ul><li><a href="./#about">About Us</a></li><li><a href="companies.html">Companies</a></li><li><a href="./#partners">Partners</a></li><li><a href="news.html">News</a></li></ul></div>
+    <div class="col"><h2 class="fh">Company</h2><ul><li><a href="./#about">About Us</a></li><li><a href="companies.html">Companies</a></li><li><a href="partners.html">Partners</a></li><li><a href="team.html">Team &amp; Career</a></li><li><a href="news.html">News</a></li></ul></div>
     <div class="col"><h2 class="fh">Business</h2><ul><li><a href="pharma.html">Pharma</a></li><li><a href="pharmacies.html">Pharmacies</a></li><li><a href="pharma.html">Products</a></li></ul></div>
     <div class="col wide"><h2 class="fh">Contact</h2><ul><li><span>Gerbegasse 2, 8302&nbsp;Kloten</span></li><li><a href="tel:+41445452850">+41 44&nbsp;545&nbsp;28&nbsp;50</a></li><li><a href="mailto:info@astrasana.com">info@astrasana.com</a></li></ul></div>
     <div class="base">
@@ -104,7 +101,7 @@
 </footer>
 <div class="veil" aria-hidden="true"></div>
 
-<script src="corporate/v2-page.js?v=nat1"></script>
+<script src="corporate/v2-page.js?v=lp1"></script>
 <script src="corporate/globe.js" defer></script>
 <!-- motion environment (see corporate/motion.js): GSAP 3.15.0 + plugins, Lenis 1.3.27 -->
 <link rel="stylesheet" href="land/vendor/motion/lenis.css">

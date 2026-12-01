@@ -35,7 +35,7 @@ function initGlobe(box){
     /* bloom adds light, which only reads on a dark ground: the light theme draws without it */
     if(!LIGHT&&PAL.bloom&&T.EffectComposer&&T.UnrealBloomPass&&T.RenderPass){ try{ composer=new T.EffectComposer(ren); composer.addPass(new T.RenderPass(scene,cam)); composer.addPass(new T.UnrealBloomPass(new T.Vector2(256,256),.95,.6,.5)); }catch(e){ composer=null; } }
     var globe=new T.Group(), gTilt=new T.Group(), gSpin=new T.Group(); scene.add(globe); globe.add(gTilt); gTilt.add(gSpin);
-    var LAT0=(FLIGHTS?34:38)*Math.PI/180, LON0=(FLIGHTS?-70:-8.2)*Math.PI/180; /* the flights block faces Europe and Asia, so every route is in view */
+    var LAT0=(FLIGHTS?42:38)*Math.PI/180, LON0=-8.2*Math.PI/180; /* the first view is close on Europe with Switzerland in the middle; Japan comes round when the globe is turned */
     function gv(lat,lon,r){ var la=lat*Math.PI/180, lo=lon*Math.PI/180; return new T.Vector3(r*Math.cos(la)*Math.sin(lo), r*Math.sin(la), r*Math.cos(la)*Math.cos(lo)); }
 
     /* land and ocean dots, the ocean sphere and the constellation shell: as in the story */
@@ -100,18 +100,20 @@ function initGlobe(box){
 
     /* size: the shell fits the frame */
     var W=1,H=1; function size(){ W=canvas.clientWidth; H=canvas.clientHeight; if(!W||!H) return; ren.setSize(W,H,false); if(composer){ composer.setPixelRatio(PR); composer.setSize(W,H); } cam.aspect=W/H;
-      var fit=GR*1.2, v=fit/Math.tan(cam.fov*Math.PI/360), h=v/Math.min(1,cam.aspect); cam.position.set(0,0,Math.max(v,h)); cam.lookAt(0,0,0); cam.updateProjectionMatrix(); }
+      var fit=GR*(FLIGHTS?.9:1.2), v=fit/Math.tan(cam.fov*Math.PI/360), h=v/Math.min(1,cam.aspect); cam.position.set(0,0,Math.max(v,h)); cam.lookAt(0,0,0); cam.updateProjectionMatrix(); }
     size(); if('ResizeObserver' in window) new ResizeObserver(size).observe(box); else addEventListener('resize',size);
 
     /* drag to turn, with inertia; a slow idle spin when left alone */
-    var yaw=0, yawV=0, pitch=0, dragging=false, lastX=0, lastY=0, idle=0;
+    var yaw=0, yawV=0, pitch=0, dragging=false, lastX=0, lastY=0, idle=0, base=0, moved=false;
+    /* a visible hint that the globe turns: a pill under it, gone after the first turn */
+    var hint=document.createElement('span'); hint.className='globe-hint'; hint.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg>Drag to rotate'; box.appendChild(hint);
     canvas.addEventListener('pointerdown',function(e){ dragging=true; lastX=e.clientX; lastY=e.clientY; yawV=0; box.classList.add('drag'); try{ canvas.setPointerCapture(e.pointerId); }catch(_){} });
-    canvas.addEventListener('pointermove',function(e){ if(!dragging) return; var dx=e.clientX-lastX, dy=e.clientY-lastY; lastX=e.clientX; lastY=e.clientY; yawV=dx*.006; yaw+=yawV; pitch=Math.max(-.6,Math.min(.6,pitch+dy*.004)); idle=0; });
-    function endDrag(){ dragging=false; box.classList.remove('drag'); } canvas.addEventListener('pointerup',endDrag); canvas.addEventListener('pointercancel',endDrag);
+    canvas.addEventListener('pointermove',function(e){ if(!dragging) return; var dx=e.clientX-lastX, dy=e.clientY-lastY; lastX=e.clientX; lastY=e.clientY; yawV=dx*.006; yaw+=yawV; if(!moved&&Math.abs(dx)+Math.abs(dy)>2){ moved=true; box.classList.add('turned'); } pitch=Math.max(-.6,Math.min(.6,pitch+dy*.004)); idle=0; });
+    function endDrag(){ if(dragging) base=yaw-Math.sin((performance.now()/1000)*.18)*.32; dragging=false; box.classList.remove('drag'); } /* the sway goes on round where the globe was left */ canvas.addEventListener('pointerup',endDrag); canvas.addEventListener('pointercancel',endDrag);
 
     var on=false, raf=0, last=0, tmp=new T.Vector3(), cpos=new T.Vector3();
     function frame(t){ raf=0; if(!on) return; var dt=Math.min(.05,last?(t-last)/1000:0); last=t;
-      if(!dragging){ yaw+=yawV; yawV*=.94; idle+=dt; if(!reduce){ if(FLIGHTS){ var sw=Math.sin((t/1000)*.18)*.32; yaw+=(sw-yaw)*Math.min(1,dt*.8)*Math.min(1,idle/1.5); } else yaw+=dt*.12*Math.min(1,idle/1.5); } } /* flights: a slow sway around Europe and Asia instead of a full turn */
+      if(!dragging){ yaw+=yawV; yawV*=.94; idle+=dt; if(!reduce){ if(FLIGHTS){ var sw=Math.sin((t/1000)*.18)*.32; yaw+=(base+sw-yaw)*Math.min(1,dt*.8)*Math.min(1,idle/1.5); } else yaw+=dt*.12*Math.min(1,idle/1.5); } } /* flights: a slow sway around Europe and Asia instead of a full turn */
       gSpin.rotation.y=LON0+yaw; gTilt.rotation.x=LAT0+pitch; scene.updateMatrixWorld(true);
       cpos.copy(cam.position); var k=Math.min(1,Math.min(W,H)/440), few=W<560;
       tags.forEach(function(g){ g.m.getWorldPosition(tmp); var nrm=tmp.clone().normalize(), face=nrm.dot(cpos.clone().sub(tmp).normalize());

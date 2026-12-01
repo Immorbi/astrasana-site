@@ -2117,3 +2117,97 @@ a:hover .nr-more svg{transform:translateX(4px)}
 @media (max-width:980px){ .ar-top,.ar-img,.ar-body{grid-column:1/13;grid-row:auto} .ar-img{margin-top:32px;aspect-ratio:16/10} .ar-toc{display:none} .ar-body{margin-top:40px;font-size:17px} }
 .ar-body h2{display:block}
 .ar-body h2::before{display:block;width:max-content;margin-bottom:14px;transform:none}
+/* the giant line, shorter: the brand violet gradient rises from below over the line and closes on the deep violet the
+   greenhouse opens on; the long white-to-violet run after the block is not needed any more */
+.bl-rise{position:absolute;left:0;right:0;top:100%;height:200%;z-index:5;pointer-events:none;
+  background:linear-gradient(180deg,rgba(243,238,251,0) 0%,#E6DDF6 5%,#C9B6EC 11%,#9A74E0 19%,#7E52CC 25%,#5A22B3 32%,#431291 38%,#2A0D62 44%,rgb(20,5,46) 50%,rgb(20,5,46) 100%)}
+.bl-gr{display:none!important}
+.no-motion .bl-rise,.reduce .bl-rise{display:none}
+/* the globe turns: a grab cursor over it (also when the naming cursor hides the pointer elsewhere) and a pill hint */
+#about .globe,#about .globe canvas,html.ccur-on #about .globe,html.ccur-on #about .globe canvas{cursor:grab!important}
+#about .globe.drag,#about .globe.drag canvas{cursor:grabbing!important}
+.globe-hint{position:absolute;left:50%;bottom:4%;z-index:4;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;padding:11px 18px 11px 14px;border-radius:999px;
+  font:500 14px/1 var(--display);color:#fff;white-space:nowrap;pointer-events:none;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 12px 30px -12px rgba(0,0,0,.5);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:opacity .6s ease,transform .6s ease;animation:globe-hint 2.4s ease-in-out infinite}
+.globe-hint svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@keyframes globe-hint{0%,100%{translate:-6px 0} 50%{translate:6px 0}}
+.globe.turned .globe-hint{opacity:0;transform:translateX(-50%) translateY(8px)}
+[data-theme="light"] .globe-hint,.light .globe-hint{color:#431291;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(67,18,145,.2),0 12px 30px -14px rgba(67,18,145,.4)}
+@media (prefers-reduced-motion:reduce){ .globe-hint{animation:none} }
+.globe-hint{bottom:auto;top:min(68%,calc(50% + 34vh))}
+/* ---------- inner pages with the current site's content (Pharma, Partner pharmacies, Companies) ---------- */
+.lp-k{grid-column:1/13;font:600 13px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:#7E52CC}
+.lp-hero{position:relative;isolation:isolate;margin-top:calc(76px + clamp(16px,2vw,32px));padding:clamp(48px,6vw,104px) clamp(24px,4vw,72px);border-radius:28px;color:#fff;
+  background:var(--grain-k) 0 0/180px,radial-gradient(120% 120% at 85% 0%,#7E52CC 0%,#431291 40%,#1A063A 100%);width:calc(100% - 2 * var(--pad));margin-left:auto;margin-right:auto}
+.lp-hero .lp-k{color:#CBB9EE}
+.lp-hero h1{grid-column:1/11;margin-top:18px;font:500 clamp(36px,4.6vw,76px)/1.02 var(--display);letter-spacing:-.04em;color:#fff;text-wrap:balance}
+.lp-hero .lede{grid-column:1/9;margin-top:22px;color:rgba(255,255,255,.82)}
+.lp-hero-img{align-items:center}
+.lp-hero-img .lp-ht{grid-column:1/7}
+.lp-hero-img .lp-ht h1{margin-top:18px} .lp-hero-img .lp-ht p+p{margin-top:16px}
+.lp-hero-img .lp-ht p:not(.lede):not(.lp-k){color:rgba(255,255,255,.74);font-size:var(--t-s)}
+.lp-himg{grid-column:8/13;margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.lp-himg img{width:100%;height:100%;object-fit:cover;display:block}
+.lp-split{align-items:start}
+.lp-split h2{grid-column:1/6;font:500 clamp(28px,2.8vw,46px)/1.08 var(--display);letter-spacing:-.03em;color:#1A063A}
+.lp-split p{grid-column:7/13;font:400 clamp(17px,1.2vw,19px)/1.7 var(--text);color:#2E2540}
+.lp-quote{align-items:center}
+.lp-qimg{grid-column:1/5;margin:0;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:#EFE9F8}
+.lp-qimg img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.lp-qbody{grid-column:6/13}
+.lp-qbody blockquote{margin:0;font:500 clamp(22px,2.1vw,34px)/1.3 var(--display);letter-spacing:-.02em;color:#431291;text-wrap:pretty}
+.lp-qname{margin-top:28px;font:600 16px/1.3 var(--display);color:#1A063A}
+.lp-qrole{margin-top:4px;font-size:var(--t-s);color:#6B5F80}
+.lp-cards h2,.lp-dir>.lede{grid-column:1/13}
+.lp-cards .lp-k+h2{margin-top:14px}
+.lp-cards h2{font:500 clamp(28px,2.8vw,46px)/1.08 var(--display);letter-spacing:-.03em;color:#1A063A}
+.lp-grid{grid-column:1/13;list-style:none;margin:clamp(28px,3vw,48px) 0 0;padding:0;display:grid;gap:clamp(14px,1.4vw,22px)}
+.lp-3{grid-template-columns:repeat(3,minmax(0,1fr))} .lp-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lp-card{display:flex;flex-direction:column;gap:12px;padding:clamp(22px,2vw,30px);border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px rgba(67,18,145,.1);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease}
+.lp-card:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(67,18,145,.24),0 30px 60px -34px rgba(67,18,145,.45)}
+.lp-card h3,.lp-card h4{font:500 clamp(19px,1.4vw,22px)/1.2 var(--display);letter-spacing:-.015em;color:#1A063A}
+.lp-card p{font-size:var(--t-s);line-height:1.6;color:#4A3F5C}
+.lp-logo{display:grid;place-items:center;height:96px;margin-bottom:6px;padding:16px;border-radius:14px;background:#F7F3FD}
+.lp-logo img{max-width:80%;max-height:64px;width:auto;height:auto;object-fit:contain}
+.lp-mono{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#431291;color:#fff;font:600 24px/1 var(--display)}
+.lp-link{margin-top:auto;padding-top:8px;display:inline-flex;align-items:center;gap:8px;font:600 14px/1.3 var(--display);color:#431291;text-decoration:none}
+.lp-link svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.lp-link:hover svg{transform:translateX(4px)}
+.lp-num{background:var(--grain-k) 0 0/180px,linear-gradient(180deg,#1A063A 0%,#431291 60%,#7E52CC 100%);box-shadow:none}
+.lp-num h3{color:#fff} .lp-num p{color:rgba(255,255,255,.8)}
+.lp-n{font:500 13px/1 var(--text);letter-spacing:.06em;color:#CBB9EE;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.1);width:max-content}
+.lp-ph h3{font-size:18px}
+.lp-dir .lp-sub{grid-column:1/9;margin-top:14px;color:#4A3F5C}
+.lp-country{grid-column:1/13;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);margin-top:clamp(40px,4vw,64px);padding-top:22px;border-top:1px solid rgba(67,18,145,.14)}
+.lp-country h3{grid-column:1/4;font:500 clamp(22px,1.8vw,28px)/1.2 var(--display);letter-spacing:-.02em;color:#431291}
+.lp-country .lp-grid{grid-column:4/13;margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.lp-cta{text-align:left}
+.lp-cta h2{grid-column:1/9;font:500 clamp(30px,3.2vw,52px)/1.05 var(--display);letter-spacing:-.03em;color:#1A063A}
+.lp-cta .lede{grid-column:1/8;margin-top:16px}
+.lp-cta .pill{grid-column:1/4;justify-self:start;margin-top:28px}
+.lp-reg form{grid-row:1/4}
+@media (max-width:980px){
+  .lp-hero h1,.lp-hero .lede,.lp-hero-img .lp-ht,.lp-himg,.lp-split h2,.lp-split p,.lp-qimg,.lp-qbody,.lp-country h3,.lp-country .lp-grid,.lp-dir .lp-sub,.lp-cta h2,.lp-cta .lede,.lp-cta .pill{grid-column:1/13}
+  .lp-himg,.lp-split p,.lp-qbody,.lp-country .lp-grid{margin-top:28px} .lp-qimg{max-width:420px}
+  .lp-3,.lp-4{grid-template-columns:repeat(2,minmax(0,1fr))} .lp-reg form{grid-row:auto} }
+@media (max-width:640px){ .lp-3,.lp-4,.lp-country .lp-grid{grid-template-columns:1fr} .lp-hero{border-radius:22px} }
+.lp-hero{margin-top:calc(96px + clamp(12px,2vw,32px))}
+/* Team & Career: the groups of the team, portraits in rounded frames */
+.tm-g h2{grid-column:1/13;font:500 clamp(26px,2.4vw,40px)/1.1 var(--display);letter-spacing:-.03em;color:#1A063A;padding-top:22px;border-top:1px solid rgba(67,18,145,.14)}
+.tm-ps{grid-column:1/13;list-style:none;margin:clamp(24px,2.6vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,1.6vw,26px)}
+.tm-p .tm-ph{display:block;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#EFE9F8,#CBB9EE)}
+.tm-p img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;filter:saturate(.95);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.tm-p:hover img{transform:scale(1.04)}
+.tm-ini{display:grid;place-items:center;width:100%;height:100%;font:500 clamp(28px,2.4vw,40px)/1 var(--display);color:#431291}
+.tm-p h4{margin-top:14px;font:500 17px/1.25 var(--display);color:#1A063A}
+.tm-p p{margin-top:4px;font-size:14px;line-height:1.45;color:#6B5F80}
+.tm-g+.tm-g{padding-top:0}
+@media (max-width:1100px){ .tm-ps{grid-template-columns:repeat(4,minmax(0,1fr))} }
+@media (max-width:760px){ .tm-ps{grid-template-columns:repeat(2,minmax(0,1fr))} }
+main>.lp-hero{margin-top:calc(96px + clamp(12px,2vw,32px))!important}
+.lp-link{align-self:flex-start}
+/* without the WebGL glass (narrow screens) the giant line is plain lilac: the SVG liquid filter drew outlines and streaks */
+.bl > .bl-stage:not(.bl-gl) > .bl-line{filter:none!important;-webkit-text-fill-color:#9A74E0!important;color:#9A74E0!important}
+/* first screen with the drop falling into the vial (white): the pharmacy opens through the mark on the same white */
+body:has(.hero-drop) .phx.phx-rev{background:#fff!important}
+.hero-drop .stage::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;top:auto;height:22%;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,#fff 100%)!important}

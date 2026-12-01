@@ -55,7 +55,7 @@
       svg.style.opacity=(Math.min(1,k/.04)*(1-Math.max(0,(k-.9)/.1))).toFixed(3); };
     markAt(0);
     /* drawn from nothing while the block is pinned: the stroke starts as the line comes in and closes about halfway */
-    ST.create({trigger:bl,start:'top top',end:function(){ return '+='+Math.round(innerHeight*2.6); },scrub:.4,invalidateOnRefresh:true,onUpdate:function(s){ markAt(s.progress); }}); }
+    ST.create({trigger:bl,start:'top top',end:function(){ return '+='+Math.round(innerHeight*1.2); },scrub:.4,invalidateOnRefresh:true,onUpdate:function(s){ markAt(s.progress); }}); }
 
   /* ---- 5. ScrollExpand (React Bits), for some blocks: the block comes in as a small round-cornered card in the middle and
      opens to the full screen as it scrolls up, its content easing back from a zoom; the same formulas as the component
