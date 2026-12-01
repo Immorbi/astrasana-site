@@ -2549,3 +2549,5 @@ body:has(main > .lp-hero-img) .nr-all{padding-top:clamp(24px,3vw,48px)!important
 /* homepage: no fade under the film; the white pharmacy block rises over the held last frame, rounded on top */
 .hero-drop .stage::after{display:none!important}
 body:has(.hero-drop) .hero-drop + .phx,body:has(.hero-drop) .phx{position:relative;z-index:3;margin-top:-100vh;border-radius:32px 32px 0 0;box-shadow:0 -40px 80px -40px rgba(26,6,58,.45)}
+/* GSAP wraps the pinned pharmacy block in a pin-spacer with its own white ground: round and clip that too, so the corners show the film */
+body:has(.hero-drop) .pin-spacer:has(> .phx){border-radius:32px 32px 0 0;overflow:hidden;background:transparent!important}
