@@ -2543,3 +2543,6 @@ body:has(main > .lp-hero-img) .nr-all{padding-top:clamp(24px,3vw,48px)!important
 body:has(.hero-drop) .hero-drop + .phx,body:has(.hero-drop) .phx{position:relative;z-index:3;margin-top:-100vh;border-radius:32px 32px 0 0;box-shadow:0 -40px 80px -40px rgba(26,6,58,.45)}
 /* GSAP wraps the pinned pharmacy block in a pin-spacer with its own white ground: round and clip that too, so the corners show the film */
 body:has(.hero-drop) .pin-spacer:has(> .phx){border-radius:32px 32px 0 0;overflow:hidden;background:transparent!important}
+/* the rounded top only while the pharmacy block slides up; once it reaches the top it is square again (Chrome drops the mask of the
+   edge blur inside a rounded, clipped box, which blurred the whole film) */
+body:has(.hero-drop) .phx.phx-flat,body:has(.hero-drop) .pin-spacer:has(> .phx.phx-flat){border-radius:0!important;box-shadow:none!important}

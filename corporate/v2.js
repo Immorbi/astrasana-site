@@ -147,6 +147,9 @@
   if(innerWidth<=980) $('.ph-sec .lede').forEach(function(el){ highlight(el,'rgba(35,31,32,.18)','#231f20'); });
   $('.co .ttl .lede').forEach(function(el){ highlight(el,'rgba(26,6,58,.2)','#1A063A'); });
   $('.x3d-sec .txt').forEach(function(el){ highlight(el,'rgba(243,238,235,.18)','rgba(243,238,235,.86)'); });
+  /* homepage: the pharmacy block is rounded only while it slides over the film; square once it reaches the top */
+  var phxR=document.querySelector('.hero-drop ~ .phx, .hero-drop + .phx')||(document.querySelector('.hero-drop')&&document.querySelector('.phx'));
+  if(phxR) ST.create({trigger:phxR,start:'top 1px',end:'max',onToggle:function(self){ phxR.classList.toggle('phx-flat',self.isActive); }});
   /* inner pages: head and section photographs open from below and settle from a slight zoom */
   $('.lp-himg,.lp-simg').forEach(function(f){ var im=f.querySelector('img'); own(f);
     var tl=g.timeline({scrollTrigger:{trigger:f,start:'top 88%',once:true}});
