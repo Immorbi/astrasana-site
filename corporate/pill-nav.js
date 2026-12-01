@@ -34,14 +34,44 @@
   var g=window.gsap||(window.Motion&&Motion.gsap);
   links.forEach(function(a){ if(a.classList.contains('contact')) return;
     a.addEventListener('pointerenter',function(){ if(!wide.matches||reduce) return;
-      if(g){ g.killTweensOf(a); g.fromTo(a,{scaleX:1.12,scaleY:.92},{scaleX:1,scaleY:1,duration:.9,ease:'elastic.out(1.3,0.32)'}); } });
+      if(g){ /* the spring runs on CSS variables read by the separate 'scale' property, so it never fights the intro's slide (which uses transform) and no item is left faded or shifted */ var sp=a.__sp||(a.__sp={x:1,y:1}); g.killTweensOf(sp); g.fromTo(sp,{x:1.12,y:.92},{x:1,y:1,duration:.9,ease:'elastic.out(1.3,0.32)',onUpdate:function(){ a.style.setProperty('--pnx',sp.x.toFixed(4)); a.style.setProperty('--pny',sp.y.toFixed(4)); }}); } });
   });
   /* intro: the logo, then the items from left to right */
   function intro(){ if(reduce||!wide.matches||!g) return; var logo=document.querySelector('.hd .logo');
     var tl=g.timeline({defaults:{ease:'power3.out'}});
     if(logo) tl.from(logo,{scale:.6,autoAlpha:0,duration:.6},0);
     tl.from(links,{x:-18,autoAlpha:0,duration:.55,stagger:.05,clearProps:'transform,opacity,visibility'},.15)
-      .add(function(){ place(cur); spyUpdate(); }); }
+      .add(function(){ g.set(links,{clearProps:'opacity,visibility,x'}); place(cur); spyUpdate(); }); }
+  /* dropdowns as on the current site: About Us (the group's pages) and Medical Cannabis (patients, pharmacies, doctors,
+     cultivation, research, newsroom), each in a glass panel opened on hover or focus; every item carries an arrow in a
+     small glass circle (a slanted one for the pages that are still on astrasana.ch). On phones the items are listed in
+     the open menu under their heading. */
+  var LIVE='https://www.astrasana.ch/en/';
+  var DD={about:[['Companies','companies.html'],['Pharma','pharma.html'],['Partners','partners.html'],['Team & Career','team.html']],
+          med:[['Patients',LIVE+'medical-cannabis'],['Pharmacies','pharmacies.html'],['Doctors',LIVE+'doctors'],['Cultivation','cultivation.html'],['Research',LIVE+'research'],['Newsroom','news.html']]};
+  var file=location.pathname.split('/').pop()||'index.html', isNews=/^news(-.*)?\.html$/.test(file);
+  var ARR='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>', EXT='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg>';
+  function item(it,cls){ var ext=/^https?:/.test(it[1]), here=!ext&&(it[1]===file||(it[1]==='news.html'&&isNews));
+    return '<a class="'+cls+'" href="'+it[1]+'"'+(ext?' target="_blank" rel="noopener"':'')+(here?' aria-current="page"':'')+'><span>'+it[0].replace('&','&amp;')+(ext?'<span class="vh"> (astrasana.ch, opens in a new tab)</span>':'')+'</span><i class="pn-ar">'+(ext?EXT:ARR)+'</i></a>'; }
+  var panels=[];
+  [].slice.call(nav.querySelectorAll('a.dd-t')).forEach(function(t){ var key=t.getAttribute('data-dd'), list=DD[key]; if(!list) return;
+    var dd=document.createElement('div'); dd.className='pn-dd'; dd.id='pn-dd-'+key; dd.setAttribute('role','menu');
+    dd.innerHTML=list.map(function(it){ return item(it,''); }).join(''); document.body.appendChild(dd);
+    /* phones: the same items under the heading in the open menu */
+    var sub=document.createElement('div'); sub.className='pn-sub'; sub.innerHTML=list.map(function(it){ return item(it,'pn-s'); }).join(''); t.insertAdjacentElement('afterend',sub);
+    var chev=document.createElement('i'); chev.className='pn-chev'; chev.setAttribute('aria-hidden','true'); t.appendChild(chev);
+    t.setAttribute('aria-haspopup','true'); t.setAttribute('aria-expanded','false'); t.setAttribute('aria-controls',dd.id);
+    if(!page&&list.some(function(it){ return it[1]===file||(it[1]==='news.html'&&isNews); })) page=t;
+    var shut=0;
+    function pos(){ var r=t.getBoundingClientRect(), hb=nav.getBoundingClientRect(); dd.style.left=Math.round(r.left+r.width/2)+'px'; dd.style.top=Math.round(Math.max(r.bottom,hb.bottom)+10)+'px'; }
+    function hide(){ dd.classList.remove('on'); t.classList.remove('dd-on'); t.setAttribute('aria-expanded','false'); }
+    function open(){ if(!wide.matches) return; clearTimeout(shut); panels.forEach(function(o){ if(o.dd!==dd) o.hide(); }); pos(); dd.classList.add('on'); t.classList.add('dd-on'); t.setAttribute('aria-expanded','true'); }
+    function close(){ shut=setTimeout(hide,170); }
+    [t,dd].forEach(function(el){ el.addEventListener('pointerenter',open); el.addEventListener('pointerleave',close); el.addEventListener('focusin',open); el.addEventListener('focusout',close); });
+    panels.push({dd:dd,t:t,pos:pos,hide:hide}); });
+  addEventListener('keydown',function(e){ if(e.key!=='Escape') return; panels.forEach(function(o){ if(o.dd.classList.contains('on')){ o.hide(); o.t.focus(); } }); });
+  addEventListener('scroll',function(){ panels.forEach(function(o){ if(o.dd.classList.contains('on')) o.pos(); }); },{passive:true});
+  addEventListener('resize',function(){ panels.forEach(function(o){ if(o.dd.classList.contains('on')) o.pos(); }); });
   function start(){ spyUpdate(); intro(); setTimeout(spyUpdate,900); }
   if(document.readyState==='complete') start(); else addEventListener('load',start);
 })();

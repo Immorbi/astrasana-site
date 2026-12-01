@@ -2211,3 +2211,47 @@ main>.lp-hero{margin-top:calc(96px + clamp(12px,2vw,32px))!important}
 /* first screen with the drop falling into the vial (white): the pharmacy opens through the mark on the same white */
 body:has(.hero-drop) .phx.phx-rev{background:#fff!important}
 .hero-drop .stage::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;top:auto;height:22%;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,#fff 100%)!important}
+/* About Us dropdown under the glass header: the same milky liquid glass, items fill with violet on hover */
+.pn-dd{position:fixed;z-index:60;top:0;left:0;min-width:240px;padding:8px;border-radius:22px;display:grid;gap:2px;
+  background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),inset 0 1px 0 rgba(255,255,255,.95),0 24px 60px -24px rgba(26,6,58,.45),0 0 0 1px rgba(67,18,145,.08);
+  opacity:0;visibility:hidden;transform:translate(-50%,-8px) scale(.97);transform-origin:50% 0;
+  transition:opacity .28s ease,transform .45s cubic-bezier(.2,.9,.25,1.2),visibility 0s linear .28s}
+.pn-dd.on{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1);transition:opacity .25s ease,transform .5s cubic-bezier(.2,.9,.25,1.2),visibility 0s}
+.pn-dd a{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;border-radius:14px;
+  font:500 15px/1.2 var(--display);color:#1A063A;text-decoration:none;transition:background .25s ease,color .25s ease,transform .35s cubic-bezier(.2,.9,.25,1.2)}
+.pn-dd a em{font:600 11px/1 var(--text);font-style:normal;letter-spacing:.04em;color:#5A22B3;padding:5px 8px;border-radius:999px;background:#EFE8FA}
+.pn-dd a:hover,.pn-dd a:focus-visible{background:#431291;color:#fff;transform:translateX(3px);outline:none}
+.pn-dd a:hover em,.pn-dd a:focus-visible em{background:rgba(255,255,255,.18);color:#fff}
+.pn-dd a[aria-current="page"]{color:#431291}
+.pn-dd a[aria-current="page"]::after{content:"";width:6px;height:6px;border-radius:50%;background:#7E52CC}
+.pn-chev{display:inline-block;width:7px;height:7px;margin-left:8px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .35s ease;opacity:.7}
+.dd-on .pn-chev{transform:translateY(1px) rotate(225deg)}
+@media (max-width:980px){ .pn-dd,.pn-chev{display:none!important} }
+@media (prefers-reduced-motion:reduce){ .pn-dd,.pn-dd a{transition:opacity .2s ease!important;transform:translate(-50%,0)!important} .pn-dd a:hover{transform:none!important} }
+.hd nav#menu a.pn{scale:var(--pnx,1) var(--pny,1)}
+/* no letter-spaced capital labels on the site: the article date is set in normal case */
+.ar-date{text-transform:none!important;letter-spacing:0!important;font-size:14px!important}
+.lp-k{display:none!important}
+.lp-cards h2{margin-top:0}
+/* dropdown items: the label and an arrow in a small liquid-glass circle that slides and fills on hover */
+.pn-dd{min-width:260px}
+.pn-dd a{padding:10px 10px 10px 16px}
+.pn-ar{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.95) 0%,rgba(255,255,255,.55) 45%,rgba(203,185,238,.35) 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),inset 0 -6px 10px -6px rgba(126,82,204,.45),0 6px 14px -8px rgba(67,18,145,.45);
+  color:#431291;transition:transform .45s cubic-bezier(.2,.9,.25,1.2),background .3s ease,color .3s ease}
+.pn-ar svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pn-dd a:hover .pn-ar,.pn-dd a:focus-visible .pn-ar{transform:translateX(3px) scale(1.06);color:#fff;
+  background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.55) 0%,rgba(203,185,238,.35) 40%,rgba(126,82,204,.6) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 6px 16px -8px rgba(0,0,0,.4)}
+.pn-dd a[aria-current="page"]::after{display:none}
+.pn-dd a[aria-current="page"] .pn-ar{background:#431291;color:#fff}
+/* phones: the items listed under their heading in the open menu */
+.pn-sub{display:none}
+@media (max-width:980px){
+  .hd nav#menu .pn-sub{display:grid;gap:2px;margin:2px 0 12px 14px;padding-left:12px;border-left:1px solid rgba(67,18,145,.16)}
+  .hd nav#menu .pn-sub a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 6px;font:500 17px/1.25 var(--display);color:#1A063A;text-decoration:none}
+  .hd nav#menu .pn-sub a[aria-current="page"]{color:#5A22B3}
+  .hd nav#menu .pn-sub .pn-ar{width:28px;height:28px}
+}
+@media (max-width:980px){ .hd nav#menu .pn-sub{align-self:stretch;width:auto;margin-right:8px} .hd nav#menu .pn-sub a{width:100%} }
