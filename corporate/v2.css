@@ -2455,3 +2455,7 @@ html.stk .hx .lp-card{flex:none;width:clamp(300px,27vw,400px)}
   .lp-country .lp-grid{grid-column:7/13;grid-template-columns:1fr;gap:16px}
   .lp-country .lp-card{min-height:0}
 }
+/* inner page heads (Pharma, Partners, Team): just the headline on the page, no violet card */
+.lp-hero:not(.lp-hero-img){background:none!important;border-radius:0!important;color:#0B0218;width:auto;max-width:var(--max);padding-left:var(--pad);padding-right:var(--pad);padding-bottom:clamp(24px,3vw,48px)}
+.lp-hero:not(.lp-hero-img) h1{color:#0B0218}
+.lp-hero:not(.lp-hero-img) .lede{color:#4A3F5C}
