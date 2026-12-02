@@ -2612,3 +2612,11 @@ body.sub .ar-body h2{font-size:clamp(22px,1.9vw,30px)!important;line-height:1.2!
 body.sub main > .lp-hero + section,body.sub main > .lp-hero + .pin-spacer > section{padding-top:var(--ty-gap-first)!important;margin-top:0!important}
 /* Pharmacies on phones: the intro used the full width (a wide-screen column rule leaked) */
 @media (max-width:980px){ body.sub .ph-sec:not(.ph-zoom) h2,body.sub .ph-sec:not(.ph-zoom) .lede{grid-column:1/13!important} }
+/* Contact and register sections: heading and lede pinned to rows 1–2 beside the form (a wide heading was auto-placed under the form);
+   the address follows the lede instead of sinking to the form's foot */
+@media (min-width:981px){
+  .ct{grid-template-rows:auto auto auto 1fr} .ct form{grid-row:2/5} .lp-reg form{grid-row:1/5}
+  .ct h2{grid-row:1} .ct .lede{grid-row:2;align-self:start} .ct .addr{grid-row:3}
+  .lp-reg h2,.lp-reg .lede{grid-column:1/6} .lp-reg form{margin-top:0}
+  .ct .addr{align-self:start;margin-top:clamp(40px,4vw,64px)}
+}
