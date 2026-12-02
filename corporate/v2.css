@@ -2676,3 +2676,5 @@ body.sub .lp-hero-solo .lp-ht h1{max-width:none!important;text-wrap:wrap}
 .ct input:-webkit-autofill{-webkit-text-fill-color:#fff;-webkit-box-shadow:0 0 0 100px #2B1260 inset!important}
 .ct .send{--bb:#fff!important;color:#431291!important}
 .ct .send:hover{--bb:#EDE6FA!important}
+/* the white logo sits exactly over the coloured one: centred in the link the same way (it sat 8px higher on phones) */
+.logo .l-white{inset:0 auto 0 0!important;margin:auto 0!important}
