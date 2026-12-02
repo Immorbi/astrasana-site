@@ -66,7 +66,9 @@ function initGlobe(box){
       globe.add(air);
       var big=Math.min(screen.width,screen.height)*(devicePixelRatio||1)>900;
       new T.TextureLoader().load(BASE+'../story/'+(big?'earth-bluemarble.webp':'earth-bluemarble-2048.webp'),function(t){ t.anisotropy=ren.capabilities.getMaxAnisotropy(); em.uniforms.map.value=t; earth.visible=true; }); })();
-    if(!LIGHT){ gSpin.add(pts(lp,PAL.land,1.25,PAL.landO)); gSpin.add(pts(fp.filter(function(_,i){ return (Math.floor(i/3)%4)===0; }),PAL.ocean,.9,PAL.oceanO)); }
+    /* on a phone the globe is about half as wide, so the dots are drawn larger and brighter, or the continents fade to nothing */
+    var SM=box.clientWidth<620;
+    if(!LIGHT){ gSpin.add(pts(lp,PAL.land,SM?2.1:1.25,SM?Math.min(1,PAL.landO*1.45):PAL.landO)); gSpin.add(pts(fp.filter(function(_,i){ return (Math.floor(i/3)%4)===0; }),PAL.ocean,SM?1.3:.9,PAL.oceanO)); }
     var seed=7; function rnd(){ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; }
     var shell=[], SR=GR*1.18; for(var j=0;j<64;j++){ var uu=rnd()*2-1, tt=rnd()*Math.PI*2, qq=Math.sqrt(1-uu*uu); shell.push(new T.Vector3(qq*Math.cos(tt)*SR,uu*SR,qq*Math.sin(tt)*SR)); }
     var ls=[]; shell.forEach(function(a,ai){ shell.map(function(b,bi){ return [a.distanceTo(b),bi]; }).filter(function(d){ return d[1]!==ai; }).sort(function(p,q){ return p[0]-q[0]; }).slice(0,3)

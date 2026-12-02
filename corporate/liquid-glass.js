@@ -61,9 +61,13 @@
       L.style.setProperty('--lgx-mx',(mx*100).toFixed(1)+'%'); L.style.setProperty('--lgx-my',(my*100).toFixed(1)+'%'); },{passive:true});
     el.__lg=L; el.classList.add('lgx-on'); return L; }
   window.LiquidGlass={attach:attach,refracts:REFRACT};
-  /* on this site: the header capsule on wide screens, the menu button on narrow ones */
+  /* on this site: the header capsule, which holds the logo and the menu (button) on every screen width */
   function site(){ var g=document.querySelector('.hd > .grid'), mb=document.querySelector('.hd .menu-btn');
-    if(matchMedia('(min-width:981px)').matches){ if(g) attach(g,{bezel:22,depth:56,split:.75,blur:2.5}); }
-    else if(mb) attach(mb,{bezel:14,depth:20,split:.6,blur:1.5}); }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',site); else site();
+    if(!g) return;
+    /* wide screens a deep rim; phones a shallower one, since the capsule there is only about 52px tall */
+    if(matchMedia('(min-width:981px)').matches) attach(g,{bezel:22,depth:56,split:.75,blur:2.5});
+    else attach(g,{bezel:16,depth:26,split:.6,blur:2}); }
+  /* the Contact and Register forms: a large, gentle slab of glass over the violet ground */
+  function forms(){ [].forEach.call(document.querySelectorAll('.ct form'),function(f){ attach(f,{radius:28,bezel:28,depth:30,split:.5,blur:6,tint:'rgba(255,255,255,.07)'}); }); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ site(); forms(); }); else { site(); forms(); }
 })();

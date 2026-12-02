@@ -237,7 +237,12 @@
     if(!on){ var hds=document.querySelector('.hero-drop .stage'), hpx=document.querySelector('.hero-drop ~ .phx, .phx'); if(hds){ var hq=hds.getBoundingClientRect(); on=hq.top<=64&&hq.bottom>64&&!(hpx&&hpx.getBoundingClientRect().top<=64); } }
     /* the white-to-violet run after the giant line: dark once the header is over its deeper part */
     if(!on){ var bg=document.querySelector('.bl-gr'); if(bg){ var br=bg.getBoundingClientRect(); on=br.top+br.height*.55<=64&&br.bottom>64; } }
-    hd.classList.toggle('dark',on); }
+    /* the colour changes only once the new state has held for a moment, so the logo does not flick between dark and white
+       when a phone's toolbar or momentum scroll moves the page a few pixels back and forth over a boundary */
+    if(on===hd.classList.contains('dark')){ clearTimeout(hdT); hdT=0; return; }
+    if(!hdT) hdT=setTimeout(function(){ hdT=0; hdTone.now=true; hdTone(); hdTone.now=false; },120);
+    if(hdTone.now||!hd.classList.contains('ready')) hd.classList.toggle('dark',on); }
+  var hdT=0; setTimeout(function(){ hd.classList.add('ready'); },0);
   window.__hdTone=hdTone;   addEventListener('scroll',hdTone,{passive:true}); addEventListener('resize',hdTone); hdTone();
 
   /* 12. the bracket corners around the Companies statement open from the middle */

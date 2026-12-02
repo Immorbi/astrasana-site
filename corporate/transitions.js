@@ -49,13 +49,13 @@
   if(bst){ var NS='http://www.w3.org/2000/svg', svg=document.createElementNS(NS,'svg'); svg.setAttribute('class','bl-mark'); svg.setAttribute('viewBox','0 0.3 60.1 53.6'); svg.setAttribute('aria-hidden','true');
     ["M24.6246547049,2.1654466524v-.0102515271l16.3843455194,50.4340472776c.2497806841.7688711653.9662579015,1.2894485424,1.7746843107,1.2894485424h17.3125688052L43.1202615712,1.6452826763c-.2498490198-.7687601428-.9662715382-1.2892305486-1.7746134769-1.2892305486h-17.3040489905l-.0027007632.0026443825c-6.2525772078.0734692772-13.1423197992,3.2953572995-17.7525169439,8.2942581783C2.9375492265,12.2845581466-.8431285209,18.616584689.1662197467,28.153922023c1.7248194265,16.2948022491,14.9531765135,25.7247689223,36.4587445338,25.7247689223l-4.698554306-14.6432103724c-.2223658052-.6930108824-1.0902448008-.9207560476-1.6142431129-.4156457594-4.6424278077,4.4750870252-15.5774840556,9.5284805268-21.8686933143,3.7097181651-3.6747453012-3.8165580921-5.9181211377-8.7095265246-6.5370570835-14.5601584425-.941004754-8.8863653662,2.5620274691-14.7639075427,5.666531578-18.1306798853,4.4320768621-4.8071118935,11.1297412028-7.7979949109,17.0517066631-7.6732679984Z"].forEach(function(d){ var p=document.createElementNS(NS,'path'); p.setAttribute('d',d); p.setAttribute('pathLength','1'); svg.appendChild(p); });
     bst.insertBefore(svg,bst.firstChild); var paths=[].slice.call(svg.querySelectorAll('path'));
-    var markAt=function(k){ var draw=Math.max(0,Math.min(1,(k-.04)/.56)), e=draw*draw*(3-2*draw);
+    var markAt=function(k){ var draw=Math.max(0,Math.min(1,(k-.02)/.4)), e=draw*draw*(3-2*draw);
       paths.forEach(function(p){ p.style.strokeDashoffset=(1-e).toFixed(4); });
       svg.style.transform='translate(-50%,-50%) scale('+(.82+.38*k).toFixed(4)+') rotate('+(-6+12*k).toFixed(2)+'deg)';
       svg.style.opacity=(Math.min(1,k/.04)*(1-Math.max(0,(k-.9)/.1))).toFixed(3); };
     markAt(0);
-    /* drawn from nothing while the block is pinned: the stroke starts as the line comes in and closes about halfway */
-    ST.create({trigger:bl,start:'top top',end:function(){ return '+='+Math.round(innerHeight*1.2); },scrub:.4,invalidateOnRefresh:true,onUpdate:function(s){ markAt(s.progress); }}); }
+    /* drawn from nothing over the same 60% the block is pinned: the stroke starts as the line comes in and closes before the violet rises */
+    ST.create({trigger:bl,start:'top top',end:function(){ return '+='+Math.round(innerHeight*.6); },scrub:.4,invalidateOnRefresh:true,onUpdate:function(s){ markAt(s.progress); }}); }
 
   /* ---- 5. ScrollExpand (React Bits), for some blocks: the block comes in as a small round-cornered card in the middle and
      opens to the full screen as it scrolls up, its content easing back from a zoom; the same formulas as the component

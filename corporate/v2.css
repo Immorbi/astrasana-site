@@ -2629,3 +2629,50 @@ body.sub main > .lp-hero + section,body.sub main > .lp-hero + .pin-spacer > sect
 /* homepage film hero: headline about 15% larger */
 @media (min-width:981px){ .hero-drop .stage h1{font-size:clamp(55px,7.4vw,142px)!important} }
 @media (max-width:760px){ .hero-drop .stage h1{font-size:clamp(36px,11.7vw,55px)!important} }
+/* phones: the headline sits high, just under the menu button, instead of in the middle of the screen */
+@media (max-width:760px){ .hero-drop .stage{align-content:start!important;padding-top:calc(env(safe-area-inset-top,0px) + 104px)!important} .hero-drop .stage h1{margin-top:0!important} }
+/* inner pages (Pharmacies): the section has nothing to slide over, so no sheet corners or shadow */
+body.sub .ph-sec::before{box-shadow:none!important;border-radius:0!important}
+/* articles: no rule before the date, no numbers or top rule in the contents list */
+.ar-date::before{display:none!important}
+.ar-toc{border-top:0!important;padding-top:0!important}
+.ar-toc a{display:block!important}
+.ar-toc a::before{display:none!important}
+/* homepage: the Partners block overlaps the globe block by 2px, so no light hairline shows at the join on a fractional pixel */
+section.pa{margin-top:-2px!important;position:relative}
+/* the plant keeps its own proportions on phones: the global img max-width squeezed it to the screen width */
+.gr-strip img{max-width:none!important}
+/* News: the page title without a photo, across the page in two lines */
+body.sub .lp-hero-solo .lp-ht{grid-column:1/13!important}
+body.sub .lp-hero-solo .lp-ht h1{max-width:none!important;text-wrap:wrap}
+/* phones: the header is one liquid-glass capsule holding the logo and the menu button, as on wide screens */
+@media (max-width:980px){
+  .hd > .grid{display:flex!important;align-items:center;justify-content:space-between;grid-template-columns:none!important;
+    width:auto!important;max-width:none!important;box-sizing:border-box;margin:10px 12px 0!important;padding:4px 4px 4px 16px!important;height:auto!important;min-height:0!important;border-radius:999px;position:relative;isolation:isolate}
+  .hd > .grid .logo{margin:0!important}
+  .hd > .grid.lgx-on .menu-btn .lgx{display:none}
+  .hd > .grid.lgx-on .menu-btn{background:none!important;box-shadow:none!important}
+  .hd > .grid.lgx-on .menu-btn::before{display:none!important}
+}
+/* the Contact and Register forms as liquid glass over the violet ground: a clear body with a bright rim (the refracting
+   layer and the pointer highlight come from corporate/liquid-glass.js), glass fields, white labels, a white button */
+.ct form{background:rgba(255,255,255,.07)!important;border-radius:28px!important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.18),0 30px 70px -36px rgba(0,0,0,.6)!important}
+.ct form.lgx-on{background:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none!important}
+.ct form .lgx{--lgx-tint:rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.2),
+  inset 0 -14px 26px -18px rgba(255,255,255,.3),0 30px 70px -36px rgba(0,0,0,.6)}
+.ct form .lgx-r{opacity:.5}
+.ct form h3,.ct label{color:#fff!important}
+.ct form .sub,.ct .fnote{color:rgba(255,255,255,.72)!important}
+.ct label i{color:#CBB9EE!important}
+.ct input,.ct select,.ct textarea{background:rgba(255,255,255,.09)!important;border:1px solid rgba(255,255,255,.24)!important;color:#fff!important;
+  border-radius:14px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.ct textarea{border-radius:18px!important}
+.ct input::placeholder,.ct textarea::placeholder{color:rgba(255,255,255,.6)}
+.ct select option{color:#1A063A}
+.ct input:hover,.ct select:hover,.ct textarea:hover{border-color:rgba(255,255,255,.45)!important}
+.ct input:focus,.ct select:focus,.ct textarea:focus{border-color:#fff!important;background:rgba(255,255,255,.14)!important;box-shadow:0 0 0 3px rgba(255,255,255,.22)!important}
+.ct input:-webkit-autofill{-webkit-text-fill-color:#fff;-webkit-box-shadow:0 0 0 100px #2B1260 inset!important}
+.ct .send{--bb:#fff!important;color:#431291!important}
+.ct .send:hover{--bb:#EDE6FA!important}
