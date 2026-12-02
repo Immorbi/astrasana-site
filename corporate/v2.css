@@ -2620,3 +2620,9 @@ body.sub main > .lp-hero + section,body.sub main > .lp-hero + .pin-spacer > sect
   .lp-reg h2,.lp-reg .lede{grid-column:1/6} .lp-reg form{margin-top:0}
   .ct .addr{align-self:start;margin-top:clamp(40px,4vw,64px)}
 }
+/* homepage first screen: a quiet "Scroll down" hint at the foot of the film; it fades as soon as the film starts */
+.hero .scroll-hint{position:absolute;left:var(--pad,clamp(20px,5.2vw,80px));bottom:clamp(24px,4vh,44px);z-index:3;margin:0;display:flex;align-items:center;gap:8px;
+  font:500 14px/1 var(--f-text,"DM Sans",ui-sans-serif,system-ui,sans-serif);color:#fff;letter-spacing:0;white-space:nowrap;pointer-events:none;padding:10px 16px;border-radius:999px;background:rgba(26,6,58,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero .scroll-hint span{display:inline-block;animation:sh-bob 2.2s cubic-bezier(.16,1,.3,1) infinite}
+@keyframes sh-bob{0%,100%{transform:translateY(-2px);opacity:.6}50%{transform:translateY(4px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.hero .scroll-hint span{animation:none}}

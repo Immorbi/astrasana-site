@@ -128,10 +128,11 @@
     if(hv.readyState>=1) prime1(); else hv.addEventListener('loadedmetadata',prime1,{once:true});
     hv.addEventListener('seeked',function(){ seek1=false; if(Math.abs(hv.currentTime-want1)>.02){ seek1=true; hv.currentTime=want1; } });
     var words1=$('.hero .stage h1');
-    g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:stage,start:'top top',end:'+=320%',pin:true,scrub:true,anticipatePin:0,invalidateOnRefresh:true}}) /* 10 s machine film over the first 220%; for the last 100% the film holds on the hand while the next block slides over it */
+    g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:stage,start:'top top',end:'+=220%',pin:true,scrub:true,anticipatePin:0,invalidateOnRefresh:true}}) /* 10 s machine film over the first 120%; for the last 100% the film holds on the hand while the next block slides over it */
       .to(vt1,{t:1,duration:.85,onUpdate:seekV},0)
+      .to('.hero .scroll-hint',{autoAlpha:0,duration:.06},0)
       .to(words1,{autoAlpha:0,yPercent:-8,duration:.15,ease:'power1.in'},.85)
-      .to({},{duration:.455},1); }
+      .to({},{duration:.833},1); }
 
   /* 2. section headlines: lines rise from a mask when the headline reaches 80% of the screen */
   $('main h2').forEach(function(h){ if(h.closest('.hero')||h.closest('.sg')||h.closest('.cu')||h.closest('.pa-stage')||h.closest('.bl')||h.closest('.drop')||h.closest('.phx')||(h.closest('.ph-sec')&&innerWidth>980)||(h.closest('.fig')&&innerWidth>980)) return; own(h);
