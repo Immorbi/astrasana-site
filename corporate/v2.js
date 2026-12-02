@@ -126,7 +126,28 @@
     hv.pause(); hv.muted=true;
     var prime1=function(){ var pr=hv.play(); if(pr&&pr.then) pr.then(function(){ hv.pause(); hv.currentTime=0; }).catch(function(){}); else hv.pause(); };
     if(hv.readyState>=1) prime1(); else hv.addEventListener('loadedmetadata',prime1,{once:true});
-    hv.addEventListener('seeked',function(){ seek1=false; if(Math.abs(hv.currentTime-want1)>.02){ seek1=true; hv.currentTime=want1; } });
+    /* the camera moves in on the dropper bottle once the machine has left (4.6–6.6 s) and follows it as it falls; the transform
+       is set from the frame actually shown, so zoom and picture stay in step, and is clamped so the film always covers the screen.
+       Bottle centre per second of the bottle film, as fractions of the frame (measured from the footage). */
+    var BZ=[[4.6,.795,.535],[5,.815,.525],[5.5,.84,.52],[6,.845,.505],[6.5,.865,.51],[7,.88,.55],[7.5,.885,.63],[8,.895,.745],[8.5,.905,.835],[9,.945,.9],[9.3,.945,.96]];
+    var zoomOn=/hero-bottle/.test(hv.currentSrc||(hv.querySelector('source')||{}).src||'');
+    var hvOP=null;
+    function zoomV(){ if(!zoomOn) return; var t=hv.currentTime||0, W=stage.clientWidth, H=stage.clientHeight, vw=hv.videoWidth||1920, vh=hv.videoHeight||1080;
+      { hvOP=getComputedStyle(hv).objectPosition.split(' ').map(function(v){ v=parseFloat(v)/100; return isNaN(v)?.5:v; }); }
+      /* the element is given the film's full covering size, so the parts cropped at the sides can be brought into view */
+      var sc=Math.max(W/vw,H/vh), Wr=vw*sc, Hr=vh*sc, ox=(W-Wr)*hvOP[0], oy=(H-Hr)*hvOP[1];
+      var set=function(p,v){ hv.style.setProperty(p,v,'important'); };
+      set('inset','auto'); set('left','0'); set('top','0'); set('width',Wr.toFixed(1)+'px'); set('height',Hr.toFixed(1)+'px'); set('object-fit','fill'); set('transform-origin','0 0');
+      var k=Math.max(0,Math.min(1,(t-4.6)/2)); k=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2; /* ease in-out */
+      var i=0; while(i<BZ.length-1&&BZ[i+1][0]<t) i++; var a=BZ[i], b=BZ[Math.min(i+1,BZ.length-1)], f=b[0]>a[0]?Math.max(0,Math.min(1,(t-a[0])/(b[0]-a[0]))):0;
+      var cx=a[1]+(b[1]-a[1])*f, cy=a[2]+(b[2]-a[2])*f, bx=ox+cx*Wr, by=oy+cy*Hr; /* bottle on screen before the move */
+      var wide=W>980, S=1+(wide?.6:.25)*k, gx=wide?Math.max(W*.66,Math.min(bx,W*.8)):W*.62, gy=H*(wide?.56:.32); /* where it should sit */
+      var px=bx+(gx-bx)*k, py=by+(gy-by)*k, x=px-S*cx*Wr, y=py-S*cy*Hr; /* element offset that puts the bottle there */
+      x=Math.min(0,Math.max(W-S*Wr,x)); y=Math.min(0,Math.max(H-S*Hr,y));
+      set('transform','translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) scale('+S.toFixed(4)+')'); }
+    if(zoomOn){ if(hv.readyState>=1) zoomV(); else hv.addEventListener('loadedmetadata',zoomV,{once:true}); }
+    hv.addEventListener('seeked',function(){ seek1=false; zoomV(); if(Math.abs(hv.currentTime-want1)>.02){ seek1=true; hv.currentTime=want1; } });
+    addEventListener('resize',zoomV);
     var words1=$('.hero .stage h1');
     g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:stage,start:'top top',end:'+=220%',pin:true,scrub:true,anticipatePin:0,invalidateOnRefresh:true}}) /* 10 s machine film over the first 120%; for the last 100% the film holds on the hand while the next block slides over it */
       .to(vt1,{t:1,duration:.85,onUpdate:seekV},0)
