@@ -2626,3 +2626,6 @@ body.sub main > .lp-hero + section,body.sub main > .lp-hero + .pin-spacer > sect
 .hero .scroll-hint span{display:inline-block;animation:sh-bob 2.2s cubic-bezier(.16,1,.3,1) infinite}
 @keyframes sh-bob{0%,100%{transform:translateY(-2px);opacity:.6}50%{transform:translateY(4px);opacity:1}}
 @media (prefers-reduced-motion:reduce){.hero .scroll-hint span{animation:none}}
+/* homepage film hero: headline about 15% larger */
+@media (min-width:981px){ .hero-drop .stage h1{font-size:clamp(55px,7.4vw,142px)!important} }
+@media (max-width:760px){ .hero-drop .stage h1{font-size:clamp(36px,11.7vw,55px)!important} }
