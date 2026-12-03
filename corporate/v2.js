@@ -238,7 +238,7 @@
       if(e.classList.contains('x3d-sec')){ var ps=document.querySelector('.ph-sec'); if(ps&&ps.getBoundingClientRect().top<=72) return false; } return true; });
     if(!on){ var bd=document.querySelector('.bl.hd-dark'); if(bd){ var bq=bd.getBoundingClientRect(); on=bq.top<=64&&bq.bottom>64; } }
     /* the plain colour transition: dark once the header is over its deeper half */
-    if(!on){ var bp=document.querySelector('.bl.bl-plain'); if(bp){ var bpq=bp.getBoundingClientRect(); on=bpq.top<=64&&bpq.bottom>64&&(64-bpq.top)/bpq.height>.48; } }
+    if(!on){ var bp=document.querySelector('.bl.bl-plain'); if(bp){ var bpq=bp.getBoundingClientRect(); on=bpq.top<=64&&bpq.bottom>64&&(64-bpq.top)/bpq.height>.3; } }
     /* the greenhouse: where its picture is what lies under the header, the header follows how light that picture
        actually is there (with a margin, so it does not switch back and forth on a mid-tone); elsewhere the scene's own flag */
     if(!on){ var grs=document.querySelector('section.gr'); if(grs){ var gq=grs.getBoundingClientRect(); if(gq.top<=64&&gq.bottom>64){

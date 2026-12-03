@@ -2703,3 +2703,24 @@ body.sub .lp-hero-solo .lp-ht h1{max-width:none!important;text-wrap:wrap}
     -webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 0%,#000 56%,rgba(0,0,0,.5) 78%,transparent 100%),linear-gradient(90deg,#000 0%,#000 62%,rgba(0,0,0,.5) 80%,transparent 100%);mask-composite:intersect}
   .hero-drop .stage h1{position:relative;z-index:2}
 }
+/* phones: the About us button across the full width, label centred */
+@media (max-width:760px){ .x3d-sec .go{display:block;width:100%} .x3d-sec .go .btn3d{display:flex!important;width:100%;justify-content:center} }
+
+/* the plain colour transition, softer: taller (one and a half screens on wide screens), an eased white-to-violet run, and
+   its lower part turns clear over the top of the greenhouse, so there is no edge where the two blocks meet */
+.bl.bl-plain{position:relative;z-index:3;background:linear-gradient(180deg,#FFFFFF 0.0%,#F5F0FB 4.7%,#E6DCF6 10.4%,#CDB9EE 16.5%,#AE91E2 23.0%,#8E69D4 29.7%,#7045C2 36.7%,#5428A4 43.8%,#3D1782 51.1%,#2A0D5E 58.5%,#1A063A 66.0%,#1A063A 76%,rgba(26,6,58,.6) 88%,rgba(26,6,58,0) 100%)!important}
+.bl.bl-plain .bl-stage{height:150svh!important}
+@media (max-width:760px){ .bl.bl-plain .bl-stage{height:120svh!important} }
+/* the greenhouse comes out from under the violet blurred and sharpens: a blur layer over the clear lower part of the
+   transition, strongest where the violet ends and gone at the block's foot */
+.bl.bl-plain::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;pointer-events:none;
+  -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 30%,rgba(0,0,0,.45) 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 30%,rgba(0,0,0,.45) 70%,transparent 100%)}
+/* one button on the whole site (DESIGN.md): a full pill, 52px tall, Montserrat 600 15px; violet on light ground, white
+   with a violet label on dark ground. About us and the form buttons had 8px corners, View all articles 500 16px,
+   All articles was 44px and lighter, the Contact pill 48px on Cultivation */
+.btn3d,.ct .send,.nr-load-b,.ar-back,.pill{border-radius:999px!important;min-height:52px!important;font-family:var(--display)!important;font-weight:600!important;font-size:15px!important;letter-spacing:0!important}
+.btn3d::before,.ct .send::before{border-radius:999px!important;transform:none!important}
+.pill{height:52px!important}
+.ar-back{padding:0 22px 0 18px!important;margin-left:0!important}
+.nr-load-b{height:52px!important}
