@@ -2472,7 +2472,7 @@ html.stk .hx .lp-card{flex:none;width:clamp(300px,27vw,400px)}
 .lp-qrole{padding-left:54px}
 .lp-qimg{box-shadow:0 40px 80px -50px rgba(67,18,145,.55)}
 /* Get in touch: a real violet button */
-.lp-cta .pill.solid{border-radius:999px!important;background:#431291;color:#fff;box-shadow:none;transition:background-color .3s ease,transform .4s var(--ease)}
+.lp-cta .pill.solid{border-radius:12px!important;background:#431291;color:#fff;box-shadow:none;transition:background-color .3s ease,transform .4s var(--ease)}
 .lp-cta .pill.solid::after{content:"\2192";font-size:17px;transition:transform .35s var(--ease)}
 .lp-cta .pill.solid:hover{background:#5A22B3;color:#fff}
 .lp-cta .pill.solid:hover::after{transform:translateX(4px)}
@@ -2716,13 +2716,16 @@ body.sub .lp-hero-solo .lp-ht h1{max-width:none!important;text-wrap:wrap}
 .bl.bl-plain::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;pointer-events:none;
   -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
   -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 30%,rgba(0,0,0,.45) 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 30%,rgba(0,0,0,.45) 70%,transparent 100%)}
-/* one button on the whole site (DESIGN.md): a full pill, 52px tall, Montserrat 600 15px; violet on light ground, white
+/* one button on the whole site (DESIGN.md): 12px corners (a pill looked like a different shape at every width), 52px tall, Montserrat 600 15px; violet on light ground, white
    with a violet label on dark ground. About us and the form buttons had 8px corners, View all articles 500 16px,
    All articles was 44px and lighter, the Contact pill 48px on Cultivation */
-.btn3d,.ct .send,.nr-load-b,.ar-back,.pill{border-radius:999px!important;min-height:52px!important;font-family:var(--display)!important;font-weight:600!important;font-size:15px!important;letter-spacing:0!important}
-.btn3d::before,.ct .send::before{border-radius:999px!important;transform:none!important}
+.btn3d,.ct .send,.nr-load-b,.ar-back,.pill{border-radius:12px!important;min-height:52px!important;font-family:var(--display)!important;font-weight:600!important;font-size:15px!important;letter-spacing:0!important}
+.btn3d::before,.ct .send::before{border-radius:12px!important;transform:none!important}
 .pill{height:52px!important}
 .ar-back{padding:0 22px 0 18px!important;margin-left:0!important}
 .nr-load-b{height:52px!important}
 /* phone menu: the white panel covers the whole screen from the top, with the logo and the close button above it, so the capsule is never cut and no page shows between them */
 @media (max-width:980px){ .hd nav{inset:0!important;padding-top:96px!important;z-index:1} .hd > .grid > .logo,.hd > .grid > .menu-btn{position:relative;z-index:2} }
+/* the Contact button in the phone menu: the same 12px corners as every other button (on wide screens it stays a pill,
+   as part of the pill-shaped header capsule) */
+@media (max-width:980px){ .hd nav .contact,.hd nav .contact::before{border-radius:12px!important} }

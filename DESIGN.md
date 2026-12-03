@@ -54,6 +54,7 @@ typography:
     fontWeight: 600
     lineHeight: 1.2
 rounded:
+  button: "12px"
   card: "20px"
   photo: "24px"
   panel: "28px"
@@ -68,7 +69,7 @@ components:
     backgroundColor: "{colors.holding-violet}"
     textColor: "{colors.paper}"
     typography: "{typography.label}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.button}"
     padding: "0 26px"
     height: "52px"
   button-primary-hover:
@@ -112,7 +113,7 @@ The system rejects what PRODUCT.md rules out: large saturated violet fields on t
 - Montserrat for display, DM Sans for text; no third family.
 - Real photography and real documents as the imagery.
 - Motion that is scrubbed by the scroll and always lands softly.
-- One clear action per section, pill-shaped.
+- One clear action per section, one button shape (12px corners).
 
 ## 2. Colors
 
@@ -172,10 +173,11 @@ The system is flat by default. Depth comes from tonal steps (white to lilac wash
 ## 5. Components
 
 ### Buttons
-- **Shape:** fully rounded pill (999px).
+- **Shape:** 12px corners on every button, whatever its width (a full pill read as a different shape on a short and on a full-width button). The pill stays only for the header capsule and its Contact, small tags (3D) and the "Scroll down" hint.
 - **Primary:** Holding Violet fill, white label, 52px high, 26px side padding, arrow after the label.
 - **Hover / Focus:** fill lightens to Mid Violet and the arrow moves 4px to the right; a 2px violet focus ring with 3px offset.
-- **On dark or imagery:** white fill with violet label (the header Contact on dark sections, hero pills).
+- **On dark or imagery:** white fill with violet label (About us on the globe block, the form buttons, the header Contact on dark sections).
+- **Secondary:** Lilac Wash fill with violet label, same size and corners (All articles).
 
 ### Arrow Links
 - Montserrat 600, Holding Violet, a 16px arrow that slides on hover; at least 44px tall so they work as touch targets.
