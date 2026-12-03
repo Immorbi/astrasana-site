@@ -410,7 +410,7 @@
        are on screen, then the scroll rises along it to the tip while the greenhouse video behind runs from the pots up to
        the tips; at the end the plant and the bushes give way to the video's opening picture of the greenhouse */
     var gsH=function(){ return gs.offsetHeight; };
-    gt.fromTo(gs,{y:function(){ return -gsH()+innerHeight*.18; },autoAlpha:1},{y:function(){ return -(gsH()-innerHeight); },autoAlpha:1,duration:.85,ease:'sine.in'},0) /* runs right up to the climb (.85), with no stop between: the plant had stood still for a third of a screen; read backwards it keeps its speed and lands softly at the roots */
+    gt.fromTo(gs,{y:function(){ return -gsH()+innerHeight*.18; },autoAlpha:1},{y:function(){ return -(gsH()-innerHeight); },autoAlpha:1,duration:.55,ease:'sine.out'},0)
       /* the video and the bushes come in behind as the climb begins; the dark ground lightens on the way up */
       .fromTo(gv2,{autoAlpha:0},{autoAlpha:1,duration:.4,ease:'sine.inOut'},.9)
       /* a blurred deep-violet shade on the left under the captions on the video, so they read over the bright greenhouse */
@@ -428,16 +428,16 @@
          so re-measuring the scene never freezes them */
       .fromTo(gb,{y:function(){ return innerHeight*.95-.6*(innerHeight*.1+gsH())*(1.6/2.1); }},{y:function(){ return innerHeight*.95; },duration:1.6,ease:'none',immediateRender:false},.85)
       .fromTo(gb,{autoAlpha:1},{autoAlpha:0,duration:.05,ease:'none',immediateRender:false},2.45)
-      .to({},{duration:.12}); /* a short beat on the opening greenhouse picture (it was .5: on the way down the scene stood still for most of a screen) */
-    /* top to bottom: the scroll plays the timeline from its end to its start, with a soft follow (0.8 s) */
+      .to({},{duration:.5});
+    /* top to bottom: the scroll plays the timeline from its end to its start, with the same soft follow as a 1.2 s scrub */
     gt.progress(1);
     /* coming in: the greenhouse overlaps the end of the giant line and opens out of the same deep violet, a tall gradient
        that thins away as the block reaches the top (no hard edge, no empty violet screen) */
     var grIn=document.createElement('div'); grIn.className='gr-in'; grIn.setAttribute('aria-hidden','true'); gr.appendChild(grIn);
     g.fromTo(grIn,{opacity:1},{opacity:0,ease:'none',scrollTrigger:{trigger:gr,start:'top 85%',end:'top top',scrub:true,invalidateOnRefresh:true}});
-    ST.create({trigger:gr,start:'top top',end:'+=375%',pin:true,anticipatePin:0,invalidateOnRefresh:true, /* 420% less the shortened opening beat, same pace for the rest */
+    ST.create({trigger:gr,start:'top top',end:'+=420%',pin:true,anticipatePin:0,invalidateOnRefresh:true,
       onToggle:function(self){ if(overBl) gr.classList.toggle('live',self.isActive||self.progress>=1); },
-      onUpdate:function(self){ g.to(gt,{progress:1-self.progress,duration:.8,ease:'power3.out',overwrite:true}); },
+      onUpdate:function(self){ g.to(gt,{progress:1-self.progress,duration:1.2,ease:'power3.out',overwrite:true}); },
       onRefresh:function(self){ gt.invalidate(); gt.progress(1-self.progress); }});
     /* the root glow follows the timeline's own clock (a tween at the very end was not rendered reliably while scrubbing) */
     gt.eventCallback('onUpdate',function(){ var t=gt.time(); /* the captions follow the scene's clock directly (so they read right in both directions): the labs line by the
