@@ -25,9 +25,9 @@
   var card=box.querySelector('.phx-card');
   function showCaps(t){
     if(card){ var c=Math.max(0,Math.min(1,t/.1)), ce=c*c*(3-2*c); card.style.opacity=ce.toFixed(3);
-      card.style.transform='translate3d(0,'+((1-ce)*24).toFixed(1)+'px,0) scale('+(.96+.04*ce).toFixed(4)+')'; card.style.filter=ce<1?'blur('+((1-ce)*10).toFixed(1)+'px)':''; }
+      card.style.transform='translate3d(0,'+((1-ce)*24).toFixed(1)+'px,0) scale('+(.96+.04*ce).toFixed(4)+')'; var cf=ce<1?'blur('+Math.round((1-ce)*10)+'px)':''; if(card.__f!==cf){ card.__f=cf; card.style.filter=cf; } }
     rv.forEach(function(el){ var a=Math.max(0,Math.min(1,(t-(+el.getAttribute('data-at')||0))/.07)), e=a*a*(3-2*a);
-      el.style.opacity=e.toFixed(3); el.style.transform='translate3d(0,'+((1-e)*10).toFixed(1)+'px,0)'; el.style.filter=e<1?'blur('+((1-e)*12).toFixed(1)+'px)':'';
+      var eo=e.toFixed(2); if(el.__o!==eo){ el.__o=eo; el.style.opacity=eo; el.style.transform='translate3d(0,'+((1-e)*10).toFixed(1)+'px,0)'; var ef=e<1?'blur('+Math.round((1-e)*12)+'px)':''; if(el.__f!==ef){ el.__f=ef; el.style.filter=ef; } } /* styles written only when they change, blur in whole pixels: rewriting them on every frame stuttered the scroll */
       /* a figure in the line counts up once the line has come out of the blur */
       if(e>.6&&window.CountUp){ var n=el.querySelector('[data-count]'); if(n&&!n.__cu){ n.__cu=1; CountUp.play(n); } } }); }
   if(ok){
