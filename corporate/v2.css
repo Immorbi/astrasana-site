@@ -2724,3 +2724,5 @@ body.sub .lp-hero-solo .lp-ht h1{max-width:none!important;text-wrap:wrap}
 .pill{height:52px!important}
 .ar-back{padding:0 22px 0 18px!important;margin-left:0!important}
 .nr-load-b{height:52px!important}
+/* phone menu: the white panel covers the whole screen from the top, with the logo and the close button above it, so the capsule is never cut and no page shows between them */
+@media (max-width:980px){ .hd nav{inset:0!important;padding-top:96px!important;z-index:1} .hd > .grid > .logo,.hd > .grid > .menu-btn{position:relative;z-index:2} }

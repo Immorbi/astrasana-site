@@ -233,7 +233,9 @@
     try{ var r=grCv.getBoundingClientRect(); if(!(r.top<=6&&r.bottom>=64)||getComputedStyle(grCv).visibility==='hidden'||+getComputedStyle(grCv).opacity<.5) return null; var sx=grCv.width/r.width, sy=grCv.height/r.height;
       grTx.drawImage(grCv,(0-r.left)*sx,(6-r.top)*sy,innerWidth*sx,58*sy,0,0,24,4); var d=grTx.getImageData(0,0,24,4).data, t=0;
       for(var i=0;i<d.length;i+=4) t+=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2]; return t/(d.length/4)/255; }catch(e){ return null; } }
-  function hdTone(){ var on=darkEls.some(function(e){ /* the pharmacies block is dark only once it became the full-screen map (made further down) */ if(e.classList.contains('ph-sec')&&(!e.classList.contains('ph-zoom')||(e.classList.contains('with-win')&&!e.classList.contains('win-open')))) return false; var r=e.getBoundingClientRect(); if(!(r.top<=64&&r.bottom>64)) return false; /* the glass ground lightens downwards: dark only over its upper part */ if(e.classList.contains('pa-stage')&&(64-r.top)/r.height>.55) return false;
+  function hdTone(){ /* the open phone menu is a white panel: the header stays light while it is open */
+    if(hd.classList.contains('open')){ clearTimeout(hdT); hdT=0; if(hd.classList.contains('dark')) hd.classList.remove('dark'); return; }
+ var on=darkEls.some(function(e){ /* the pharmacies block is dark only once it became the full-screen map (made further down) */ if(e.classList.contains('ph-sec')&&(!e.classList.contains('ph-zoom')||(e.classList.contains('with-win')&&!e.classList.contains('win-open')))) return false; var r=e.getBoundingClientRect(); if(!(r.top<=64&&r.bottom>64)) return false; /* the glass ground lightens downwards: dark only over its upper part */ if(e.classList.contains('pa-stage')&&(64-r.top)/r.height>.55) return false;
       /* the pinned About Us band counts only while the Pharmacies block has not yet slid over the header */
       if(e.classList.contains('x3d-sec')){ var ps=document.querySelector('.ph-sec'); if(ps&&ps.getBoundingClientRect().top<=72) return false; } return true; });
     if(!on){ var bd=document.querySelector('.bl.hd-dark'); if(bd){ var bq=bd.getBoundingClientRect(); on=bq.top<=64&&bq.bottom>64; } }
@@ -255,6 +257,8 @@
     if(!hdT) hdT=setTimeout(function(){ hdT=0; hdTone.now=true; hdTone(); hdTone.now=false; },120);
     if(hdTone.now||!hd.classList.contains('ready')) hd.classList.toggle('dark',on); }
   var hdT=0; setTimeout(function(){ hd.classList.add('ready'); },0);
+  /* opening or closing the menu sets the tone at once (closing goes back to the ground under the header) */
+  var hdOpen=hd.classList.contains('open'); new MutationObserver(function(){ var o=hd.classList.contains('open'); if(o!==hdOpen){ hdOpen=o; hdTone.now=true; hdTone(); hdTone.now=false; } }).observe(hd,{attributes:true,attributeFilter:['class']});
   window.__hdTone=hdTone;   addEventListener('scroll',hdTone,{passive:true}); addEventListener('resize',hdTone); hdTone();
 
   /* 12. the bracket corners around the Companies statement open from the middle */
