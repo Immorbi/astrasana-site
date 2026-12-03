@@ -11,6 +11,10 @@
    early and gets finer as the rest arrives. */
 (function(){
   function pad(n){ return ('00'+n).slice(-3); }
+  /* one download queue for all films, at most 8 frames in flight */
+  var Q=[], K=0, live=0;
+  function gPump(){ while(live<8&&Q.length){ (function(t){ live++; t.go(); var im=t.im(), done=function(){ live--; gPump(); };
+      if(im.complete){ setTimeout(done,0); return; } im.addEventListener('load',done,{once:true}); im.addEventListener('error',done,{once:true}); })(Q.shift()); } }
   function up(c){
     if(c.__fseq) return; var base=c.dataset.frames, N=+c.dataset.count||0, fps=+c.dataset.fps||24; if(!base||!N) return;
     var set=matchMedia('(max-width:760px)').matches?'m/':'d/', imgs=new Array(N), ok=new Array(N), nOk=0, cur=0, want=0, raf=0, meta=false, setT=0, shownT=0;
@@ -29,10 +33,16 @@
         /* a frame nearer to the one wanted than the one on screen: show it */
         if(c.__shown===undefined||Math.abs(i-want)<=Math.abs(c.__shown-want)+1) paint(want); }); };
       im.src=base+set+pad(i+1)+'.webp'; }
-    /* coarse to fine: 0, 16, 32 …, then 8, 24 …, then every gap; the first frame first */
-    var order=[], seen={}; [16,8,4,2,1].forEach(function(st){ for(var i=0;i<N;i+=st) if(!seen[i]){ seen[i]=1; order.push(i); } }); if(!seen[N-1]) order.push(N-1);
-    var qi=0, live=0; function pump(){ while(live<6&&qi<order.length){ (function(i){ live++; load(i); var im=imgs[i], done=function(){ live--; pump(); };
-      im.addEventListener('load',done,{once:true}); im.addEventListener('error',done,{once:true}); })(order[qi++]); } }
+    /* until its frames arrive, the film's first frame stands behind the canvas (same file as frame 1, so one download),
+       never an empty ground */
+    c.style.background='url("'+base+set+pad(1)+'.webp") center/cover no-repeat';
+    /* coarse to fine: 0, 16, 32 …, then 8, 24 …, then every gap. The steps go into one queue shared by all the films on
+       the page, so every film gets its coarse pass before any film fills its gaps: each can be scrubbed early, even on a
+       slow connection */
+    var seen={}; [16,8,4,2,1].forEach(function(st,lv){ for(var i=0;i<N;i+=st) if(!seen[i]){ seen[i]=1; Q.push({lv:lv,k:K,n:Q.length,go:load.bind(null,i),im:function(i){ return imgs[i]; }.bind(null,i)}); } });
+    if(!seen[N-1]) Q.push({lv:4,k:K,n:Q.length,go:load.bind(null,N-1),im:function(){ return imgs[N-1]; }});
+    K++; Q.sort(function(a,b){ return a.lv-b.lv||a.k-b.k||a.n-b.n; });
+    function pump(){ gPump(); }
     Object.defineProperties(c,{
       currentTime:{get:function(){ return shownT; },set:function(t){ setT=+t||0; want=Math.max(0,Math.min(N-1,(+t||0)*fps)); if(!raf) raf=requestAnimationFrame(frame); }},
       duration:{get:function(){ return N/fps; }},

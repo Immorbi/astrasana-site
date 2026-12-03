@@ -2678,3 +2678,10 @@ body.sub .lp-hero-solo .lp-ht h1{max-width:none!important;text-wrap:wrap}
 .ct .send:hover{--bb:#EDE6FA!important}
 /* the white logo sits exactly over the coloured one: centred in the link the same way (it sat 8px higher on phones) */
 .logo .l-white{inset:0 auto 0 0!important;margin:auto 0!important}
+/* very narrow phones (320px): page titles shrink with the screen, so a long word such as "Pharmaceutical" fits the column */
+@media (max-width:400px){ body.sub{--ty-h1:clamp(30px,10.8vw,40px)} }
+/* touch targets: the team filters and the article back link at least 44px tall */
+.tg-b{min-height:44px!important}
+.ar-back{min-height:44px!important}
+/* phone menu: scrolls on its own when the items are taller than a short screen (a 640px phone) */
+@media (max-width:980px){ .hd nav{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch} }
