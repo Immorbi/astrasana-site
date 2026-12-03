@@ -11,7 +11,12 @@
 
   /* ---------- 1. the giant line ---------- */
   var bl=document.querySelector('.bl');
-  if(bl&&ok){
+  /* the giant line is now a plain colour transition (white into the greenhouse's deep violet, CSS only): no moving line,
+     no glass letters, no pin. The glass word by the vial ("Pharmaceutical-grade") is still made below */
+  var BL_PLAIN=true;
+  if(bl&&ok&&BL_PLAIN){ bl.classList.add('bl-plain'); var dg0=document.querySelector('.drop .dg');
+    if(dg0) glassLine(null,dg0,{inline:true,observe:dg0.closest('.drop'),sh:function(){ return (parseFloat(dg0.style.getPropertyValue('--sx'))||0)/100; }}); }
+  if(bl&&ok&&!BL_PLAIN){
     var st=bl.querySelector('.bl-stage'), lines=[].slice.call(bl.querySelectorAll('.bl-line')), disc=bl.querySelector('.bl-disc'), p={x:0,c:0};
     /* the window is the Astrasana signifier (a CSS mask): size S, its point (AX,AY) placed at screen point (px,py) */
     var AR=53.6/60.1, AX=.727, AY=.616;

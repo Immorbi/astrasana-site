@@ -2685,3 +2685,19 @@ body.sub .lp-hero-solo .lp-ht h1{max-width:none!important;text-wrap:wrap}
 .ar-back{min-height:44px!important}
 /* phone menu: scrolls on its own when the items are taller than a short screen (a 640px phone) */
 @media (max-width:980px){ .hd nav{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch} }
+/* the giant line as a plain colour transition: one screen of still gradient from the white of the pharmacy block into the
+   deep violet the greenhouse opens on; the line stays in the page for screen readers only */
+.bl.bl-plain{background:linear-gradient(180deg,#fff 0%,#F6F2FC 7%,#E4D9F5 15%,#C3ADEA 23%,#9A74E0 31%,#6C3FC2 39%,#45168F 46%,#260B58 50%,#14052E 54%,#14052E 100%)!important} /* the greenhouse covers the lower 45%: the gradient reaches its deep violet before that */
+.bl.bl-plain .bl-stage{height:100svh;min-height:0;background:none!important}
+.bl.bl-plain .bl-stage > *:not(h2){display:none!important}
+.bl.bl-plain h2.bl-line{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;margin:0!important;padding:0!important}
+/* phones, first screen: a dark, blurred shade under the headline so it reads over the white machine; it clears with the
+   first scroll (corporate/v2.js). Off on wider screens and for reduced motion it simply stays */
+.hero .h-shade{display:none}
+@media (max-width:760px){
+  .hero .h-shade{display:block;position:absolute;left:0;right:0;top:0;height:64%;z-index:1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(20,5,46,.62) 0%,rgba(20,5,46,.5) 45%,rgba(20,5,46,.22) 75%,rgba(20,5,46,0) 100%);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%)}
+  .hero-drop .stage h1{position:relative;z-index:2}
+}

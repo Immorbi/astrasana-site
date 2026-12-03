@@ -152,6 +152,7 @@
     g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:stage,start:'top top',end:'+=220%',pin:true,scrub:true,anticipatePin:0,invalidateOnRefresh:true}}) /* 10 s machine film over the first 120%; for the last 100% the film holds on the hand while the next block slides over it */
       .to(vt1,{t:1,duration:.85,onUpdate:seekV},0)
       .to('.hero .scroll-hint',{autoAlpha:0,duration:.06},0)
+      .to('.hero .h-shade',{autoAlpha:0,duration:.36,ease:'sine.inOut'},.08) /* phones: the shade under the headline clears as the film starts and the machine leaves */
       .to(words1,{autoAlpha:0,yPercent:-8,duration:.15,ease:'power1.in'},.85)
       .to({},{duration:.833},1); }
 
@@ -236,6 +237,8 @@
       /* the pinned About Us band counts only while the Pharmacies block has not yet slid over the header */
       if(e.classList.contains('x3d-sec')){ var ps=document.querySelector('.ph-sec'); if(ps&&ps.getBoundingClientRect().top<=72) return false; } return true; });
     if(!on){ var bd=document.querySelector('.bl.hd-dark'); if(bd){ var bq=bd.getBoundingClientRect(); on=bq.top<=64&&bq.bottom>64; } }
+    /* the plain colour transition: dark once the header is over its deeper half */
+    if(!on){ var bp=document.querySelector('.bl.bl-plain'); if(bp){ var bpq=bp.getBoundingClientRect(); on=bpq.top<=64&&bpq.bottom>64&&(64-bpq.top)/bpq.height>.48; } }
     /* the greenhouse: where its picture is what lies under the header, the header follows how light that picture
        actually is there (with a margin, so it does not switch back and forth on a mid-tone); elsewhere the scene's own flag */
     if(!on){ var grs=document.querySelector('section.gr'); if(grs){ var gq=grs.getBoundingClientRect(); if(gq.top<=64&&gq.bottom>64){
