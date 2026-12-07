@@ -2709,8 +2709,8 @@ body.sub .lp-hero-solo .lp-ht h1{max-width:none!important;text-wrap:wrap}
 /* the plain colour transition, softer: taller (one and a half screens on wide screens), an eased white-to-violet run, and
    its lower part turns clear over the top of the greenhouse, so there is no edge where the two blocks meet */
 .bl.bl-plain{position:relative;z-index:3;background:linear-gradient(180deg,#FFFFFF 0.0%,#F5F0FB 4.7%,#E6DCF6 10.4%,#CDB9EE 16.5%,#AE91E2 23.0%,#8E69D4 29.7%,#7045C2 36.7%,#5428A4 43.8%,#3D1782 51.1%,#2A0D5E 58.5%,#1A063A 66.0%,#1A063A 76%,rgba(26,6,58,.6) 88%,rgba(26,6,58,0) 100%)!important}
-.bl.bl-plain .bl-stage{height:150svh!important}
-@media (max-width:760px){ .bl.bl-plain .bl-stage{height:120svh!important} }
+.bl.bl-plain .bl-stage{height:80svh!important}
+@media (max-width:760px){ .bl.bl-plain .bl-stage{height:70svh!important} } /* shorter: the client found the dark stretch too long */
 /* the greenhouse comes out from under the violet blurred and sharpens: a blur layer over the clear lower part of the
    transition, strongest where the violet ends and gone at the block's foot */
 .bl.bl-plain::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;pointer-events:none;
@@ -2729,3 +2729,20 @@ body.sub .lp-hero-solo .lp-ht h1{max-width:none!important;text-wrap:wrap}
 /* the Contact button in the phone menu: the same 12px corners as every other button (on wide screens it stays a pill,
    as part of the pill-shaped header capsule) */
 @media (max-width:980px){ .hd nav .contact,.hd nav .contact::before{border-radius:12px!important} }
+/* first screen: the second line that comes in as the dropper leaves the bottle */
+.hero .hero-sub{position:relative;z-index:2;grid-column:1/12;margin:clamp(18px,2vw,28px) 0 0;max-width:22em;color:#fff;
+  font:500 clamp(20px,1.9vw,30px)/1.25 var(--display);letter-spacing:-.02em;visibility:hidden}
+@media (min-width:981px){ .hero-drop .stage .hero-sub{max-width:16em} }
+@media (max-width:760px){ .hero-drop .stage .hero-sub{font-size:20px;margin-top:16px} }
+@media (prefers-reduced-motion:reduce){ .hero .hero-sub{visibility:visible} }
+.no-motion .hero .hero-sub{visibility:visible}
+/* the pharmacy film is drawn a little larger, so its slow parallax drift never shows an edge */
+.phx .phx-v{scale:1.06}
+/* Pharma, simple layout: a short violet line, then the heading on the left and the text on the right; no pictures */
+.lp-split-solo .lp-tag{grid-column:1/13;grid-row:1;margin:0 0 clamp(14px,1.4vw,20px);font:600 15px/1.3 var(--display)!important;letter-spacing:0;color:#431291!important;text-transform:none}
+.lp-split-solo h2{grid-row:2}
+.lp-split-solo p:not(.lp-tag){grid-row:2}
+@media (max-width:980px){ .lp-split-solo .lp-tag,.lp-split-solo h2,.lp-split-solo p:not(.lp-tag){grid-column:1/13;grid-row:auto} }
+/* Pharmacies: the second paragraph of the introduction, under the first */
+.ph-sec .ph-intro2{grid-column:1/8;margin-top:16px;font:400 clamp(17px,1.2vw,19px)/1.7 var(--text);color:#2E2540;max-width:46em}
+@media (max-width:980px){ .ph-sec .ph-intro2{grid-column:1/13} }

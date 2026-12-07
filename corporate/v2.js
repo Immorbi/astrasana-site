@@ -153,7 +153,10 @@
       .to(vt1,{t:1,duration:.85,onUpdate:seekV},0)
       .to('.hero .scroll-hint',{autoAlpha:0,duration:.06},0)
       .to('.hero .h-shade',{autoAlpha:0,duration:.36,ease:'sine.inOut'},.08) /* phones: the shade under the headline clears as the film starts and the machine leaves */
+      /* as the dropper leaves the bottle (about 5.5 s of the film) a second line comes out of a soft blur under the headline */
+      .fromTo('.hero .hero-sub',{autoAlpha:0,y:18,filter:'blur(8px)'},{autoAlpha:1,y:0,filter:'blur(0px)',duration:.1,ease:'power2.out'},.46)
       .to(words1,{autoAlpha:0,yPercent:-8,duration:.15,ease:'power1.in'},.85)
+      .to('.hero .hero-sub',{autoAlpha:0,y:-10,duration:.15,ease:'power1.in'},.85)
       .to({},{duration:.833},1); }
 
   /* 2. section headlines: lines rise from a mask when the headline reaches 80% of the screen */
@@ -446,7 +449,7 @@
     /* coming in: the greenhouse overlaps the end of the giant line and opens out of the same deep violet, a tall gradient
        that thins away as the block reaches the top (no hard edge, no empty violet screen) */
     var grIn=document.createElement('div'); grIn.className='gr-in'; grIn.setAttribute('aria-hidden','true'); gr.appendChild(grIn);
-    g.fromTo(grIn,{opacity:1},{opacity:0,ease:'none',scrollTrigger:{trigger:gr,start:'top 85%',end:'top top',scrub:true,invalidateOnRefresh:true}});
+    g.fromTo(grIn,{opacity:.85},{opacity:0,ease:'none',scrollTrigger:{trigger:gr,start:'top bottom',end:'top 45%',scrub:true,invalidateOnRefresh:true}}); /* the greenhouse shows through earlier: the veil clears by the time the block is half way up */
     ST.create({trigger:gr,start:'top top',end:'+=371%',pin:true,anticipatePin:0,invalidateOnRefresh:true, /* 420% less the shortened opening beat: the bush video keeps its pace */
       onToggle:function(self){ if(overBl) gr.classList.toggle('live',self.isActive||self.progress>=1); },
       onUpdate:function(self){ g.to(gt,{progress:1-self.progress,duration:1.2,ease:'power3.out',overwrite:true}); },

@@ -16,7 +16,7 @@
   if(ps){ var AR=53.6/60.1, AX=.727, AY=.616, ZM=1.35, pc=0, pt=0, praf=0;
     phx.classList.add('phx-rev');
     var set=function(q){ var W=ps.clientWidth, H=ps.clientHeight, z=q*q*(3-2*q);
-      if(pv) pv.style.transform=q>=1?'':'scale('+(ZM+(1-ZM)*z).toFixed(4)+')';
+      if(pv) pv.style.transform=q>=1?'':'translate3d(0,'+((1-z)*9).toFixed(2)+'%,0) scale('+(ZM+(1-ZM)*z).toFixed(4)+')'; /* the interior also rises inside the mark, slower than the mark grows: depth */
       if(q>=1){ ps.style.webkitMaskImage=ps.style.maskImage='none'; phx.classList.remove('phx-rev'); return; }
       phx.classList.add('phx-rev');
       var S0=Math.min(H*.42/AR,W*.42), S1=Math.hypot(W,H)*6, e=q*q*(3-2*q), S=S0*Math.exp(Math.log(S1/S0)*Math.pow(e,1.35)),

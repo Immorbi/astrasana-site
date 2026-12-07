@@ -18,7 +18,9 @@
     /* the scroll sets where the film should be; the film follows it softly, frame by frame, so fast scrolling never makes
        it jump (every frame of the file is a keyframe, so each small seek is quick) */
     var want=0, vraf=0, vstep=function(){ vraf=0; var dd=want-vw; vw=Math.abs(dd)<.0003?want:vw+dd*.14; vseek(); if(vw!==want) vraf=requestAnimationFrame(vstep); };
-    draw=function(){ want=Math.max(0,Math.min(1,p.t)); if(!vraf) vraf=requestAnimationFrame(vstep); }; }
+    draw=function(){ want=Math.max(0,Math.min(1,p.t)); if(!vraf) vraf=requestAnimationFrame(vstep);
+      /* parallax: the interior drifts slowly upward against the card while the walk plays (the film is drawn 6% larger, see v2.css) */
+      VID.style.translate='0 '+((.5-want)*5).toFixed(2)+'%'; }; }
   /* the text comes up with the scroll, one piece after another (each at its own point of the walk), and stays */
   /* first the empty glass pane comes up whole with the scroll (fades in, sharpens, settles), then the text comes out of a
      blur, one piece after another, and stays */
