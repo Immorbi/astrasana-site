@@ -13,7 +13,14 @@
   function pad(n){ return ('00'+n).slice(-3); }
   /* one download queue for all films, at most 8 frames in flight */
   var Q=[], K=0, live=0;
-  function gPump(){ while(live<8&&Q.length){ (function(t){ live++; t.go(); var im=t.im(), done=function(){ live--; gPump(); };
+  /* AVIF frames (about a third lighter) where the browser shows AVIF, the WebP set otherwise. A 1-pixel AVIF is tried
+     first; the canvases are made films at once (the scenes use them straight away), only the downloads wait for the answer */
+  var EXT=null, posters=[], probe=new Image();
+  function decided(ext){ if(EXT) return; EXT=ext; posters.forEach(function(f){ f(); }); gPump(); }
+  probe.onload=function(){ decided(probe.width>0?'.avif':'.webp'); }; probe.onerror=function(){ decided('.webp'); };
+  setTimeout(function(){ decided('.webp'); },1500);
+  probe.src='data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADybWV0YQAAAAAAAAAoaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAGxpYmF2aWYAAAAADnBpdG0AAAAAAAEAAAAeaWxvYwAAAABEAAABAAEAAAABAAABGgAAAB0AAAAoaWluZgAAAAAAAQAAABppbmZlAgAAAAABAABhdjAxQ29sb3IAAAAAamlwcnAAAABLaXBjbwAAABRpc3BlAAAAAAAAAAIAAAACAAAAEHBpeGkAAAAAAwgICAAAAAxhdjFDgQ0MAAAAABNjb2xybmNseAACAAIAAYAAAAAXaXBtYQAAAAAAAAABAAEEAQKDBAAAACVtZGF0EgAKCBgANogQEAwgMg8f8D///8WfhwB8+ErK42A=';
+  function gPump(){ if(!EXT) return; while(live<8&&Q.length){ (function(t){ live++; t.go(); var im=t.im(), done=function(){ live--; gPump(); };
       if(im.complete){ setTimeout(done,0); return; } im.addEventListener('load',done,{once:true}); im.addEventListener('error',done,{once:true}); })(Q.shift()); } }
   function up(c){
     if(c.__fseq) return; var base=c.dataset.frames, N=+c.dataset.count||0, fps=+c.dataset.fps||24; if(!base||!N) return;
@@ -32,10 +39,10 @@
         if(!meta){ meta=true; ev('loadedmetadata'); ev('loadeddata'); }
         /* a frame nearer to the one wanted than the one on screen: show it */
         if(c.__shown===undefined||Math.abs(i-want)<=Math.abs(c.__shown-want)+1) paint(want); }); };
-      im.src=base+set+pad(i+1)+'.webp'; }
+      im.src=base+set+pad(i+1)+EXT; }
     /* until its frames arrive, the film's first frame stands behind the canvas (same file as frame 1, so one download),
        never an empty ground */
-    c.style.background='url("'+base+set+pad(1)+'.webp") center/cover no-repeat';
+    var poster=function(){ c.style.background='url("'+base+set+pad(1)+EXT+'") center/cover no-repeat'; }; if(EXT) poster(); else posters.push(poster);
     /* coarse to fine: 0, 16, 32 …, then 8, 24 …, then every gap. The steps go into one queue shared by all the films on
        the page, so every film gets its coarse pass before any film fills its gaps: each can be scrubbed early, even on a
        slow connection */

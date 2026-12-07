@@ -2750,3 +2750,13 @@ body.sub .lp-hero-solo .lp-ht h1{max-width:none!important;text-wrap:wrap}
 body.sub main > section + .ct{margin-top:clamp(96px,11vw,168px)!important}
 /* the glass forms: no light spot following the pointer */
 .ct form .lgx-s{display:none!important}
+/* phones: every card grid on the inner pages is one row swiped sideways, the next card peeking in at the edge, so the page
+   is much shorter to scroll (the Companies directory keeps its country groups) */
+@media (max-width:760px){
+  .lp-cards .lp-grid{display:flex!important;grid-template-columns:none!important;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+    scroll-padding-left:var(--pad);margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad));padding:0 var(--pad) 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .lp-cards .lp-grid::-webkit-scrollbar{display:none}
+  .lp-cards .lp-grid{position:relative;min-width:0} /* the row holds its cards' hidden link captions (position:absolute), which otherwise stretched the page sideways */
+  .lp-cards .lp-card{flex:none;width:78vw;max-width:320px;scroll-snap-align:start}
+  .lp-cards .lp-card.lp-ph{width:62vw;max-width:260px}
+}
