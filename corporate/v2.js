@@ -119,7 +119,7 @@
   /* 1e. hero on the conveyor: the video loops on its own (bottles moving along the line) and the headline stands behind the
          glass; the scroll does not drive it */
   else if(stage&&hv&&hv.tagName==='VIDEO'&&hv.loop){ var sw2=stage.querySelector('.sweep'); if(sw2) sw2.remove(); hv.muted=true; var pl=hv.play(); if(pl&&pl.catch) pl.catch(function(){}); }
-  else if(stage&&hv&&hv.tagName==='VIDEO'){
+  else if(stage&&hv&&(hv.tagName==='VIDEO'||hv.__fseq)){
     var sw1=stage.querySelector('.sweep'); if(sw1) sw1.remove();
     var vt1={t:0}, want1=0, seek1=false;
     function seekV(){ var d=hv.duration; if(!d||!isFinite(d)) return; want1=Math.min(d-.04,vt1.t*d); if(!seek1&&Math.abs(hv.currentTime-want1)>.02){ seek1=true; hv.currentTime=want1; } }
@@ -148,16 +148,24 @@
     if(zoomOn){ if(hv.readyState>=1) zoomV(); else hv.addEventListener('loadedmetadata',zoomV,{once:true}); }
     hv.addEventListener('seeked',function(){ seek1=false; zoomV(); if(Math.abs(hv.currentTime-want1)>.02){ seek1=true; hv.currentTime=want1; } });
     addEventListener('resize',zoomV);
-    var words1=$('.hero .stage h1');
-    g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:stage,start:'top top',end:'+=220%',pin:true,scrub:true,anticipatePin:0,invalidateOnRefresh:true}}) /* 10 s machine film over the first 120%; for the last 100% the film holds on the hand while the next block slides over it */
+    var words1=document.getElementById('t-hero'), alts=$('.hero .stage .hero-alt');
+    /* the alternate headlines sit in the headline's own grid cell, hidden until their turn */
+    var altPos=function(){ var cs=getComputedStyle(words1); alts.forEach(function(a){ a.style.gridColumn=cs.gridColumn; a.style.gridRow=cs.gridRow; a.style.alignSelf=cs.alignSelf; a.style.marginTop=cs.marginTop; }); };
+    altPos(); addEventListener('resize',altPos);
+    /* phones: a shorter pin (the film over 70% of a screen instead of 120%); the last 100% stays for the next block */
+    var hE=(innerWidth<=760)?170:220;
+    var htl=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:stage,start:'top top',end:'+='+hE+'%',pin:true,scrub:true,anticipatePin:0,invalidateOnRefresh:true}}) /* 10 s film over the first 120%; for the last 100% the film holds while the next block slides over it */
       .to(vt1,{t:1,duration:.85,onUpdate:seekV},0)
       .to('.hero .scroll-hint',{autoAlpha:0,duration:.06},0)
-      .to('.hero .h-shade',{autoAlpha:0,duration:.36,ease:'sine.inOut'},.08) /* phones: the shade under the headline clears as the film starts and the machine leaves */
-      /* as the dropper leaves the bottle (about 5.5 s of the film) a second line comes out of a soft blur under the headline */
-      .fromTo('.hero .hero-sub',{autoAlpha:0,y:18,filter:'blur(8px)'},{autoAlpha:1,y:0,filter:'blur(0px)',duration:.1,ease:'power2.out'},.46)
-      .to(words1,{autoAlpha:0,yPercent:-8,duration:.15,ease:'power1.in'},.85)
-      .to('.hero .hero-sub',{autoAlpha:0,y:-10,duration:.15,ease:'power1.in'},.85)
-      .to({},{duration:.833},1); }
+      .to('.hero .h-shade',{autoAlpha:0,duration:.36,ease:'sine.inOut'},.08); /* phones: the shade under the headline clears as the film starts */
+    /* the headline gives way twice: each line leaves upwards into a blur, the next comes up out of one */
+    var outT=function(el,at){ htl.to(el,{autoAlpha:0,yPercent:-8,filter:'blur(8px)',duration:.07,ease:'power1.in'},at); };
+    var inT=function(el,at){ htl.fromTo(el,{autoAlpha:0,yPercent:8,filter:'blur(8px)'},{autoAlpha:1,yPercent:0,filter:'blur(0px)',duration:.07,ease:'power2.out'},at); };
+    outT(words1,.24);
+    if(alts[0]){ inT(alts[0],.31); outT(alts[0],.5); }
+    if(alts[1]){ inT(alts[1],.57); outT(alts[1],.82); }
+    htl
+      .to({},{duration:100/(hE-100)},1); }
 
   /* 2. section headlines: lines rise from a mask when the headline reaches 80% of the screen */
   $('main h2').forEach(function(h){ if(h.closest('.hero')||h.closest('.sg')||h.closest('.cu')||h.closest('.pa-stage')||h.closest('.bl')||h.closest('.drop')||h.closest('.phx')||(h.closest('.ph-sec')&&innerWidth>980)||(h.closest('.fig')&&innerWidth>980)) return; own(h);
@@ -450,7 +458,7 @@
        that thins away as the block reaches the top (no hard edge, no empty violet screen) */
     var grIn=document.createElement('div'); grIn.className='gr-in'; grIn.setAttribute('aria-hidden','true'); gr.appendChild(grIn);
     g.fromTo(grIn,{opacity:.85},{opacity:0,ease:'none',scrollTrigger:{trigger:gr,start:'top bottom',end:'top 45%',scrub:true,invalidateOnRefresh:true}}); /* the greenhouse shows through earlier: the veil clears by the time the block is half way up */
-    ST.create({trigger:gr,start:'top top',end:'+=371%',pin:true,anticipatePin:0,invalidateOnRefresh:true, /* 420% less the shortened opening beat: the bush video keeps its pace */
+    ST.create({trigger:gr,start:'top top',end:(innerWidth<=760)?'+=260%':'+=371%', /* phones: shorter */pin:true,anticipatePin:0,invalidateOnRefresh:true, /* 420% less the shortened opening beat: the bush video keeps its pace */
       onToggle:function(self){ if(overBl) gr.classList.toggle('live',self.isActive||self.progress>=1); },
       onUpdate:function(self){ g.to(gt,{progress:1-self.progress,duration:1.2,ease:'power3.out',overwrite:true}); },
       onRefresh:function(self){ gt.invalidate(); gt.progress(1-self.progress); }});

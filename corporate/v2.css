@@ -2729,13 +2729,11 @@ body.sub .lp-hero-solo .lp-ht h1{max-width:none!important;text-wrap:wrap}
 /* the Contact button in the phone menu: the same 12px corners as every other button (on wide screens it stays a pill,
    as part of the pill-shaped header capsule) */
 @media (max-width:980px){ .hd nav .contact,.hd nav .contact::before{border-radius:12px!important} }
-/* first screen: the second line that comes in as the dropper leaves the bottle */
-.hero .hero-sub{position:relative;z-index:2;grid-column:1/12;margin:clamp(18px,2vw,28px) 0 0;max-width:22em;color:#fff;
-  font:500 clamp(20px,1.9vw,30px)/1.25 var(--display);letter-spacing:-.02em;visibility:hidden}
-@media (min-width:981px){ .hero-drop .stage .hero-sub{max-width:16em} }
-@media (max-width:760px){ .hero-drop .stage .hero-sub{font-size:20px;margin-top:16px} }
-@media (prefers-reduced-motion:reduce){ .hero .hero-sub{visibility:visible} }
-.no-motion .hero .hero-sub{visibility:visible}
+/* first screen: two more headlines take the headline's place in turn while the film plays (placed in its grid cell by
+   corporate/v2.js); hidden until their turn, and left out entirely without motion */
+.hero .stage .hero-alt{visibility:hidden;pointer-events:none}
+@media (prefers-reduced-motion:reduce){ .hero .stage .hero-alt{display:none} }
+.no-motion .hero .stage .hero-alt{display:none}
 /* the pharmacy film is drawn a little larger, so its slow parallax drift never shows an edge */
 .phx .phx-v{scale:1.06}
 /* Pharma, simple layout: a short violet line, then the heading on the left and the text on the right; no pictures */
@@ -2760,3 +2758,12 @@ body.sub main > section + .ct{margin-top:clamp(96px,11vw,168px)!important}
   .lp-cards .lp-card{flex:none;width:78vw;max-width:320px;scroll-snap-align:start}
   .lp-cards .lp-card.lp-ph{width:62vw;max-width:260px}
 }
+
+/* Phones: home news as one row swiped sideways, the next card peeking */
+@media (max-width:760px){
+  .nw ol{display:flex!important;grid-template-columns:none!important;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad));padding:0 var(--pad) 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;position:relative;min-width:0}
+  .nw ol::-webkit-scrollbar{display:none}
+  .nw ol li{flex:none;width:80vw;max-width:340px;scroll-snap-align:start;display:flex}
+  .nw ol li a{flex:1}
+}
+@media (max-width:980px){ .hero .stage .hero-alt br.dk{display:none} }
