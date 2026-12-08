@@ -2884,3 +2884,6 @@ body.sub .lp-card:hover,body.sub .lp-card:has(.lp-logo):hover .lp-logo img{trans
 .lp-dir .lp-country .lp-card{min-height:0!important}
 @media (max-width:980px){ .lp-dir .lp-country .lp-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important} }
 @media (max-width:640px){ .lp-dir .lp-country .lp-grid{grid-template-columns:1fr!important} }
+/* inner pages: no big hole between the first screen and a light block that follows it (client, 8 Dec) */
+body.sub main > .lp-hero + section:not(.ct):not(.img-sec){padding-top:clamp(16px,2vw,32px)!important}
+.lp-dir .lp-country:first-of-type{margin-top:clamp(28px,3vw,44px)!important}
