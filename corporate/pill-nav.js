@@ -51,7 +51,7 @@
      the open menu under their heading. */
   var LIVE='https://www.astrasana.ch/en/';
   var DD={about:[['About Us','./#about','3d'],['Team & Career','team.html']],
-          med:[['Patients',LIVE+'medical-cannabis'],['Pharmacies','pharmacies.html'],['Doctors',LIVE+'doctors']]};
+          med:[['Patients','medical-cannabis.html'],['Pharmacies','pharmacies.html'],['Doctors','doctors.html'],['Cultivation','cultivation.html'],['Research','research.html']]};
   var file=location.pathname.split('/').pop()||'index.html', isNews=/^news(-.*)?\.html$/.test(file);
   var ARR='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>', EXT='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg>';
   function item(it,cls){ var ext=/^https?:/.test(it[1]), here=!ext&&(it[1]===file||(it[1]==='news.html'&&isNews));
