@@ -2849,3 +2849,13 @@ html.stk .hx{min-height:0!important;padding-top:clamp(24px,3vw,48px)!important}
   .lp-reg form .send{grid-column:span 2!important;margin-top:6px!important;width:100%}
 }
 @media (max-width:760px){ .lp-reg form label.wide,.lp-reg form .send{grid-column:1/-1!important} }
+/* phones: the registration form without its glass card (a box inside the dark block squeezed the fields): the fields stand
+   straight on the violet, lighter, and the block ends soon after the button */
+@media (max-width:760px){
+  .lp-reg form{padding:0!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important;margin-top:24px!important}
+  .lp-reg form > .lgx,.lp-reg form .lgx-r,.lp-reg form .lgx-s{display:none!important}
+  .lp-reg form input,.lp-reg form textarea{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.18)!important;border-radius:12px!important}
+  .lp-reg form textarea{resize:none}
+  .lp-reg form .send{margin-top:10px!important}
+  section.lp-reg{padding-bottom:56px!important}
+}
