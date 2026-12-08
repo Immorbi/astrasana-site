@@ -21,7 +21,10 @@
 
   /* ?motion=on shows the motion even when the device asks for reduced motion (for reviews); remembered for the visit, ?motion=off clears it */
   var force=false; try{ if(/[?&]motion=on\b/.test(location.search)) sessionStorage.setItem('as-motion','on'); if(/[?&]motion=off\b/.test(location.search)) sessionStorage.removeItem('as-motion'); force=sessionStorage.getItem('as-motion')==='on'; }catch(e){}
-  var reduce=!force&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* inner pages (body.sub) are plain reading pages: no smooth scroll and no scroll effects, everything shown at once (client, 8 Dec);
+     the home page and the About Us story keep their motion */
+  var plain=!!(document.body&&document.body.classList.contains('sub'));
+  var reduce=plain||(!force&&matchMedia('(prefers-reduced-motion: reduce)').matches);
   var wantLenis=document.documentElement.hasAttribute('data-lenis')||/[?&]lenis=1\b/.test(location.search);
   var lenis=null;
 

@@ -68,6 +68,6 @@
     if(matchMedia('(min-width:981px)').matches) attach(g,{bezel:22,depth:56,split:.75,blur:2.5});
     else attach(g,{bezel:16,depth:26,split:.6,blur:2}); }
   /* the Contact and Register forms: a large, gentle slab of glass over the violet ground */
-  function forms(){ [].forEach.call(document.querySelectorAll('.ct form'),function(f){ attach(f,{radius:28,bezel:28,depth:30,split:.5,blur:6,tint:'rgba(255,255,255,.07)'}); }); }
+  function forms(){ if(document.body.classList.contains('sub')) return; [].forEach.call(document.querySelectorAll('.ct form'),function(f){ attach(f,{radius:28,bezel:28,depth:30,split:.5,blur:6,tint:'rgba(255,255,255,.07)'}); }); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ site(); forms(); }); else { site(); forms(); }
 })();
