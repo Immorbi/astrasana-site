@@ -10,7 +10,7 @@
 <!-- the site's existing families (DM Sans, Montserrat); only lighter weights are added for the large figures -->
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="corporate/img/brand/logo-color.svg" type="image/svg+xml">
-<link rel="stylesheet" href="corporate/v2.css?v=mc7">
+<link rel="stylesheet" href="corporate/v2.css?v=mc8">
 <script>/* old links to chapters of the 3D story (/#history-1) open that chapter in About Us */
 (function(){ var m=/^#history-(\d{1,2})$/.exec(location.hash); if(m) location.replace('about-us/?chapter='+m[1]); })();</script>
 <script>document.documentElement.classList.add('js');
@@ -75,11 +75,11 @@
     <h2 id="t-reg" class="up">Register as&nbsp;a&nbsp;doctor</h2>
     <p class="lede up">Join our network and&nbsp;offer your patients evidence-based cannabis therapies. As&nbsp;a&nbsp;partner, you benefit from priority access to&nbsp;product information, continuing education, and&nbsp;direct contact with our pharmaceutical team.</p>
     <form id="rform" class="up" data-kind="Doctor registration">
-      <label><span>Last name <i aria-hidden="true">*</i></span><input name="lastname" autocomplete="family-name" placeholder="Last name *" required></label>
-      <label><span>First name <i aria-hidden="true">*</i></span><input name="firstname" autocomplete="given-name" placeholder="First name *" required></label>
+      <label class="half"><span>Last name <i aria-hidden="true">*</i></span><input name="lastname" autocomplete="family-name" placeholder="Last name *" required></label>
+      <label class="half"><span>First name <i aria-hidden="true">*</i></span><input name="firstname" autocomplete="given-name" placeholder="First name *" required></label>
       <label><span>Email <i aria-hidden="true">*</i></span><input name="email" type="email" autocomplete="email" placeholder="Email *" required></label>
-      <label><span>Phone</span><input name="phone" type="tel" autocomplete="tel" placeholder="Phone"></label>
-      <label><span>Canton</span><input name="canton" placeholder="Canton"></label>
+      <label class="half"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" placeholder="Phone"></label>
+      <label class="half"><span>Canton</span><input name="canton" placeholder="Canton"></label>
       <label><span>Practice / Clinic <i aria-hidden="true">*</i></span><input name="pharmacy" autocomplete="organization" placeholder="Practice / Clinic *" required></label>
       <label class="wide"><span>Message</span><textarea name="message" rows="4" placeholder="Your message..."></textarea></label>
       <!-- like the contact form: for now it opens an email draft (mailto) -->
