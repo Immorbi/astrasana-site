@@ -2767,3 +2767,21 @@ body.sub main > section + .ct{margin-top:clamp(96px,11vw,168px)!important}
   .nw ol li a{flex:1}
 }
 @media (max-width:980px){ .hero .stage .hero-alt br.dk{display:none} }
+/* loader: the percentage under the filling mark */
+.ldr .pct{position:absolute;left:0;right:0;top:calc(50% + min(34vw,220px) * .55 + 18px);text-align:center;font:500 15px/1 var(--display);letter-spacing:.02em;color:#CBB9EE;font-variant-numeric:tabular-nums}
+.ldr .pct b{font-weight:500;color:#fff}
+/* Partners: under the introduction a contact button and the partners' logos running slowly (violet, as in the cards) */
+.pt-hero .lp-ht .pt-cta{display:inline-flex;margin-top:clamp(24px,2.6vw,40px)}
+.pt-hero .pt-marq{margin-top:clamp(32px,4vw,64px);overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.pt-hero .pt-marq ul{display:flex;width:max-content;list-style:none;margin:0;padding:0;gap:clamp(36px,4vw,64px);align-items:center;animation:pt-marq 48s linear infinite}
+.pt-hero .pt-marq li{flex:none;height:clamp(30px,2.6vw,40px);display:flex;align-items:center}
+.pt-hero .pt-marq img{height:100%;width:auto;max-width:150px;object-fit:contain;filter:brightness(0) invert(11%) sepia(62%) saturate(5200%) hue-rotate(262deg) brightness(88%) contrast(105%);opacity:.85}
+.pt-hero .pt-marq:hover ul{animation-play-state:paused}
+@keyframes pt-marq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){ .pt-hero .pt-marq ul{animation:none} }
+@media (max-width:980px){ .pt-hero .pt-marq{margin-top:28px} }
+.pt-hero .lp-ht .pt-cta{align-items:center;justify-content:center;padding:0 28px;min-height:52px;border-radius:12px!important;background:#431291!important;color:#fff!important;font:600 15px/1 var(--display)}
+.pt-hero .lp-ht .pt-cta:hover{background:#5A22B3!important}
+/* the sideways track no longer stands in a full screen (it left an empty white band under the introduction): it is pinned
+   when its own middle reaches the middle of the screen (corporate/stack.js) */
+html.stk .hx{min-height:0!important;padding-top:clamp(24px,3vw,48px)!important}

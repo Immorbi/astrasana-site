@@ -10,7 +10,7 @@
     hx.forEach(function(s){
       var track=s.querySelector('.lp-grid'); if(!track) return;
       var dist=function(){ return Math.max(0,track.scrollWidth-s.clientWidth+parseFloat(getComputedStyle(s).paddingLeft)); };
-      g.to(track,{x:function(){ return -dist(); },ease:'none',scrollTrigger:{trigger:s,start:'top top',end:function(){ return '+='+dist(); },pin:true,scrub:.6,invalidateOnRefresh:true,anticipatePin:1}});
+      g.to(track,{x:function(){ return -dist(); },ease:'none',scrollTrigger:{trigger:s,start:'center center',end:function(){ return '+='+dist(); },pin:true,scrub:.6,invalidateOnRefresh:true,anticipatePin:1}});
     });
     M.ScrollTrigger.refresh();
     return function(){ document.documentElement.classList.remove('stk'); };
