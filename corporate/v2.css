@@ -2785,3 +2785,44 @@ body.sub main > section + .ct{margin-top:clamp(96px,11vw,168px)!important}
 /* the sideways track no longer stands in a full screen (it left an empty white band under the introduction): it is pinned
    when its own middle reaches the middle of the screen (corporate/stack.js) */
 html.stk .hx{min-height:0!important;padding-top:clamp(24px,3vw,48px)!important}
+
+/* ---- Pages from astrasana.ch (Medical Cannabis, Doctors, Research, Legal notice, Privacy): plain blocks in the site's style */
+/* heading on the left, text on the right */
+.lp-two{align-items:start;row-gap:24px}
+.lp-two > h2{grid-column:1/6;font:500 clamp(28px,2.8vw,46px)/1.08 var(--display);letter-spacing:-.03em;color:#1A063A;text-wrap:balance}
+.lp-two .lp-body{grid-column:7/13;font:400 clamp(16px,1.15vw,18px)/1.7 var(--text);color:#3A3148}
+.lp-two .lp-body p+p{margin-top:16px}
+.lp-two .lp-body .lp-link,.lp-split-img .lp-sbody .lp-link,.lp-note .lp-link{margin-top:22px;display:inline-flex}
+/* a short line under a card section's heading */
+.lp-cards .lp-sub{grid-column:1/9;margin-top:14px;font:400 clamp(16px,1.15vw,18px)/1.6 var(--text);color:#4A3F5C}
+.lp-cards .lp-sub + .lp-grid{margin-top:clamp(28px,3vw,44px)}
+.lp-plain h3{font:500 clamp(19px,1.4vw,22px)/1.2 var(--display);letter-spacing:-.02em;color:#1A063A}
+.lp-plain p{font:400 15px/1.55 var(--text);color:#4A3F5C}
+/* the legal note under the prescription steps */
+.lp-note{grid-column:1/10;margin-top:clamp(24px,2.6vw,36px);padding-top:20px;border-top:1px solid rgba(67,18,145,.12);font:400 14px/1.6 var(--text);color:#5A5068}
+/* split with a picture: the text sits in one block on the right */
+.lp-split-img .lp-sbody{grid-column:7/13;grid-row:2;align-self:start;margin-top:clamp(20px,2vw,32px);font:400 clamp(16px,1.15vw,18px)/1.7 var(--text);color:#3A3148}
+.lp-split-img .lp-sbody p{margin:0}
+/* research projects: number, logo and tags on the left, the text on the right */
+.lp-proj .lp-pl{grid-column:1/5;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.lp-proj .lp-n{color:#7E52CC;background:#F3EEFB}
+.lp-proj .lp-logo{display:block;height:56px}
+.lp-proj .lp-logo img{height:100%;width:auto;max-width:200px;object-fit:contain}
+.lp-tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.lp-tags li{font:500 13px/1 var(--text);color:#431291;padding:8px 12px;border-radius:999px;background:#F3EEFB}
+.lp-proj .lp-body h2{font:500 clamp(26px,2.4vw,40px)/1.1 var(--display);letter-spacing:-.03em;color:#1A063A;margin-bottom:18px}
+.lp-proj + .lp-proj{padding-top:clamp(40px,4vw,64px);border-top:1px solid rgba(67,18,145,.1)}
+/* legal pages: one readable column, no section numbers */
+.ar-legal .ar-top{grid-column:1/13}
+.ar-legal .ar-body{grid-column:1/9;margin-top:clamp(28px,3vw,48px)}
+.ar-legal .ar-body h2::before{display:none!important;content:none}
+.ar-legal .ar-body ul{margin:12px 0 0;padding-left:1.2em} .ar-legal .ar-body li+li{margin-top:8px}
+.ar-legal .ar-body p+p{margin-top:14px}
+.ar-legal .ar-body a{color:#431291;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:980px){
+  .lp-two > h2,.lp-two .lp-body,.lp-cards .lp-sub,.lp-note,.lp-split-img .lp-sbody,.lp-proj .lp-pl,.ar-legal .ar-body{grid-column:1/13;grid-row:auto}
+  .lp-proj .lp-pl{margin-bottom:8px}
+}
+.lp-proj .lp-pl .lp-logo{display:flex;align-items:center;height:64px;padding:0;margin:0;border-radius:0;background:none}
+.lp-proj .lp-pl .lp-logo img{height:100%;max-height:none;width:auto;max-width:220px;filter:brightness(0) invert(11%) sepia(62%) saturate(5200%) hue-rotate(262deg) brightness(88%) contrast(105%)}
+.ar-legal .ar-body{overflow-wrap:anywhere}

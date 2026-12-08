@@ -110,7 +110,7 @@
   /* the pharmacy registration (Partner pharmacies page): for now an email draft too */
   var rform=document.getElementById('rform'); if(rform) rform.addEventListener('submit',function(e){ e.preventDefault(); var f=e.target;
     var body=f.message.value+'\n\n'+f.firstname.value+' '+f.lastname.value+'\n'+f.pharmacy.value+(f.canton.value?', '+f.canton.value:'')+'\n'+f.email.value+(f.phone.value?'\n'+f.phone.value:'');
-    location.href='mailto:info@astrasana.com?subject='+encodeURIComponent('Pharmacy registration: '+f.pharmacy.value)+'&body='+encodeURIComponent(body); });
+    location.href='mailto:info@astrasana.com?subject='+encodeURIComponent((f.getAttribute('data-kind')||'Pharmacy registration')+': '+f.pharmacy.value)+'&body='+encodeURIComponent(body); });
 })();
 
 /* the partner pharmacies map: a real aerial photograph of Switzerland (©swisstopo, SWISSIMAGE, open data) inside the country's
